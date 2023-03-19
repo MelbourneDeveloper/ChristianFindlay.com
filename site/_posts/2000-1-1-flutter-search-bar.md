@@ -17,8 +17,6 @@ Search bars are often an essential UI component in a Flutter app. This blog post
 
 This layout is a simple flutter app with an [AppBar](https://api.flutter.dev/flutter/material/AppBar-class.html). This is a basic element that [appears in most Material Design apps](https://m3.material.io/components/top-app-bar/overview) and appears at the top of the screen. The [`TextField`](https://api.flutter.dev/flutter/material/TextField-class.html) allows the user to enter the search text, and the [`TextEditingController`](https://api.flutter.dev/flutter/widgets/TextEditingController-class.html) handles the state of the text.
 
-Try this [live in Dartpad](https://dartpad.dev/?id=7ad4c8915310f86b4107dcefff36f66a)
-
 ```dart
 import 'package:flutter/material.dart';
 
@@ -93,6 +91,8 @@ class _MyHomePageState extends State<MyHomePage> {
 ## Implement Search Functionality
 
 We will use a list of strings as our data source and filter this list based on the user's input in the search bar. The app simulates an API call with a delay of 1000 milliseconds (1 second) and displays a CircularProgressIndicator while waiting for the search to complete. Replace the `_MyHomePageState` class with the following code:
+
+Try this [live in Dartpad](https://dartpad.dev/?id=7ad4c8915310f86b4107dcefff36f66a)
 
 ```dart
 class MyHomePage extends StatefulWidget {
