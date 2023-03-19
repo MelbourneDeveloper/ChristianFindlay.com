@@ -17,6 +17,8 @@ Search bars are often an essential UI component in a Flutter app. This blog post
 
 This layout is a simple flutter app with an [AppBar](https://api.flutter.dev/flutter/material/AppBar-class.html). This is a basic element that [appears in most Material Design apps](https://m3.material.io/components/top-app-bar/overview) and appears at the top of the screen. The [`TextField`](https://api.flutter.dev/flutter/material/TextField-class.html) allows the user to enter the search text, and the [`TextEditingController`](https://api.flutter.dev/flutter/widgets/TextEditingController-class.html) handles the state of the text.
 
+Try this [live in Dartpad](https://dartpad.dev/?id=7ad4c8915310f86b4107dcefff36f66a)
+
 ```dart
 import 'package:flutter/material.dart';
 
@@ -90,9 +92,16 @@ class _MyHomePageState extends State<MyHomePage> {
 
 ## Implement Search Functionality
 
-We will use a list of strings as our data source and filter this list based on the user's input in the search bar. Replace the `_MyHomePageState` class with the following code:
+We will use a list of strings as our data source and filter this list based on the user's input in the search bar. The app simulates an API call with a delay of 1000 milliseconds (1 second) and displays a CircularProgressIndicator while waiting for the search to complete. Replace the `_MyHomePageState` class with the following code:
 
 ```dart
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({Key? key}) : super(key: key);
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
 class _MyHomePageState extends State<MyHomePage> {
   final TextEditingController _searchController = TextEditingController();
   final List<String> _data = [
@@ -113,6 +122,7 @@ class _MyHomePageState extends State<MyHomePage> {
     'Watermelon',
   ];
   List<String> _filteredData = [];
+  bool _isLoading = false;
 
   @override
   void initState() {
@@ -127,13 +137,21 @@ class _MyHomePageState extends State<MyHomePage> {
     super.dispose();
   }
 
-  void _performSearch() {
+  Future<void> _performSearch() async {
+    setState(() {
+      _isLoading = true;
+    });
+
+    //Simulates waiting for an API call
+    await Future.delayed(const Duration(milliseconds: 1000));
+
     setState(() {
       _filteredData = _data
           .where((element) => element
               .toLowerCase()
               .contains(_searchController.text.toLowerCase()))
           .toList();
+      _isLoading = false;
     });
   }
 
@@ -160,15 +178,19 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
           ),
         ),
-        body: ListView.builder(
-          itemCount: _filteredData.length,
-          itemBuilder: (context, index) => ListTile(
-            title: Text(
-              _filteredData[index],
-              style: const TextStyle(color: Colors.white),
-            ),
-          ),
-        ),
+        body: _isLoading
+            ? const Center(
+                child: CircularProgressIndicator(color: Colors.white),
+              )
+            : ListView.builder(
+                itemCount: _filteredData.length,
+                itemBuilder: (context, index) => ListTile(
+                  title: Text(
+                    _filteredData[index],
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                ),
+              ),
         backgroundColor: Colors.deepPurple.shade900,
       );
 }
@@ -176,13 +198,13 @@ class _MyHomePageState extends State<MyHomePage> {
 
 This example implements filtering a list of strings according to the user's input in the search bar. Here is a break-down of how it works.
 
-- We declare a [`TextEditingController`](https://api.flutter.dev/flutter/widgets/TextEditingController-class.html) named `_searchController` to manage the user's input in the search bar. This allows us to listen for changes in the text field and perform actions accordingly.
+- The [`TextEditingController`](https://api.flutter.dev/flutter/widgets/TextEditingController-class.html) named `_searchController` listens for changes. This allows us to perform actions accordingly.
 
 - We create a list of strings called _data to act as our data source. This list contains various fruit names. We also create another list called _filteredData to store the filtered results based on the user's input.
 
 - In the `initState()` method, we initialize _filteredData with the content of _data. We also add a `listener`, `_performSearch`, to the `_searchController`. This listener function gets called whenever the user types something in the search bar.
 
-- We define a `_performSearch()` function that filters the _data list based on the user's input. Inside this function, we call `setState()` to update the UI with the new filtered data. We filter the elements using the `where()` method on the `_data` list. The filtering condition checks if each element in the list, when converted to lowercase, contains the user's input, also converted to lowercase. This makes the search case insensitive. After filtering, we store the result in the `_filteredData` list.
+- We define a `_performSearch()` function that filters the _data list based on the user's input. It simulates calling an API and waits for one second. Inside the function, we call `setState()` to update the UI with the new filtered data. We filter the elements using the `where()` method on the `_data` list. The filtering condition checks if each element in the list, when converted to lowercase, contains the user's input, also converted to lowercase. This makes the search case insensitive. After filtering, we store the result in the `_filteredData` list.
 
 - In the `build()` method, we create a `ListView.builder` to display the filtered data. This `ListView.builder` takes the length of the `_filteredData` list as its `itemCount` and uses a lambda function as its `itemBuilder`. This function receives the current context and index as parameters and returns a `ListTile` with the corresponding item's text from the `_filteredData` list.
 
