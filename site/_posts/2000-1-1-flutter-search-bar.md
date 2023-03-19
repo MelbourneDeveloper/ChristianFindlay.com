@@ -210,5 +210,65 @@ This example implements filtering a list of strings according to the user's inpu
 
 As a result, whenever a user types something in the search bar, the `_performSearch()` function filters the data source based on the input, and the `ListView.builder` updates the UI to display the filtered results.
 
+## Widget Test
+
+We also need to test the app. Full app widget tests are the best way to test Flutter apps. They can easily cover all the code instead of focusing on the logic only. Create a `test` folder if it doesn't exist and add the file `search_bar_example_test.dart`.
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_application_7/main.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  testWidgets('App should display AppBar with Search TextField',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
+  });
+
+  testWidgets('App should display CircularProgressIndicator when searching',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.enterText(find.byType(TextField), 'a');
+    await tester.pump();
+
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+    //Wait for the progress indicator to disappear
+    await tester.pumpAndSettle();
+
+    //Make sure it's gone
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
+
+  testWidgets('App should display search results after search is complete',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.enterText(find.byType(TextField), 'ap');
+    await tester.pump(const Duration(milliseconds: 1000));
+
+    //We expect 3 results
+    expect(find.byType(ListTile), findsNWidgets(3));
+  });
+
+  testWidgets('App should display no search results for non-existent query',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.enterText(find.byType(TextField), 'non-existent query');
+    await tester.pump(const Duration(milliseconds: 1000));
+
+    expect(find.byType(ListTile), findsNothing);
+  });
+}
+```
+
+The provided tests validate various aspects of a search bar app built using Flutter. The first test ensures that the app displays an `AppBar` containing a `TextField` for search input. The second test verifies that a CircularProgressIndicator is shown during the search process and disappears once the search is complete. The third test checks that the app displays the correct number of search results (in this case, three) after the search is completed. Finally, the fourth test confirms that the app displays no search results when a non-existent query is entered. These tests help ensure the app functions as expected, providing a solid foundation for further development and improvements.
+
+
 ## Conclusion
-This blog post guided you through the process of creating a search bar in Flutter and implementing search functionality. You can apply this to other data sources and use cases, such as searching for items in a database, filtering items from an API, or implementing more complex search algorithms.
+This blog post guided you through the process of creating a search bar in Flutter and implementing search functionality. You can apply this to other data sources and use cases, such as searching for items in a database, filtering items from an API, or implementing more complex search algorithms. Lastly, you learned how to test the search bar app using widget tests. 
