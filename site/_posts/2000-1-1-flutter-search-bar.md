@@ -3,8 +3,8 @@ layout: post
 title: "Add A Search Bar To The AppBar In Flutter"
 date: "2023/03/19 00:00:00 +0000"
 author: "Christian Findlay"
-post_image: "/assets/images/blog/antipatterns/header.jpg"
-image: "assets/images/blog/antipatterns/header.jpg"
+post_image: "/assets/images/blog/searchbar/search.gif"
+image: "/assets/images/blog/searchbar/search.gif"
 description: Learn to create a search bar in Flutter with this concise guide, covering TextEditingController for user input management, data filtering, and displaying results with ListView.builder. Enhance your app's interactivity and user experience.
 tags: 
 categories: [flutter]
