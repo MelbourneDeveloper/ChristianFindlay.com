@@ -210,7 +210,7 @@ This example implements filtering a list of strings according to the user's inpu
 
 As a result, whenever a user types something in the search bar, the `_performSearch()` function filters the data source based on the input, and the `ListView.builder` updates the UI to display the filtered results.
 
-## Widget Test
+## Widget Testing
 
 We also need to test the app. Full app widget tests are the best way to test Flutter apps. They can easily cover all the code instead of focusing on the logic only. Create a `test` folder if it doesn't exist and add the file `search_bar_example_test.dart`.
 
