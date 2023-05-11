@@ -33,5 +33,11 @@ This is a very simple example that matches on type:
 
 <iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=68bfd14dd9f66473f382c5b732fae405&split=70&mode=dart"></iframe>
 
+## Exhaustiveness Checking
+Exhaustiveness checking is a feature that gives compile-time errors if the switch expression does not cover all cases. For example, if you switch on a nullable Boolean (bool? b) without a case for null, you will get an error. However, a default case (_ or default) can cover all possible values, which makes any switch statement exhaustive.
+
+[Sealed types](https://dart.dev/language/class-modifiers#sealed) (another new Dart 3 feature) and enums are especially useful for switches because the compiler knows their possible values ahead of time, even without a default case. Applying the 'sealed' modifier to a class enables exhaustiveness checking when switching over its subclasses. If we add a new subclass to a sealed class, the switch expression would be incomplete. Exhaustiveness checking helps flag this. 
+
+<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=f734a8e08f0ff21657a54dc488d97053&split=70&mode=dart"></iframe>
 
 
