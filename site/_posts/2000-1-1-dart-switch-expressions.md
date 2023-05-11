@@ -57,6 +57,15 @@ Here is an example:
 
 <iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=1528d67474e7e37f1a90bc08de8ce12d&split=70&mode=dart"></iframe>
 
+## What Does This Mean For Flutter?
+The new syntax makes widget composition even more concise and readable. It also makes it easier to handle complex state management. One example is when handling async snapshots. In this scenario, Dart 2 allowed us to use nested ternaries as expressions. But, the switch expression gives us a new option. 
+
+This is a flutter example. Notice that we can compose the entire app with a single expression and the switch expression makes the async snapshot handling far less verbose.
+
+<figure>
+  <iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-flutter.html?id=14f042ee757148c1baabcd79dfffad48"></iframe>
+</figure>
+
 ## Conclusion
 Dart 3's new Switch Expression further adds functional programming to the language. It emphasizes expressions over statements and promotes concise, testable code. As Dart evolves, it merges the best of functional and imperative styles. This offers a versatile toolset for developers to craft efficient, robust applications. Dart signifies innovation and adaptability. This will further cement its place as a leading language for cross-platform application development.
 
