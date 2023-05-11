@@ -40,4 +40,12 @@ Exhaustiveness checking is a feature that gives compile-time errors if the switc
 
 <iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=f734a8e08f0ff21657a54dc488d97053&split=70&mode=dart"></iframe>
 
+If you add this new class to the example, the code will fail to compile with an exhaustiveness error.
 
+```dart
+class Rectangle extends Shape {
+  Rectangle(this.length, this.width);
+  final double length;
+  final double width;
+}
+```
