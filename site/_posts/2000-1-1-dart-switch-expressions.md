@@ -49,3 +49,14 @@ class Rectangle extends Shape {
   final double width;
 }
 ```
+
+## Matching On Records and Using Guard Clauses
+Dart 3 also introduces [records](https://dart.dev/language/records). Put simply, functions and expressions can return more than one value at a time. We can pattern match on records. This is a powerful feature that allows us to destructure complex data types and perform conditional execution. We can use the `when` keyword to specify a guard clause. This is a Boolean expression that must be true for the case to match. 
+
+Here is an example:
+
+<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=1528d67474e7e37f1a90bc08de8ce12d&split=70&mode=dart"></iframe>
+
+## Conclusion
+Dart 3's new Switch Expression further adds functional programming to the language. It emphasizes expressions over statements and promotes concise, testable code. As Dart evolves, it merges the best of functional and imperative styles. This offers a versatile toolset for developers to craft efficient, robust applications. Dart signifies innovation and adaptability. This will further cement its place as a leading language for cross-platform application development.
+
