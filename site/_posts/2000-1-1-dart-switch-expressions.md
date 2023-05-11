@@ -10,4 +10,19 @@ categories: flutter
 permalink: /blog/:title
 ---
 
-Dart 3 adds a new feature called Switch Expressions. Dart is a multi-paradigm language that supports both object-oriented and functional-style programming. Programmers have adopted it worldwide, primarily because of its simplicity, flexibility, and its seamless integration with the Flutter framework. The release of Dart 3 brought several new features and improvements around functional style programming, with the new switch expression being one.
+Dart 3 adds a new feature called [Switch Expressions](https://dart.dev/language/branches#switch-expressions). Dart is a multi-paradigm language that supports both object-oriented and functional-style programming. Programmers have adopted it worldwide, primarily because of its simplicity, flexibility, and its seamless integration with the Flutter framework. The release of Dart 3 brought several new features and improvements around functional style programming, with the new switch expression being one.
+
+## Expressions Over Statements
+
+Expressions and statements are two foundational concepts in coding. Expressions evaluate to a value. For example, they include arithmetic like `2 + 2` or more complex functions. Statements, in contrast, perform actions, such as assigning a value to a variable or controlling program flow. Expressions can be part of larger expressions, while statements can only execute an action and can't form part of larger expressions.
+
+The preference for expressions over statements is characteristic of functional programming. They emphasize data flow over action sequences and often lead to more concise and testable code. Imperative languages focus on statements and action sequences, which can be more straightforward but potentially lead to more complex code for intricate tasks. As languages evolve, the line between the two styles is getting blurry. Many languages, including Dart, incorporate more expressive features for more powerful and flexible programming.
+
+## What is a Switch Expression?
+The traditional Dart switch statement is imperative and procedural. It lacks the capability to return a value directly. The new switch expression is functional in nature. It is an expression rather than a statement, which means it evaluates to a value. This transformation is an important shift as it introduces a new functional programming aspect to Dart, a feature that modernizes the language and offers developers more flexibility and power.
+
+The switch statement is followed by a series of statements. But, the switch expression in Dart 3 uses syntax similar to arrow functions to map case clauses directly to values. This makes the code more concise, easier to read, and less prone to errors. Here's an example of how it works:
+
+<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=45452f771b2df8a4a4809fbca7a28568&split=70&mode=dart"></iframe>
+
+
