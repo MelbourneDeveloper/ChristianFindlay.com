@@ -125,125 +125,30 @@
   {% endif %}
   <!--/.page wise css-->
   
-  <!-- Emergency fixes - this must be last to override all other styles -->
+  <!-- Emergency fixes - these must be last to override all other styles -->
   <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/custom-fixes.css"/>
   <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/critical-fix.css"/>
-  
-  <style>
-    /* Inline critical CSS fixes for immediate effect */
-    body {
-      background-color: #121927 !important;
-      color: #e5e7eb !important;
-      overflow-x: hidden !important;
-    }
-    
-    .one-page-nav {
-      display: flex !important;
-      justify-content: center !important;
-      align-items: center !important;
-      background-color: #121927 !important;
-      padding: 1rem !important;
-      gap: 1.5rem !important;
-      flex-wrap: wrap !important;
-    }
-    
-    .one-page-nav a {
-      color: white !important;
-      text-decoration: none !important;
-      font-weight: 500 !important;
-      font-size: 1rem !important;
-      padding: 0.5rem 1rem !important;
-      border-radius: 0.25rem !important;
-      transition: background-color 0.2s ease !important;
-    }
-    
-    .one-page-nav a:hover {
-      background-color: rgba(255, 255, 255, 0.1) !important;
-    }
-    
-    /* Hide problematic elements */
-    #ChristianFindlay-com, 
-    .ChristianFindlay-com, 
-    [id*="ChristianFindlay"],
-    [class*="location"],
-    [class*="more"],
-    img[alt="x"] {
-      display: none !important;
-    }
-    
-    /* Clean up post layout */
-    .post, .blog-card {
-      background-color: #1a2235 !important;
-      border-radius: 0.5rem !important;
-      padding: 1.5rem !important;
-      margin-bottom: 2rem !important;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
-    }
-    
-    .post-content {
-      padding: 0 !important;
-    }
-    
-    .post-title, h1, h2, h3, h4, h5, h6 {
-      color: #e5e7eb !important;
-    }
-    
-    p, li {
-      color: #d1d5db !important;
-    }
-    
-    a {
-      color: #6e8cff !important;
-    }
-    
-    a:hover {
-      color: #a8bfff !important;
-    }
-    
-    /* Fix blog grid */
-    .blog.grid {
-      display: grid !important;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
-      gap: 2rem !important;
-    }
-    
-    /* Override any sidebar issues */
-    .sidebar {
-      margin-top: 0 !important;
-    }
-    
-    /* Fix containers */
-    .container {
-      width: 100% !important;
-      max-width: 1200px !important;
-      margin: 0 auto !important;
-      padding: 0 1rem !important;
-    }
-    
-    .wrapper {
-      padding: 3rem 0 !important;
-    }
-  </style>
+  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/navigation-fix.css"/>
+  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/blog-fix.css"/>
   
   {% if site.data.general_settings.google_analytics.enable %}
    {% include analytics.html %}
   {% endif %}
 
 </head>
-<body {% if page.overflow %} class="overflow-hidden" {% endif %}>
-
-  <!-- Emergency fixed navigation -->
-  <header class="site-header">
+<body {% if page.overflow %} class="overflow-hidden" {% endif %} data-path="{{ page.url }}">
+  <!-- Fixed Navigation -->
+  <header class="site-header" id="main-header">
     <div class="container">
-      <nav class="main-navigation">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/services/" class="nav-link">Services</a>
-        <a href="/about/" class="nav-link">About</a>
-        <a href="/portfolio/" class="nav-link">Portfolio</a>
-        <a href="/testimonials/" class="nav-link">Testimonials</a>
-        <a href="/faq/" class="nav-link">FAQ</a>
-        <a href="/contact/" class="nav-link">Contact</a>
-        <a href="/blog/" class="nav-link">Blog</a>
+      <nav class="main-navigation" id="main-nav">
+        <a href="/" class="nav-link" data-path="/">Home</a>
+        <a href="/services/" class="nav-link" data-path="/services/">Services</a>
+        <a href="/about/" class="nav-link" data-path="/about/">About</a>
+        <a href="/portfolio/" class="nav-link" data-path="/portfolio/">Portfolio</a>
+        <a href="/testimonials/" class="nav-link" data-path="/testimonials/">Testimonials</a>
+        <a href="/faq/" class="nav-link" data-path="/faq/">FAQ</a>
+        <a href="/contact/" class="nav-link" data-path="/contact/">Contact</a>
+        <a href="/blog/" class="nav-link" data-path="/blog/">Blog</a>
       </nav>
     </div>
   </header>
@@ -270,84 +175,6 @@
   
   <!-- Custom modern JavaScript -->
   <script src="{{relative_url}}/assets/js/main.js"></script>
-  
-  <script>
-    // Critical emergency fixes
-    document.addEventListener('DOMContentLoaded', function() {
-      // Remove duplicate elements
-      function removeDuplicateElements() {
-        // Remove any duplicate navigation
-        const duplicateNavs = document.querySelectorAll('.one-page-nav:not(:first-child)');
-        duplicateNavs.forEach(function(nav) {
-          nav.remove();
-        });
-        
-        // Remove problematic elements
-        const removeSelectors = [
-          '#ChristianFindlay-com', 
-          '.ChristianFindlay-com',
-          '[id*="ChristianFindlay"]',
-          '.location',
-          '.more',
-          'img[alt="x"]',
-          'a > img[alt="x"]',
-          '.content-wrapper > div > a:not(.nav-link)'
-        ];
-        
-        removeSelectors.forEach(function(selector) {
-          const elements = document.querySelectorAll(selector);
-          elements.forEach(function(el) {
-            el.remove();
-          });
-        });
-      }
-      
-      // Fix containers and layout
-      function fixContainers() {
-        const wrappers = document.querySelectorAll('.wrapper');
-        wrappers.forEach(function(wrapper) {
-          // Check if wrapper already has a container
-          if (!wrapper.querySelector(':scope > .container')) {
-            const container = document.createElement('div');
-            container.className = 'container';
-            // Move all children into the container
-            while (wrapper.firstChild) {
-              container.appendChild(wrapper.firstChild);
-            }
-            wrapper.appendChild(container);
-          }
-        });
-      }
-      
-      // Apply fixes
-      removeDuplicateElements();
-      fixContainers();
-      
-      // Fix the blog grid if it exists
-      const blogGrid = document.querySelector('.blog.grid');
-      if (blogGrid) {
-        // Clear any existing layout classes
-        blogGrid.className = 'blog grid';
-        
-        // Add proper grid styling
-        blogGrid.style.display = 'grid';
-        blogGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(300px, 1fr))';
-        blogGrid.style.gap = '2rem';
-      }
-      
-      // Fix any posts
-      const posts = document.querySelectorAll('.post');
-      posts.forEach(function(post) {
-        post.style.backgroundColor = '#1a2235';
-        post.style.borderRadius = '0.5rem';
-        post.style.overflow = 'hidden';
-        post.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
-        post.style.height = '100%';
-        post.style.display = 'flex';
-        post.style.flexDirection = 'column';
-      });
-    });
-  </script>
 </body>
 
 </html>
