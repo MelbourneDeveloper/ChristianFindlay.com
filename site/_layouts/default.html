@@ -48,7 +48,7 @@
   <meta property="og:type" content="website'" />
   {% endif %}
 
-  {% assign seo_description = "Christian Findlay, Melbourne's expert in Flutter and .NET development, offers tailored solutions for building high-performance apps. Book a session today to turn your ideas into reality with expert guidance on mobile, web, and scalable backend development." %}
+  {% assign seo_description = "Christian Findlay, Melbourne’s expert in Flutter and .NET development, offers tailored solutions for building high-performance apps. Book a session today to turn your ideas into reality with expert guidance on mobile, web, and scalable backend development." %}
 
   {% assign seo_blog_description = "Discover the latest insights and trends in the world of app development with Christian Findlay's Flutter and dotnet blog. This blog is a treasure trove of information for both beginners and seasoned developers, featuring in-depth articles, tutorials, and tips on Flutter and .NET technologies. Whether you're looking to enhance your coding skills, stay updated with the latest developments, or find practical solutions to complex programming challenges, our blog is your ultimate resource. Join the community of passionate developers and start elevating your Flutter and .NET expertise today!" %}
 
@@ -96,15 +96,6 @@
   <!-- Google Fonts -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   
-  <!-- CSS Files -->
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/bootstrap.min.css"/>
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/plugins.css"/>
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/revolution/css/settings.css"/>
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/revolution/css/layers.css"/>
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/revolution/css/navigation.css"/>
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/type/type.css"/>
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/style.css"/>
-  
   <!-- Custom modern CSS -->
   <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/fonts.css"/>
   <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/layout.css"/>
@@ -138,37 +129,11 @@
   {% endif %}
 
 </head>
-<body {% if page.overflow %} class="overflow-hidden" {% endif %} data-path="{{ page.url }}">
-  <!-- Fixed Navigation -->
-  <header class="site-header" id="main-header">
-    <div class="container">
-      <nav class="main-navigation" id="main-nav">
-        <a href="/" class="nav-link" data-path="/">Home</a>
-        <a href="/services/" class="nav-link" data-path="/services/">Services</a>
-        <a href="/about/" class="nav-link" data-path="/about/">About</a>
-        <a href="/portfolio/" class="nav-link" data-path="/portfolio/">Portfolio</a>
-        <a href="/testimonials/" class="nav-link" data-path="/testimonials/">Testimonials</a>
-        <a href="/faq/" class="nav-link" data-path="/faq/">FAQ</a>
-        <a href="/contact/" class="nav-link" data-path="/contact/">Contact</a>
-        <a href="/blog/" class="nav-link" data-path="/blog/">Blog</a>
-      </nav>
-    </div>
-  </header>
-
+<body {% if page.overflow %} class="overflow-hidden" {% endif %}>
   <div class="content-wrapper">
     {{ content }}
   </div>
-
-  <!-- Fixed Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-content">
-        <p>&copy; {{ site.time | date: '%Y' }} Christian Findlay. All rights reserved.</p>
-        <p>Director of <a href="https://www.nimblesite.co/">Nimblesite</a>, Melbourne's Premiere Flutter Development Agency.</p>
-      </div>
-    </div>
-  </footer>
-
+ 
   <!-- JavaScript -->
   <script src="{{relative_url}}/assets/js/jquery.min.js"></script>
   <script src="{{relative_url}}/assets/js/bootstrap.min.js"></script>

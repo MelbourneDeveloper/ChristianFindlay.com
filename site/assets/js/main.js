@@ -14,6 +14,9 @@ document.addEventListener('DOMContentLoaded', function() {
   // Initialize smooth scrolling
   initSmoothScrolling();
 
+  // Initialize owl carousel
+  initOwlCarousel();
+
   // Remove duplicate elements
   function removeDuplicateElements() {
     // Remove any duplicate navigation and problematic elements
@@ -323,5 +326,63 @@ function initSmoothScrolling() {
       // Update URL without jumping
       history.pushState(null, null, targetId);
     });
+  });
+}
+
+/**
+ * Initialize Owl Carousel for the "You Might Also Like" section
+ */
+function initOwlCarousel() {
+  if (typeof $.fn.owlCarousel === 'undefined') {
+    console.warn('Owl Carousel plugin not found');
+    return;
+  }
+
+  $('.owl-carousel').each(function() {
+    const $carousel = $(this);
+    
+    // Get data attributes
+    const margin = $carousel.data('margin') || 30;
+    const dots = $carousel.data('dots') !== undefined ? $carousel.data('dots') : true;
+    const autoplay = $carousel.data('autoplay') !== undefined ? $carousel.data('autoplay') : false;
+    const autoplayTimeout = $carousel.data('autoplay-timeout') || 5000;
+    const responsive = $carousel.data('responsive') || {
+      "0": { "items": 1 },
+      "768": { "items": 2 },
+      "992": { "items": 3 }
+    };
+    
+    // Initialize carousel
+    $carousel.owlCarousel({
+      margin: margin,
+      nav: false,
+      dots: dots,
+      autoplay: autoplay,
+      autoplayTimeout: autoplayTimeout,
+      responsive: responsive,
+      loop: false,
+      rewind: true,
+      onInitialized: fixCarouselHeight,
+      onResized: fixCarouselHeight,
+      onTranslated: fixCarouselHeight
+    });
+    
+    // Fix carousel height on initialization
+    function fixCarouselHeight(event) {
+      const items = $carousel.find('.owl-item');
+      items.height('auto');
+      
+      // Find the maximum height
+      let maxHeight = 0;
+      items.each(function() {
+        const height = $(this).height();
+        maxHeight = Math.max(maxHeight, height);
+      });
+      
+      // Set equal height to all items
+      if (maxHeight > 0) {
+        items.height(maxHeight);
+      }
+    }
   });
 } 
