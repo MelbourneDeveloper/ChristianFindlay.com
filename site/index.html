@@ -113,38 +113,6 @@ about_area:
       button_text: "let's chat about ai"
       button_url: "#contact"
 
-portfolios_area:
-  enable: true
-  title: "Portfolio"
-  sub_title: "This portfolio displays recent Flutter apps that are live in the store right now"
-  section_id: "portfolio"
-
-  portfolios:
-
-    - title: "Legacy 100th Torch Relay"
-      sub_title: "Phone App"
-      sm_img: "/assets/images/portfolio/legacy-home.webp"
-      big_img: "/assets/images/portfolio/legacy-route.webp"
-      url: "https://apps.apple.com/au/app/legacy-100th-torch-relay/id1618154550"
-      filters:
-        - apps
-
-    - title: "Octopus Members Portal 2"
-      sub_title: "Phone App"
-      sm_img: "/assets/images/art/og.jpg"
-      big_img: "/assets/images/art/ognotices.jpg"
-      url: "https://play.google.com/store/apps/details?id=au.com.octopusgroup.membersportalv2&hl=en_AU&gl=US"
-      filters:
-        - apps
-
-    - title: "Flutter Pulse"
-      sub_title: "Get the latest Flutter news and tutorials"
-      sm_img: "/assets/images/art/flutterpulse1.webp"
-      big_img: "/assets/images/art/flutterpulse2.webp"
-      url: "https://play.google.com/store/apps/details?id=com.christianfindlay.flutterpulse&hl=en_US&gl=NL"
-      filters:
-        - apps
-
 faq_area:
   section_id: "faq"
   enable: true
@@ -430,18 +398,18 @@ faq_area:
   <div class="wrapper bg-opacity-default">
     <div class="container inner">
       <div class="row">
-        <div class="col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+        <div class="col-md-12 col-lg-12">
           <div class="space60"></div>
           <h3 class="section-title mb-20 text-center">{{page.testimonials.title}}</h3>
-          <div class="basic-slider owl-carousel gap-small text-center" data-margin="30">
+          <div class="basic-slider owl-carousel gap-small" data-margin="20" data-dots="true" data-autoplay="true">
             {% for feedback in page.testimonials.feedback %}
             <div class="item">
               <blockquote class="icon larger">
                 <p>"{{feedback.quote}}"</p>
                 <div class="blockquote-details justify-content-center">
                   {% if feedback.image %}
-                  <div class="img-blob blob1">
-                    <img src="{{feedback.image}}" alt="{{feedback.name}}" />
+                  <div class="img-blob">
+                    <img src="{{feedback.image}}" alt="{{feedback.name}}" loading="eager" />
                   </div>
                   {% endif %}
                   <div class="info">
@@ -451,16 +419,11 @@ faq_area:
                 </div>
               </blockquote>
             </div>
-
             {% endfor %}
           </div>
-
         </div>
-
       </div>
-
       <div class="space60"></div>
-
     </div>
   </div>
 </section>

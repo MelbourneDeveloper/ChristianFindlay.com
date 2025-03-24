@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initSmoothScrolling();
   initOwlCarousel();
   optimizeContentWrappers();
+  initTestimonials(); // Add specific testimonials initialization
   
   //TODO: REMOVE THIS SHIT!! 
   //The dumbass LLM ignored the core problem and just 
@@ -236,6 +237,77 @@ document.addEventListener('DOMContentLoaded', function() {
           }
         });
       }
+    }
+  }
+  
+  // Initialize testimonials section
+  function initTestimonials() {
+    const testimonialSection = document.querySelector('#testimonials');
+    if (!testimonialSection) return;
+    
+    // Fix testimonial blockquotes
+    const blockquotes = testimonialSection.querySelectorAll('blockquote');
+    blockquotes.forEach(function(blockquote) {
+      // Ensure proper styling for blockquotes
+      blockquote.classList.add('testimonial-quote');
+      
+      // Fix paragraphs inside blockquotes
+      const paragraphs = blockquote.querySelectorAll('p');
+      paragraphs.forEach(function(p) {
+        // Remove any unnecessary line breaks or white space
+        p.innerHTML = p.innerHTML.replace(/\s+/g, ' ').trim();
+      });
+      
+      // Fix details section
+      const details = blockquote.querySelector('.blockquote-details');
+      if (details) {
+        details.style.display = 'flex';
+        details.style.alignItems = 'center';
+        details.style.justifyContent = 'flex-start';
+      }
+      
+      // Fix image blobs
+      const imgBlob = blockquote.querySelector('.img-blob');
+      if (imgBlob) {
+        // Remove any existing blob class that might be causing issues
+        imgBlob.classList.remove('blob1');
+        imgBlob.style.width = '70px';
+        imgBlob.style.height = '70px';
+        imgBlob.style.overflow = 'hidden';
+        imgBlob.style.borderRadius = '50%';
+        imgBlob.style.border = '3px solid rgba(255, 255, 255, 0.3)';
+        imgBlob.style.zIndex = '5';
+        imgBlob.style.position = 'relative';
+        imgBlob.style.display = 'block';
+        imgBlob.style.opacity = '1';
+        
+        // Fix image size inside blob
+        const img = imgBlob.querySelector('img');
+        if (img) {
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.objectFit = 'cover';
+          img.style.borderRadius = '50%';
+          img.style.display = 'block';
+          img.style.opacity = '1';
+          
+          // Force image loading
+          img.setAttribute('loading', 'eager');
+          if (img.complete) {
+            img.style.visibility = 'visible';
+          } else {
+            img.onload = function() {
+              img.style.visibility = 'visible';
+            };
+          }
+        }
+      }
+    });
+    
+    // Add testimonial styling to owl carousel elements
+    const carousel = testimonialSection.querySelector('.owl-carousel');
+    if (carousel) {
+      carousel.classList.add('testimonial-carousel');
     }
   }
   
@@ -505,43 +577,109 @@ function initOwlCarousel() {
     const dots = $carousel.data('dots') !== undefined ? $carousel.data('dots') : true;
     const autoplay = $carousel.data('autoplay') !== undefined ? $carousel.data('autoplay') : false;
     const autoplayTimeout = $carousel.data('autoplay-timeout') || 5000;
+    
+    // Special settings for testimonials section
+    const isTestimonial = $carousel.closest('#testimonials').length > 0;
+    
     const responsive = $carousel.data('responsive') || {
       "0": { "items": 1 },
-      "768": { "items": 2 },
-      "992": { "items": 3 }
+      "768": { "items": isTestimonial ? 2 : 2 },
+      "992": { "items": isTestimonial ? 3 : 3 }
     };
     
-    // Initialize carousel
+    // Initialize carousel with specific settings for testimonials
     $carousel.owlCarousel({
-      margin: margin,
-      nav: false,
-      dots: dots,
-      autoplay: autoplay,
-      autoplayTimeout: autoplayTimeout,
-      responsive: responsive,
-      loop: false,
+      margin: isTestimonial ? 20 : margin,
+      nav: true,
+      navText: ['<i class="jam jam-arrow-left"></i>', '<i class="jam jam-arrow-right"></i>'],
+      dots: true,
+      autoplay: isTestimonial ? true : autoplay,
+      autoplayTimeout: isTestimonial ? 7000 : autoplayTimeout,
+      responsive: isTestimonial ? {
+        "0": { "items": 1 },
+        "768": { "items": 2 },
+        "992": { "items": 3 }
+      } : responsive,
+      loop: true,
       rewind: true,
-      onInitialized: equalizeCarouselHeight,
-      onResized: equalizeCarouselHeight,
-      onTranslated: equalizeCarouselHeight
+      autoHeight: false,
+      items: isTestimonial ? 3 : 3,
+      stagePadding: isTestimonial ? 20 : 0,
+      onInitialized: function(event) {
+        if (isTestimonial) {
+          // Force visibility for Nav buttons and profile images
+          setTimeout(function() {
+            $carousel.find('.owl-nav').css('display', 'flex');
+            $carousel.find('.owl-nav button').css('opacity', '1');
+            $carousel.find('.img-blob').css('opacity', '1');
+            $carousel.find('.img-blob img').css('opacity', '1');
+            equalizeTestimonialHeight(event);
+          }, 100);
+        } else {
+          equalizeCarouselHeight(event);
+        }
+      },
+      onResized: function(event) {
+        if (isTestimonial) {
+          setTimeout(function() {
+            equalizeTestimonialHeight(event);
+          }, 100);
+        } else {
+          equalizeCarouselHeight(event);
+        }
+      },
+      onTranslated: function(event) {
+        if (isTestimonial) {
+          setTimeout(function() {
+            equalizeTestimonialHeight(event);
+          }, 100);
+        } else {
+          equalizeCarouselHeight(event);
+        }
+      }
     });
     
-    // Equalize carousel item heights for consistent appearance
-    function equalizeCarouselHeight(event) {
+    // Special function for testimonial height equalization
+    function equalizeTestimonialHeight(event) {
       const items = $carousel.find('.owl-item');
       items.height('auto');
       
-      // Find the maximum height
-      let maxHeight = 0;
+      // Reset blockquote heights
+      items.find('blockquote').css('height', 'auto');
+      
+      // Separately calculate max height for blockquotes, avoiding full height item setting
+      let maxBlockquoteHeight = 0;
       items.each(function() {
-        const height = $(this).height();
-        maxHeight = Math.max(maxHeight, height);
+        const blockquote = $(this).find('blockquote');
+        const height = blockquote.outerHeight();
+        maxBlockquoteHeight = Math.max(maxBlockquoteHeight, height);
       });
       
-      // Set equal height to all items
-      if (maxHeight > 0) {
-        items.height(maxHeight);
+      // Set equal height to all blockquotes, not the entire item
+      if (maxBlockquoteHeight > 0) {
+        items.find('blockquote').height(maxBlockquoteHeight);
       }
+    }
+
+    // Standard equalizer for other carousels
+    function equalizeCarouselHeight(event) {
+      setTimeout(function() {
+        const items = $carousel.find('.owl-item');
+        items.height('auto');
+        
+        // Find the maximum height
+        let maxHeight = 0;
+        items.each(function() {
+          const height = $(this).height();
+          maxHeight = Math.max(maxHeight, height);
+        });
+        
+        // Set equal height to all items
+        if (maxHeight > 0) {
+          items.height(maxHeight);
+          $carousel.find('.owl-stage').height(maxHeight);
+        }
+      }, 100);
     }
   });
 }
@@ -551,6 +689,13 @@ function initOwlCarousel() {
  */
 function loadOwlCarousel() {
   if (typeof $.fn.owlCarousel === 'undefined') {
+    // First load font awesome for navigation arrows
+    const fontAwesome = document.createElement('link');
+    fontAwesome.rel = 'stylesheet';
+    fontAwesome.href = 'https://cdn.jsdelivr.net/npm/jam-icons@2.0.0/css/jam-icons.min.css';
+    document.head.appendChild(fontAwesome);
+    
+    // Then load Owl Carousel scripts and styles
     const script = document.createElement('script');
     script.src = 'https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js';
     script.onload = function() {
