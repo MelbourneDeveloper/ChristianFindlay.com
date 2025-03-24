@@ -2,23 +2,20 @@
  * ChristianFindlay.com - Main JavaScript
  */
 document.addEventListener('DOMContentLoaded', function() {
-  // Initialize navigation
+  // Initialize core functionality
   initNavigation();
-
-  // Initialize syntax highlighting
   initSyntaxHighlighting();
-
-  // Add copy button to code blocks
   addCopyButtons();
-
-  // Initialize smooth scrolling
   initSmoothScrolling();
-
-  // Initialize owl carousel
   initOwlCarousel();
+  optimizeContentWrappers();
+  
+  //TODO: REMOVE THIS SHIT!! 
+  //The dumbass LLM ignored the core problem and just 
+  //patched it up like this FFS.
 
-  // Remove duplicate elements
-  function removeDuplicateElements() {
+  // Remove duplicate elements and clean DOM
+  function cleanupDOM() {
     // Remove any duplicate navigation and problematic elements
     const removeSelectors = [
       '.one-page-nav', 
@@ -30,7 +27,8 @@ document.addEventListener('DOMContentLoaded', function() {
       'img[alt="x"]',
       'a > img[alt="x"]',
       '.content-wrapper > div > a:not(.nav-link)',
-      'nav:not(#main-nav)'
+      'nav:not(#main-nav)',
+      '.content-wrapper .content-wrapper'
     ];
     
     removeSelectors.forEach(function(selector) {
@@ -45,8 +43,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   
-  // Fix containers and layout
-  function fixContainers() {
+  // Organize containers for proper layout
+  function organizeContainers() {
     const wrappers = document.querySelectorAll('.wrapper');
     wrappers.forEach(function(wrapper) {
       // Check if wrapper already has a container
@@ -58,6 +56,49 @@ document.addEventListener('DOMContentLoaded', function() {
           container.appendChild(wrapper.firstChild);
         }
         wrapper.appendChild(container);
+      }
+    });
+  }
+  
+  // Optimize content wrapper nesting
+  function optimizeContentWrappers() {
+    // Handle multiple nested content-wrapper divs
+    const nestedWrappers = document.querySelectorAll('.content-wrapper .content-wrapper');
+    nestedWrappers.forEach(function(nestedWrapper) {
+      // Get all child nodes
+      const childNodes = Array.from(nestedWrapper.childNodes);
+      
+      // Get parent wrapper
+      const parentWrapper = nestedWrapper.parentNode;
+      
+      // Move all children to parent and remove nested wrapper
+      childNodes.forEach(function(node) {
+        parentWrapper.insertBefore(node, nestedWrapper);
+      });
+      
+      // Remove the now-empty nested wrapper
+      if (nestedWrapper.parentNode) {
+        nestedWrapper.parentNode.removeChild(nestedWrapper);
+      }
+    });
+    
+    // Consolidate content-wrapper divs that might have ended up with the same parent
+    const firstLevelWrappers = document.querySelectorAll('.content-wrapper');
+    firstLevelWrappers.forEach(function(wrapper, index) {
+      if (index > 0) {
+        const prevWrapper = firstLevelWrappers[index - 1];
+        if (wrapper.parentNode === prevWrapper.parentNode) {
+          // Move children of this wrapper to the first wrapper
+          const childNodes = Array.from(wrapper.childNodes);
+          childNodes.forEach(function(node) {
+            prevWrapper.appendChild(node);
+          });
+          
+          // Remove this wrapper
+          if (wrapper.parentNode) {
+            wrapper.parentNode.removeChild(wrapper);
+          }
+        }
       }
     });
   }
@@ -88,13 +129,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   
-  // Fix the blog grid if it exists
-  function fixBlogGrid() {
+  // Optimize blog grid layout
+  function optimizeBlogGrid() {
     const blogGrid = document.querySelector('.blog.grid');
     if (!blogGrid) return;
     
-    // Clear any existing layout classes that might conflict
-    blogGrid.classList.add('grid-fixed');
+    // Apply grid-specific styling
+    blogGrid.classList.add('grid-optimized');
     
     // Ensure proper display for the row and isotope elements inside
     const rowsAndIsotope = blogGrid.querySelectorAll('.row, .isotope');
@@ -103,7 +144,7 @@ document.addEventListener('DOMContentLoaded', function() {
       element.style.width = '100%';
     });
     
-    // Fix the grid items
+    // Optimize grid items
     const items = blogGrid.querySelectorAll('.item, .post');
     items.forEach(function(item) {
       item.style.width = '100%';
@@ -113,43 +154,43 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   
-  // Fix post styling
-  function fixPosts() {
-    // Fix any posts
+  // Enhance post styling
+  function enhancePostStyling() {
+    // Process all posts
     const posts = document.querySelectorAll('.post');
     posts.forEach(function(post) {
-      // Add styling to make posts look better
-      post.classList.add('post-fixed');
+      // Add enhanced styling
+      post.classList.add('post-enhanced');
       
-      // Fix post content padding if needed
+      // Process post content padding
       const postContent = post.querySelector('.post-content');
       if (postContent) {
-        postContent.classList.add('post-content-fixed');
+        postContent.classList.add('post-content-enhanced');
       }
       
-      // Fix post images if they exist
+      // Process post images
       const postFigure = post.querySelector('figure');
       if (postFigure) {
-        postFigure.classList.add('post-figure-fixed');
+        postFigure.classList.add('post-figure-enhanced');
       }
     });
   }
   
-  // Fix sidebar styling
-  function fixSidebar() {
+  // Enhance sidebar styling
+  function enhanceSidebarStyling() {
     const sidebar = document.querySelector('.sidebar');
     if (!sidebar) return;
     
-    sidebar.classList.add('sidebar-fixed');
+    sidebar.classList.add('sidebar-enhanced');
     
-    // Fix sidebar widgets
+    // Process sidebar widgets
     const widgets = sidebar.querySelectorAll('.widget');
     widgets.forEach(function(widget) {
-      widget.classList.add('widget-fixed');
+      widget.classList.add('widget-enhanced');
     });
   }
   
-  // Add class to body based on the current page
+  // Set body class based on current page
   function setBodyClass() {
     const currentPath = document.body.getAttribute('data-path');
     if (!currentPath) return;
@@ -163,19 +204,55 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
   
-  // Initialize all fixes
-  function initFixes() {
-    removeDuplicateElements();
-    fixContainers();
+  // Optimize homepage layout
+  function optimizeHomePageLayout() {
+    // Check if we're on the home page
+    if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+      // Optimize hero section proportions
+      const heroSection = document.querySelector('#home');
+      if (heroSection) {
+        heroSection.style.marginTop = '0';
+        heroSection.style.paddingTop = '60px';
+      }
+      
+      // Optimize services section spacing
+      const servicesSection = document.querySelector('#services');
+      if (servicesSection) {
+        servicesSection.style.marginTop = '40px';
+      }
+      
+      // Process nested content-wrapper divs
+      const contentWrappers = document.querySelectorAll('.content-wrapper');
+      if (contentWrappers.length > 1) {
+        // Keep only the outermost content-wrapper
+        contentWrappers.forEach(function(wrapper, index) {
+          if (index > 0 && wrapper.parentElement && wrapper.parentElement.classList.contains('content-wrapper')) {
+            // This is a nested content-wrapper, move its children up and remove it
+            const parent = wrapper.parentElement;
+            while (wrapper.firstChild) {
+              parent.insertBefore(wrapper.firstChild, wrapper);
+            }
+            wrapper.remove();
+          }
+        });
+      }
+    }
+  }
+  
+  // Initialize all enhancements
+  function initEnhancements() {
+    cleanupDOM();
+    organizeContainers();
     setActiveNavLinks();
-    fixBlogGrid();
-    fixPosts();
-    fixSidebar();
+    optimizeBlogGrid();
+    enhancePostStyling();
+    enhanceSidebarStyling();
     setBodyClass();
+    optimizeHomePageLayout();
     
     // Set up mutation observer to continuously clean the DOM
     const observer = new MutationObserver(function() {
-      removeDuplicateElements();
+      cleanupDOM();
     });
     
     observer.observe(document.body, { 
@@ -184,25 +261,28 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   
-  // Run all the fixes
-  initFixes();
+  // Run all enhancements
+  initEnhancements();
 });
 
 /**
  * Handle navigation functionality
  */
 function initNavigation() {
-  // Set active navigation links
-  const currentPath = document.body.getAttribute('data-path');
+  // Set active navigation links based on current URL
+  const currentPath = window.location.pathname;
   const navLinks = document.querySelectorAll('.nav-link');
   
-  if (!currentPath) return;
-  
+  // Add data-path attributes to navigation links if missing
   navLinks.forEach(function(link) {
+    if (!link.getAttribute('data-path')) {
+      link.setAttribute('data-path', link.getAttribute('href'));
+    }
+    
     const linkPath = link.getAttribute('data-path');
     
     // Handle active states
-    if (linkPath === '/' && currentPath === '/') {
+    if (linkPath === '/' && (currentPath === '/' || currentPath === '/index.html')) {
       link.classList.add('active');
     } 
     else if (linkPath !== '/' && currentPath.startsWith(linkPath)) {
@@ -214,11 +294,78 @@ function initNavigation() {
     }
   });
   
-  // Remove any duplicate navigation systems
-  const duplicateNavs = document.querySelectorAll('.one-page-nav, nav:not(#main-nav)');
-  duplicateNavs.forEach(function(nav) {
-    nav.style.display = 'none';
+  // Handle header transparency on scroll for homepage
+  if (currentPath === '/' || currentPath === '/index.html') {
+    const header = document.getElementById('header');
+    if (header) {
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+    }
+  }
+  
+  // Enhance hero section/images
+  if (currentPath === '/' || currentPath === '/index.html') {
+    const heroImage = document.querySelector('#home img');
+    if (heroImage) {
+      heroImage.style.maxHeight = '70vh';
+      heroImage.style.borderRadius = '10px';
+      heroImage.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+    }
+  }
+  
+  // Handle mobile navigation toggle
+  const toggleButtons = document.querySelectorAll('.navbar-toggler');
+  toggleButtons.forEach(function(button) {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const target = this.closest('.navbar').querySelector('.navbar-collapse');
+      if (target) {
+        if (target.classList.contains('show')) {
+          target.classList.remove('show');
+          target.style.height = '0';
+        } else {
+          target.classList.add('show');
+          target.style.height = 'auto';
+        }
+      }
+    });
   });
+  
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', function(event) {
+    const navbarCollapse = document.querySelector('.navbar-collapse.show');
+    if (navbarCollapse && !event.target.closest('.navbar')) {
+      navbarCollapse.classList.remove('show');
+      navbarCollapse.style.height = '0';
+    }
+  });
+  
+  // Close mobile menu when clicking a link
+  navLinks.forEach(function(link) {
+    link.addEventListener('click', function() {
+      const navbarCollapse = document.querySelector('.navbar-collapse.show');
+      if (navbarCollapse) {
+        navbarCollapse.classList.remove('show');
+        navbarCollapse.style.height = '0';
+      }
+    });
+  });
+  
+  // Remove duplicate navigation systems
+  setTimeout(function() {
+    const duplicateNavs = document.querySelectorAll('.navbar:not(:first-of-type)');
+    duplicateNavs.forEach(function(nav) {
+      if (nav.parentElement && nav.parentElement !== document.getElementById('header')) {
+        nav.parentElement.remove();
+      }
+    });
+  }, 100);
 }
 
 /**
@@ -252,7 +399,7 @@ function initSyntaxHighlighting() {
         langLabel.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
         langLabel.style.borderBottomLeftRadius = '0.25rem';
         
-        // Make sure pre is positioned relative
+        // Ensure pre has relative positioning for proper label placement
         pre.style.position = 'relative';
         pre.appendChild(langLabel);
       }
@@ -283,7 +430,7 @@ function addCopyButtons() {
     copyButton.style.cursor = 'pointer';
     copyButton.style.zIndex = '10';
     
-    // Make sure pre is positioned relative
+    // Ensure pre has relative positioning for proper button placement
     pre.style.position = 'relative';
     
     // Add copy functionality
@@ -319,11 +466,11 @@ function initSmoothScrolling() {
       e.preventDefault();
       
       window.scrollTo({
-        top: targetElement.offsetTop - 80, // Account for fixed header
+        top: targetElement.offsetTop - 80, // Account for header height
         behavior: 'smooth'
       });
       
-      // Update URL without jumping
+      // Update URL without page jump
       history.pushState(null, null, targetId);
     });
   });
@@ -333,8 +480,20 @@ function initSmoothScrolling() {
  * Initialize Owl Carousel for the "You Might Also Like" section
  */
 function initOwlCarousel() {
-  if (typeof $.fn.owlCarousel === 'undefined') {
+  if (typeof $.fn === 'undefined' || typeof $.fn.owlCarousel === 'undefined') {
     console.warn('Owl Carousel plugin not found');
+    
+    // Load jQuery if not available
+    if (typeof $ === 'undefined') {
+      const script = document.createElement('script');
+      script.src = 'https://code.jquery.com/jquery-3.6.0.min.js';
+      script.onload = function() {
+        loadOwlCarousel();
+      };
+      document.head.appendChild(script);
+    } else {
+      loadOwlCarousel();
+    }
     return;
   }
 
@@ -362,13 +521,13 @@ function initOwlCarousel() {
       responsive: responsive,
       loop: false,
       rewind: true,
-      onInitialized: fixCarouselHeight,
-      onResized: fixCarouselHeight,
-      onTranslated: fixCarouselHeight
+      onInitialized: equalizeCarouselHeight,
+      onResized: equalizeCarouselHeight,
+      onTranslated: equalizeCarouselHeight
     });
     
-    // Fix carousel height on initialization
-    function fixCarouselHeight(event) {
+    // Equalize carousel item heights for consistent appearance
+    function equalizeCarouselHeight(event) {
       const items = $carousel.find('.owl-item');
       items.height('auto');
       
@@ -385,4 +544,29 @@ function initOwlCarousel() {
       }
     }
   });
+}
+
+/**
+ * Load Owl Carousel script if not already loaded
+ */
+function loadOwlCarousel() {
+  if (typeof $.fn.owlCarousel === 'undefined') {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js';
+    script.onload = function() {
+      initOwlCarousel();
+    };
+    document.head.appendChild(script);
+    
+    // Also load the CSS
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css';
+    document.head.appendChild(link);
+    
+    const linkTheme = document.createElement('link');
+    linkTheme.rel = 'stylesheet';
+    linkTheme.href = 'https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css';
+    document.head.appendChild(linkTheme);
+  }
 } 
