@@ -30,11 +30,18 @@
     <div class="footer-section">
       <h3>Connect With Me</h3>
       <div class="social-icons">
-        {% for social_link in site.data.general_settings.social_accounts.links %}
-        <a href="{{social_link.url}}" aria-label="{{social_link.icon | replace: 'jam jam-', '' | capitalize}}">
-          <i class="{{social_link.icon}}"></i>
+        <a href="https://www.linkedin.com/in/christian-findlay/" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
         </a>
-        {% endfor %}
+        <a href="https://twitter.com/CFDevelop" aria-label="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://www.facebook.com/cfdevelop/" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.youtube.com/channel/UCBEdRhnuksiUnLonJT9lIaw" aria-label="YouTube">
+          <i class="fab fa-youtube"></i>
+        </a>
       </div>
       <p>Get the latest updates on Flutter and mobile development:</p>
       <a href="/blog" class="blog-button">Visit the Blog</a>
