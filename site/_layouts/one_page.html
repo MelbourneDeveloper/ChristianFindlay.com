@@ -1,27 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
+---
+layout: default
+---
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="shortcut icon" href="{{relative_url}}/assets/images/favicon.ico" />
-  <title>{% if page.title %} {{ page.title }} {% else %} {{ site.title }}{% endif %}</title>
-  
-  <!-- Google Fonts -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  
-  <!-- Core CSS -->
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/style.css"/>
-</head>
+{% include one_page_nav.html %}
 
-<body>
-  {% include one_page_nav.html %}
-  
-  <div class="content-wrapper">
-    {{ content }}
-  </div>
+<main class="main-content">
+  {{ content }}
+</main>
 
-  <script src="{{relative_url}}/assets/js/main.js"></script>
-</body>
-
-</html>
+{% include footer_2.html %}
