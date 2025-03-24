@@ -488,8 +488,38 @@ p {
   }
 }
 
+/* Kill all the duplicate content */
+body > *:not(.navbar, .content-wrapper, div[class^="nimble_"]),
+.offcanvas-info,
+.widget,
+.location,
+.more,
+[id*="follow"],
+[class*="follow"],
+body > a:not(.navbar-brand),
+body > p,
+body > h1,
+body > h2,
+body > h3,
+body > ul:not(.navbar-nav),
+body > nav:not(.navbar),
+body > em,
+body > i,
+body > span,
+[class*="space"],
+.inverse-text {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: absolute !important;
+  pointer-events: none !important;
+}
 
-/* Main navigation styling */
+/* Clean up the main navigation */
 .navbar {
   position: fixed;
   top: 0;
@@ -497,7 +527,6 @@ p {
   right: 0;
   z-index: 9999;
   background-color: var(--darker);
-  padding: 0;
   height: 60px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
@@ -508,6 +537,8 @@ p {
   align-items: center;
   height: 100%;
   padding: 0 var(--spacing-4);
+  max-width: var(--container-max-width);
+  margin: 0 auto;
 }
 
 .navbar-brand {
@@ -515,18 +546,12 @@ p {
   font-weight: 600;
   color: var(--primary) !important;
   text-decoration: none;
-  padding: 0;
-  margin: 0;
-}
-
-.navbar-collapse {
-  height: 100%;
 }
 
 .navbar-nav {
   display: flex;
   align-items: center;
-  gap: var(--spacing-1);
+  gap: var(--spacing-4);
   height: 100%;
   margin: 0;
   padding: 0;
@@ -535,8 +560,6 @@ p {
 
 .nav-item {
   height: 100%;
-  margin: 0;
-  padding: 0;
 }
 
 .nav-link {
@@ -551,20 +574,53 @@ p {
   transition: all 0.2s;
 }
 
-.nav-link:hover,
-.nav-link.active {
+.nav-link:hover {
   color: var(--primary);
   background-color: rgba(110, 140, 255, 0.1);
 }
 
 /* Content spacing */
 .content-wrapper {
-  padding-top: 60px;
+  padding-top: 80px;
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding-left: var(--spacing-4);
+  padding-right: var(--spacing-4);
 }
 
 /* Gallery spacing */
 div[class^="nimble_"] {
   margin-top: var(--spacing-8);
+  width: 100%;
+}
+
+/* Mobile navigation */
+@media (max-width: 768px) {
+  .navbar-nav {
+    display: none;
+  }
+  
+  .navbar-collapse.show .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background-color: var(--darker);
+    padding: var(--spacing-4);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .nav-item {
+    width: 100%;
+  }
+  
+  .nav-link {
+    padding: var(--spacing-3) var(--spacing-4);
+    justify-content: center;
+  }
 }
 
 /* Post Page Styles */
@@ -901,21 +957,6 @@ tr:hover td {
   outline: none;
 }
 
-/* Responsive Fixes */
-@media (max-width: 768px) {
-  .post-title {
-    font-size: 1.75rem;
-  }
-  
-  .author-box {
-    flex-direction: column;
-  }
-  
-  .sidebar {
-    margin-top: var(--spacing-8);
-  }
-}
-
 /* Utility Classes */
 .text-primary { color: var(--primary) !important; }
 .text-white { color: white !important; }
@@ -932,3 +973,145 @@ tr:hover td {
 .items-center { align-items: center !important; }
 .justify-between { justify-content: space-between !important; }
 .gap-4 { gap: var(--spacing-4) !important; }
+
+/* Blog Grid Layout */
+.blog.grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: var(--spacing-8);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .blog.grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.post {
+  background-color: var(--light);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.post:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.post-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.post-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition);
+}
+
+.post:hover .post-image img {
+  transform: scale(1.05);
+}
+
+.post-content {
+  padding: var(--spacing-6);
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.post-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--gray-600);
+  margin-bottom: var(--spacing-4);
+  line-height: 1.4;
+}
+
+.post-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-title a:hover {
+  color: var(--primary);
+}
+
+.post-excerpt {
+  color: var(--gray-500);
+  margin-bottom: var(--spacing-4);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.post-meta {
+  margin-top: auto;
+  font-size: 0.875rem;
+  color: var(--gray-400);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+/* Fix the blog page wrapper */
+.wrapper.light-wrapper {
+  padding: var(--spacing-8) 0;
+  background-color: var(--dark);
+}
+
+.wrapper .container.inner {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-4);
+}
+
+/* Fix the row and column layout */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 calc(var(--spacing-4) * -1);
+}
+
+.col-lg-8,
+.col-lg-4 {
+  padding: 0 var(--spacing-4);
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .col-lg-8 {
+    width: 66.666667%;
+  }
+  
+  .col-lg-4 {
+    width: 33.333333%;
+  }
+}
+
+/* Clean up sidebar spacing */
+.sidebar {
+  margin-top: 0;
+  padding-top: var(--spacing-8);
+}
+
+@media (min-width: 992px) {
+  .sidebar {
+    padding-top: 0;
+  }
+}
+
+/* Remove isotope classes that might interfere */
+.isotope {
+  display: contents;
+}
+
+.grid-sizer {
+  display: none;
+}
