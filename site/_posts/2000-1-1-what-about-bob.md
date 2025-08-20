@@ -1,6 +1,18 @@
-# What about Bob? Ideology, Cult Status and Cargo Cult Programming in the Software Industry
+---
+layout: post
+title: "What about Bob? Ideology, Cult Status and Cargo Cult Programming in the Software Industry"
+date: "2025/08/20 00:00:00 +0000"
+author: "Christian Findlay"
+post_image: "/assets/images/blog/upgradedotnet/header.jpg"
+image: "/assets/images/blog/upgradedotnet/header.jpg"
+tags: uncle-bob
+categories: [tech]
+permalink: /blog/:title
+description: ""
+keywords: []
+---
 
-Robert C. Martin (Uncle Bob) is an American software engineer, instructor, and author. He has written many influential books on software engineering and a signatory to the [Agile Manifesto](https://en.wikipedia.org/wiki/Agile_software_development#The_Agile_Manifesto). I've been trying to write about Uncle Bob and his work for years, but could never quite find the right words. This post is not so much about Uncle Bob, as it is about the nature of authority and the effect it has on groups of people like those in the software industry.
+[Robert C. Martin (Uncle Bob) is an American software engineer, instructor, and author](https://en.wikipedia.org/wiki/Robert_C._Martin). He has written many influential books on software engineering and a signatory to the [Agile Manifesto](https://en.wikipedia.org/wiki/Agile_software_development#The_Agile_Manifesto). I've been trying to write about Uncle Bob and his work for years, but could never quite find the right words. This post is not so much about Uncle Bob, as it is about the nature of authority and the effect it has on groups of people like those in the software industry.
 
 Let's start by saying that whether you have read any books by Uncle Bob or not, you have most likely been influenced by his work. Your team probably uses "Clean Architecture" or follows "Clean Code" practices in some sense. They are almost de facto standards when using languages like Java or C#. But, have you read the books? Do you know exactly what they are about?
 
@@ -8,9 +20,11 @@ Well, I'm not here to inform you about what are in his books, but suffice it to 
 
 The TLDR is that the nuance in Uncle Bob's work is often lost and what we are stuck with instead is a caricature that probably does more harm than good to the software industry. I haven't read his books. That's not because I don't think they'd be good. It's because I think that most people I work with are uninterested in the actual content, and are more interested in the dogma the industry has foisted upon them that were at one point Uncle Bob's actual teachings.
 
-Much like religious dogma, software dogma gets bastardized, watered down and homogenized into bite sized nuggets of diseminable garbage aimed at your cerebelum. 
+> Much like religious dogma, software dogma gets bastardized, watered down and homogenized into bite sized nuggets of disseminable garbage aimed at your cerebelum. 
 
-What I am talking about is ideology. I don't think that Uncle Bob ever intended on pushing ideology, but I do believe that ideology is the net effect of what much of the thought leading 
+![Nuggets of Dogma Pointed at the Cerrebelum](/assets/images/blog/bob/dogma.png)
+
+What I am talking about is ideology. I don't think that Uncle Bob ever intended on pushing ideology, but I do believe that ideology is the net effect of what much of the thought leading aspect of the software industry produces. 
 
 Software developers follow architectural patterns they know are problematic, implementing complex abstractions that triple maintenance costs while claiming to pursue "clean" code. This phenomenon embodies what philosopher [Slavoj Žižek calls ideological cynicism](https://medium.com/@ryanbuttner/ideology-as-fetishism-a-zizekian-critique-of-contemporary-capitalism-6c8b6b6c9d1e): "They know it, but they are doing it anyway." At the center of this unconscious orthodoxy stands Robert C. Martin—Uncle Bob—whose nuanced ideas about software architecture have been transformed into rigid dogma that damages the very systems they were meant to improve.
 
