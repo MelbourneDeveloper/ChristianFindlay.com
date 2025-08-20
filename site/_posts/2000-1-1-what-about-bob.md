@@ -4,9 +4,13 @@ Robert C. Martin (Uncle Bob) is an American software engineer, instructor, and a
 
 Let's start by saying that whether you have read any books by Uncle Bob or not, you have most likely been influenced by his work. Your team probably uses "Clean Architecture" or follows "Clean Code" practices in some sense. They are almost de facto standards when using languages like Java or C#. But, have you read the books? Do you know exactly what they are about?
 
-Well, I'm not here to inform you about what are in his books, but suffice it to say that a lot of people have not, myself included. If you want to know, then I suggest that you go and read those books for yourself. What I'm here to talk about is how Uncle Bob's words have affected the industry and what that means for the current state of the software industry. 
+Well, I'm not here to inform you about what are in his books, but suffice it to say that a lot of people have not read his books, myself included. If you want to know what is in those books, then I suggest that you go and read them for yourself. What I'm here to talk about is how Uncle Bob's words have affected the industry and what that means for the current state of the software industry. 
 
-The TLDR is that the nuance in Uncle Bob's work is often lost and 
+The TLDR is that the nuance in Uncle Bob's work is often lost and what we are stuck with instead is a caricature that probably does more harm than good to the software industry. I haven't read his books. That's not because I don't think they'd be good. It's because I think that most people I work with are uninterested in the actual content, and are more interested in the dogma the industry has foisted upon them that were at one point Uncle Bob's actual teachings.
+
+Much like religious dogma, software dogma gets bastardized, watered down and homogenized into bite sized nuggets of diseminable garbage aimed at your cerebelum. 
+
+What I am talking about is ideology. I don't think that Uncle Bob ever intended on pushing ideology, but I do believe that ideology is the net effect of what much of the thought leading 
 
 Software developers follow architectural patterns they know are problematic, implementing complex abstractions that triple maintenance costs while claiming to pursue "clean" code. This phenomenon embodies what philosopher [Slavoj Žižek calls ideological cynicism](https://medium.com/@ryanbuttner/ideology-as-fetishism-a-zizekian-critique-of-contemporary-capitalism-6c8b6b6c9d1e): "They know it, but they are doing it anyway." At the center of this unconscious orthodoxy stands Robert C. Martin—Uncle Bob—whose nuanced ideas about software architecture have been transformed into rigid dogma that damages the very systems they were meant to improve.
 
