@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "The Government Switched Off the AI I Was Paying For"
+title: "The US Government Switched Off Anthropic's Most Powerful AI for the Entire World"
 description: "The US government ordered Anthropic to disable Fable 5 and Mythos 5 for every foreign national on Earth. Here is what this export ban means for developers, for Anthropic, and for the future of AI."
 date: "2026/06/13 00:00:00 +0000"
 author: "Christian Findlay"
-post_image: "/assets/images/blog/ai/header.jpg"
-image: "/assets/images/blog/ai/header.jpg"
+post_image: "/assets/images/blog/ai-export-ban/header.webp"
+image: "/assets/images/blog/ai-export-ban/header.webp"
 tags: ai
 categories: [software development]
 permalink: /blog/:title
@@ -19,7 +19,7 @@ It is worth slowing down on what actually happened here, because it is far bigge
 
 ## What actually happened
 
-Let me lay out the facts, because they matter and they are well documented.
+The facts matter here, and they are well documented.
 
 On 12 June 2026, Anthropic received a directive from the US government at 5:21pm ET and, within hours, [disabled both Fable 5 and Mythos 5 for every single customer](https://www.cnbc.com/2026/06/12/anthropic-disables-access-to-fable-5-and-mythos-5-to-comply-with-government-directive.html) — not just foreign ones — because that was the only way to guarantee compliance. Anthropic's [own statement](https://www.anthropic.com/news/fable-mythos-access) describes the "net effect" plainly: "we must abruptly disable Fable 5 and Mythos 5 for all our customers to ensure compliance. Access to all other Anthropic models will not be affected."
 
@@ -39,13 +39,13 @@ Here is the part that should give everyone pause. The government did not, accord
 
 So what was the terrifying jailbreak? In Anthropic's words: "To date, the government has only given us verbal evidence of a potential narrow, non-universal jailbreak, which essentially consists of asking the model to read a specific codebase and fix any software flaws."
 
-Read that again. The capability that supposedly threatens national security is *asking an AI to read code and fix the bugs in it.* That is the single most common thing I do with these tools. It is the thing I was doing on Friday. Anthropic goes further and says it "validated that the level of capability displayed there is widely available from other models (including OpenAI's GPT-5.5), and is used every day by the defenders who keep systems safe."
+Read that again. The capability that supposedly threatens national security is *asking an AI to read code and fix the bugs in it* — the single most common, mundane thing developers do with these tools every single day. Anthropic goes further and says it "validated that the level of capability displayed there is widely available from other models (including OpenAI's GPT-5.5), and is used every day by the defenders who keep systems safe."
 
 [Axios reports](https://www.axios.com/2026/06/12/anthropic-trump-mythos-fable-national-security) the chain of events: another company claimed it could jailbreak Mythos, this alarmed the administration, the administration tried to get Anthropic to pause the launch, Anthropic declined, and the export-control letter followed. Anthropic's blunt assessment of the standard being applied: "If this standard was applied across the industry, we believe it would essentially halt all new model deployments for all frontier model providers."
 
 ## To be fair: Washington's fear is not irrational
 
-I want to steel-man the government here, because the strongest version of the worry is real. The Mythos family is genuinely frightening on cybersecurity. When Anthropic previewed it in April, [its own red team reported](https://red.anthropic.com/2026/mythos-preview/) that Mythos Preview "is capable of identifying and then exploiting zero-day vulnerabilities in every major operating system and every major web browser when directed by a user to do so" — and that engineers with no security training could get a complete working exploit overnight. That is not nothing. [Former US National Cyber Director Kemba Walden called Mythos](https://fortune.com/2026/04/23/anthropic-mythos-ai-cybersecurity-critical-infrastructure-kemba-walden/) "a clarion call to address weaknesses in our cyber ecosystem," describing a model that "autonomously builds and chains exploits — and then covers its tracks."
+It is only fair to put the government's case at its strongest, because the underlying worry is real. The Mythos family is genuinely frightening on cybersecurity. When Anthropic previewed it in April, [its own red team reported](https://red.anthropic.com/2026/mythos-preview/) that Mythos Preview "is capable of identifying and then exploiting zero-day vulnerabilities in every major operating system and every major web browser when directed by a user to do so" — and that engineers with no security training could get a complete working exploit overnight. That is not nothing. [Former US National Cyber Director Kemba Walden called Mythos](https://fortune.com/2026/04/23/anthropic-mythos-ai-cybersecurity-critical-infrastructure-kemba-walden/) "a clarion call to address weaknesses in our cyber ecosystem," describing a model that "autonomously builds and chains exploits — and then covers its tracks."
 
 So I get why officials are nervous. But notice that Anthropic *anticipated* exactly this. Fable 5 was deliberately shipped as "[Mythos on a leash](https://cyberscoop.com/anthropic-claude-fable-5-release-mythos-guardrails/)" — its classifiers route sensitive cyber, bio, and chem queries to a weaker model, Opus 4.8, and Anthropic kept the full-strength Mythos behind the vetted Project Glasswing circle. The company built the deployment controls *first*, then the government overrode them by banning the leashed version too. If the fear is real, the remedy still has to make sense — and recalling the safeguarded model while the same capability stays on sale elsewhere does not.
 
@@ -127,8 +127,8 @@ We have even seen the blueprint written down. The [AI Diffusion Rule](https://ww
 
 ## Wrap-up
 
-I am a customer who lost access, so I am not pretending to be neutral. But the neutral facts are damning enough on their own. The trigger was a model fixing a bug. The mechanism was an export-control deemed-export rule designed for munitions and microchips. The blast radius was every foreign national on Earth, including Anthropic's own staff. The legal theory has lost in court before. And the predictable result is to weaken American AI companies while doing nothing to remove the capability from the world, because the same capability ships in a competitor's product today.
+The facts are damning enough on their own. The trigger was a model fixing a bug. The mechanism was an export-control deemed-export rule designed for munitions and microchips. The blast radius was every foreign national on Earth, including Anthropic's own staff. The legal theory has lost in court before. And the predictable result is to weaken American AI companies while doing nothing to remove the capability from the world, because the same capability ships in a competitor's product today.
 
-If the United States wants to lead in AI, this is precisely how it loses that lead — not to a better model, but to its own willingness to make its best companies unusable to everyone outside its borders. I hope Anthropic is right that this is a misunderstanding and gets reversed quickly. But the precedent has now been set, and precedents are sticky. The rest of us — the foreign nationals, the paying customers, the people just trying to fix their code on a Friday — are watching very closely, and we are already thinking about our hedges.
+If the United States wants to lead in AI, this is precisely how it loses that lead — not to a better model, but to its own willingness to make its best companies unusable to everyone outside its borders. Anthropic may well be right that this is a misunderstanding that gets reversed quickly. But the precedent has now been set, and precedents are sticky. The developers, startups, and enterprises outside America who built on these models — and the foreign-national engineers who built the models in the first place — are watching very closely, and many are already thinking about their hedges.
 
 *I will update this post as more primary documentation becomes public. As of writing, the government had not released the underlying directive, and Anthropic said it would [share more details over the following 24 hours](https://www.anthropic.com/news/fable-mythos-access).*
