@@ -19,7 +19,7 @@ It is worth slowing down on what actually happened here, because it is far bigge
 
 ## What actually happened
 
-The facts matter here, and they are well documented.
+The facts are critical here. They are well documented.
 
 On 12 June 2026, Anthropic received a directive from the US government at 5:21pm ET and, within hours, [disabled both Fable 5 and Mythos 5 for every single customer](https://www.cnbc.com/2026/06/12/anthropic-disables-access-to-fable-5-and-mythos-5-to-comply-with-government-directive.html) — not just foreign ones — because that was the only way to guarantee compliance. Anthropic's [own statement](https://www.anthropic.com/news/fable-mythos-access) describes the "net effect" plainly: "we must abruptly disable Fable 5 and Mythos 5 for all our customers to ensure compliance. Access to all other Anthropic models will not be affected."
 
