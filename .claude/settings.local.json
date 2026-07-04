@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dart pub get:*)",
+      "Bash(dart compile js:*)"
+    ],
+    "deny": [],
+    "ask": []
+  },
+  "autoMemoryEnabled": false
+}
