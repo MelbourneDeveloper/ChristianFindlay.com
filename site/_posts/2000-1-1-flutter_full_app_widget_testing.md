@@ -9,20 +9,7 @@ description: Discover the benefits of full app widget testing in Flutter, and le
 tags: testing
 categories: flutter
 permalink: /blog/:title
-hide_banner: true
 ---
-
-<a href="https://pub.dev/packages/ioc_container" class="adbanner" target="_blank"
-  rel="noopener noreferrer">
-
-  <div class="adbannericon">
-    <img src="/assets/images/icons/ioc_container.png">
-  </div>
-  <div class="adbannercontent">
-    <h1>Testing</h1>
-    <p>Testing!</p>
-  </div>
-</a>
 
 Testing is a critical aspect of software development. It ensures the quality and reliability of an app and allows you to make changes over time without the fear of bugs occurring. Flutter has several [types of tests](https://docs.flutter.dev/testing), including unit tests, widget tests, and integration tests. Unit testing focuses on testing the logic of individual components of an application. While this can sometimes be useful for isolating the logic, it does not test the UI, and this is the most important part of a Flutter app. 
 

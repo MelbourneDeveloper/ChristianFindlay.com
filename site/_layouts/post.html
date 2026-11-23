@@ -11,8 +11,7 @@ layout: default
           <div class="post mb-0">
             {% if page.post_image %}
             <figure class="rounded text-center">
-              <img src="{{page.post_image}}" alt="{{page.title}}" {% if page.post_image_size %}
-                style="{{page.post_image_size}}" {% endif %} />
+              <img src="{{page.post_image}}" alt="{{page.title}}" {% if page.post_image_size %} style="{{page.post_image_size}}" {% endif %} />
             </figure>
             {% endif %}
             <div class="space40"></div>
@@ -34,7 +33,7 @@ layout: default
                 {% endif %}
               </div>
 
-              {% if page.categories contains "flutter" and page.hide_banner != true %}
+              {% if page.categories contains "flutter" %}
               <a href="https://pub.dev/packages/ioc_container" class="adbanner" target="_blank"
                 rel="noopener noreferrer">
 
