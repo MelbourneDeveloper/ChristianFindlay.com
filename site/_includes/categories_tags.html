@@ -1,30 +1,29 @@
 <div class="sidebar-widget categories">
-  <h4 class="widget-title">Categories</h4>
-  <div class="divider"></div>
-  <div class="category-list">
+  <h4>Categories</h4>
+  <ul class="category-list">
     {% assign categories = site.categories | sort %}
     {% for category in categories %}
       {% assign category_name = category[0] %}
       {% assign category_slug = category_name | slugify %}
-      <div class="category-item">
-        {% if category_name == "dotnet" %}
-        <a href="{{ site.baseurl }}/category/{{ category_slug }}/" class="category-name">.NET</a>
-        {% else %}
-        <a href="{{ site.baseurl }}/category/{{ category_slug }}/" class="category-name">{{ category_name | capitalize | replace: "-", " " }}</a>
-        {% endif %}
-        <span class="count">{{ category[1].size }}</span>
-      </div>
+      <li>
+        <a href="{{ site.baseurl }}/category/{{ category_slug }}/">
+          {% if category_name == "dotnet" %}
+          .NET
+          {% else %}
+          {{ category_name | capitalize | replace: "-", " " }}
+          {% endif %}
+          <span class="count">({{ category[1].size }})</span>
+        </a>
+      </li>
     {% endfor %}
-  </div>
+  </ul>
 </div>
 
 <div class="sidebar-widget tags">
-  <h4 class="widget-title">Tags</h4>
-  <div class="divider"></div>
+  <h4>Tags</h4>
   <div class="tag-cloud">
-    {% assign tags = site.tags | sort_natural %}
-    {% assign sorted_tags = tags | sort: '1.size' | reverse %}
-    {% for tag in sorted_tags %}
+    {% assign tags = site.tags | sort %}
+    {% for tag in tags %}
       {% assign tag_name = tag[0] %}
       {% assign tag_slug = tag_name | slugify %}
       <a href="{{ site.baseurl }}/tag/{{ tag_slug }}/" class="tag-link">
@@ -33,100 +32,7 @@
         {% else %}
         {{ tag_name | capitalize | replace: "-", " " }}
         {% endif %}
-        <span class="tag-count">{{ tag[1].size }}</span>
       </a>
     {% endfor %}
   </div>
-</div>
-
-<style>
-  .sidebar-widget {
-    margin-bottom: 40px;
-    background-color: rgba(25, 33, 52, 0.6);
-    border-radius: 16px;
-    padding: 25px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  }
-  
-  .widget-title {
-    font-size: 22px;
-    font-weight: 600;
-    color: #fff;
-    margin-bottom: 12px;
-    letter-spacing: 0.5px;
-  }
-  
-  .divider {
-    height: 3px;
-    background: #4681f4;
-    margin-bottom: 20px;
-    width: 60px;
-    border-radius: 3px;
-  }
-  
-  .category-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  
-  .category-item {
-    display: flex;
-    justify-content: space-between;
-    border-bottom: 1px solid rgba(70, 129, 244, 0.2);
-    padding-bottom: 10px;
-  }
-  
-  .category-name {
-    color: #4681f4;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 500;
-    transition: color 0.2s;
-  }
-  
-  .category-name:hover {
-    color: #04d9ff;
-  }
-  
-  .count {
-    color: #fff;
-    font-size: 14px;
-    background-color: #4681f4;
-    border-radius: 20px;
-    padding: 2px 10px;
-    font-weight: 500;
-  }
-  
-  .tag-cloud {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  
-  .tag-link {
-    color: #fff;
-    text-decoration: none;
-    background-color: #2d3a5d;
-    border-radius: 6px;
-    padding: 6px 12px;
-    font-size: 14px;
-    transition: all 0.2s;
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid rgba(70, 129, 244, 0.3);
-  }
-  
-  .tag-link:hover {
-    background-color: #4681f4;
-    transform: translateY(-2px);
-  }
-  
-  .tag-count {
-    font-size: 12px;
-    background-color: rgba(255, 255, 255, 0.2);
-    border-radius: 20px;
-    padding: 1px 6px;
-    margin-left: 6px;
-  }
-</style> 
+</div> 
