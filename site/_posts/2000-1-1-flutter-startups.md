@@ -4,12 +4,13 @@ title: "Why Flutter Is The Best Choice For Startups"
 date: "2023/03/19 00:00:00 +0000"
 author: "Christian Findlay"
 post_image: "/assets/images/portfolio/flutter.svg"
+post_image_height: 300
 image: "/assets/images/portfolio/flutter.svg"
-post_image_size: width:50%
 description: 
 tags: startups apps cross-platform
 categories: [flutter]
 permalink: /blog/:title
+canonical_url: https://www.nimblesite.co/blog/flutter-startups
 ---
 
 As a startup, choosing the right technology stack to build your first app is critical. The technology you choose will significantly impact your product's success and speed of development. One popular option for building mobile apps is [Flutter](https://flutter.dev/), a UI toolkit developed by Google. This article explores why Flutter is an excellent choice for startups building their first app. We'll also compare Flutter with other popular frameworks.
@@ -115,3 +116,5 @@ class GradientButton extends StatelessWidget {
 
 ## Conclusion
 It's essential to choose a technology stack that can help you build high-performance apps quickly and efficiently. Flutter is an excellent choice for startups building their first app because it offers customizable UI, a single codebase, high performance, and a development experience that your team will love. With Flutter, you can build visually stunning apps with expressive and flexible designs that are responsive and smooth. Moreover, Flutter's robust testing tools and powerful debugging toolkit make it easier for developers to test and optimize their apps for speed and efficiency. So, if you're a startup looking to build your first app, Flutter is definitely worth considering.
+
+This [article](https://www.nimblesite.co/blog/flutter-startups) belongs to [Nimblesite](https://www.nimblesite.co). Read more from their blog [here](https://www.nimblesite.co/blog).

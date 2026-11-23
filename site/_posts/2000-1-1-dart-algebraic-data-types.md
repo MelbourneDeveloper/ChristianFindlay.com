@@ -3,13 +3,13 @@ layout: post
 title: "Dart: Algebraic Data Types"
 date: "2024/07/05 00:00:00 +0000"
 author: "Christian Findlay"
-post_image: "/assets/images/blog/adts/ADTs.png"
-image: "/assets/images/blog/adts/ADTs.png"
+post_image: "/assets/images/blog/adts/ADTs.webp"
+post_image_width: 1200
+image: "/assets/images/blog/adts/ADTs.webp"
 description: Explore Algebraic Data Types (ADTs) in Dart 3.0+. Learn about sum and product types, see examples in F# and Kotlin, and discover powerful pattern matching in Dart with switch expressions. Learn functional programming skills with ADTs.
 tags: dart adts functional-programming records fsharp
 categories: flutter
 permalink: /blog/:title
-post_image_width: 1792px
 ---
 Algebraic Data Types (ADTs) are a powerful functional programming concept that allows developers to model complex data structures more elegantly than traditional object-oriented classes. They are composite types, meaning that they combine other types. Dart 3.0 introduced sealed classes and [pattern matching](https://en.wikipedia.org/wiki/Pattern_matching), which made ADTs possible in Dart 3. [Dart Switch Expressions](https://www.christianfindlay.com/blog/dart-switch-expressions) leverage pattern matching well. This article explains the concept of ADTs, how to use them in Dart, and why using them with pattern matching solves so many traditional code-design problems that OOP languages tend to struggle with.
 
@@ -199,7 +199,7 @@ double area(Shape shape) => switch (shape) {
 
 ## Pattern Matching in Dart
 
-Let's explore some sophisticated [pattern-matching](https://dart.dev/language/patterns) examples in Dart to showcase the power of ADTs. See my library [nadz](https://pub.dev/packages/nadz) for more complete examples of Result objects as ADTs.
+Let's explore some sophisticated [pattern-matching](https://dart.dev/language/patterns) examples in Dart to showcase the power of ADTs. See my library [nadz](https://pub.dev/packages/nadz) for more complete examples of Result objects as ADTs. This library is also loaded with extension methods to make working with ADTs easier.
 
 ```dart
 sealed class Result<T> {
@@ -278,6 +278,61 @@ main() {
 ```
 
 ADTs are a great choice for tree structures in Dart because any element could be a `Node` or a `Leaf`.
+
+## Avoid Casting and Unnecessary Assignments
+
+FP encourages the use of expressions. Expressions are generally more concise than imperative statements. Instead of writing code in a step-by-step way, expressions return the value of one or more operations. Pattern matching with constructs like Dart switch expressions allow you to write fluid expressions that don't require unnecessary variable assignments or casting. 
+
+While this point is not strictly about ADTs, it illustrates how a shift towards expressions over statements can generally improve your code. ADTs help you move your code in this direction.
+
+Consider these three functions. 
+
+```dart
+import 'dart:convert';
+
+void main() {
+  final jsonMap = jsonDecode('{ "test": 123 }');
+
+  final one = numberWithCasting(jsonMap as Map<String, dynamic>);
+  final two = numberWithTypePromotion(jsonMap);
+  final three = numberWithSwitch(jsonMap);
+
+  print(one);
+  print(two);
+  print(three);
+}
+
+int numberWithCasting(
+  Map<String, dynamic> jsonMap,
+) {
+  if (jsonMap['test'] is int) {
+    return jsonMap['test'] as int;
+ }
+  return -1;
+}
+
+int numberWithTypePromotion(
+  Map<String, dynamic> jsonMap,
+) {
+  final test = jsonMap['test'];
+  if (test is int) return test;
+  return -1;
+}
+
+int numberWithSwitch(
+  Map<String, dynamic> jsonMap,
+) =>
+    switch (jsonMap['test']) {
+      final int value => value,
+ _ => -1,
+ };
+```
+
+Notice that the first two functions require you to either cast the type to `int` with `as` or make a variable assignment. There is nothing inherently wrong with the extra assignment in `numberWithTypePromotion`, but the naming of the variable can detract from the readability of the function and make the code more verbose. 
+
+On the other hand, casting is generally bad because it can cause exceptions. Avoiding the `as` keyword is generally advisable, even in cases where it obviously does not cause an issue. If someone refactors this code, they may separate the type check from the cast, and then the cast becomes dangerous. 
+
+The third function, `numberWithSwitch,` addresses both issues by eliminating the need for a variable assignment and combining the type check with the switch. The switch only returns the value if the expected type occurs and allows us to safely deal with other cases.
 
 ## Records
 

@@ -1,17 +1,45 @@
 ---
 layout: post
 title: "Mastering Material Design 3: The Complete Guide to Theming in Flutter"
-date: "2023/05/04 00:00:00 +0000"
+date: "2024/01/04 00:00:00 +0000"
 author: "Christian Findlay"
-post_image: "/assets/images/blog/materialdesign/logo.png"
-post_image_size: width:30%
-image: "/assets/images/blog/materialdesign/logo.png"
+post_image: "/assets/images/blog/materialdesign/logo.webp"
+post_image_height: 300
+post_image_width: 300
+image: "/assets/images/blog/materialdesign/logo.webp"
 description: Master Material Design 3 Theming in Flutter with this comprehensive guide. Explore custom themes with ThemeData, define color palettes with ColorScheme, and learn how to adhere to Material Design guidelines. Discover how to override colors, customize typography, and automate theme switching in Flutter. Perfect for Flutter developers looking to enhance their UI design skills and create visually stunning, user-friendly applications.
 categories: flutter
+tags: material-design
 permalink: /blog/:title
+keywords: [
+  "Flutter Material 3",
+  "Material Design 3 Flutter",
+  "ThemeData Flutter",
+  "Flutter ColorScheme",
+  "Material 3 theming",
+  "Dark mode Flutter",
+  "Flutter typography",
+  "Material 3 colors",
+  "Flutter UI design",
+  "Theme switching Flutter",
+  "Material Design guidelines",
+  "Flutter widget theming",
+  "Flutter app development",
+  "Material 3 shape theming",
+  "Flutter theme best practices",
+  "Material Design color system",
+  "Flutter theme debugging",
+  "Material 3 implementation",
+  "Flutter theme customization",
+  "Material Design typography"
+]
 ---
 
-One of the most common questions developers ask when working with Flutter is how to efficiently manage themes to create visually appealing and consistent UIs across their apps. Themes are part of the design system we use. Flutter apps usually use Material Design or Cupertino, but this article focuses on theming with [Material Design 3](https://m3.material.io/). This article details how to create, customize, and apply themes in your Flutter applications.
+One of the most common questions developers ask when working with Flutter is how to efficiently manage themes to create visually appealing and consistent UIs across their apps. Themes are part of the design system we use. Flutter apps usually use Material Design or Cupertino, but this article focuses on theming with [Material Design 3](https://m3.material.io/). 
+
+> **Note**: As of Flutter 3.16, Material Design 3 is enabled by default for new apps. While you can still explicitly set `useMaterial3: true` in your `ThemeData` for clarity, it's no longer required. This article assumes you're using Flutter 3.16 or later.
+
+This article details how to create, customize, and apply themes in your Flutter applications.
 
 ## Theming
 
@@ -59,34 +87,46 @@ The `ThemeData` class encapsulates a Material Design theme's colors, typography,
 
 #### Creating a Custom Theme
 
-Create a `ThemeData` instance and assign values to the properties you wish to customize. Let's create a custom theme and apply it to our Flutter app. You can try this out in [Dartpad](https://dartpad.dev/). Just modify the existing default app there. Ensure you set `useMaterial3` to true because this tells Flutter you want to use the latest version of Material Design, which is three.
+Create a `ThemeData` instance and assign values to the properties you wish to customize. Let's create a custom theme and apply it to our Flutter app. You can try this out in [Dartpad](https://dartpad.dev/). Just modify the existing default app there. MD3 is now the default design system in Flutter so you don't need to configure anything, but you can still explicitly set `useMaterial3` to true if you want to make your intentions clear.
 
 ```dart
 ThemeData lightTheme = ThemeData(
-  brightness: Brightness.light,
-  useMaterial3: true,
+  useMaterial3: true, // This is not necessary or recommended anymore.
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: Colors.pink,
+    brightness: Brightness.light,
+  ),
   textTheme: const TextTheme(
     displayLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
-    bodyLarge: TextStyle(fontSize: 18, color: Colors.black87),
+    bodyLarge: TextStyle(fontSize: 18),
   ),
-  appBarTheme: const AppBarTheme(
-    color: Colors.blue,
-    iconTheme: IconThemeData(color: Colors.white),
-  ),
-  colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
 );
 ```
+
+The most important part of MD3 theming is the `ColorScheme`. Instead of setting individual colors, you can use `ColorScheme.fromSeed()` to generate a complete, harmonious color scheme from a single seed color. This ensures your app follows MD3 color guidelines and has good contrast ratios. It's also the easiest way to get up and running without needing to harmonize the colors yourself.
 
 #### Applying the ThemeData Instance
 
 Pass the custom theme to the `theme` property of the `MaterialApp` widget.
 
 ```dart
-MaterialApp(
-  title: 'Custom Theme Demo',
-  theme: lightTheme,
-  home: MyHomePage(),
-);
+void main() {
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Custom Theme Demo',
+      theme: lightTheme,
+      home: Scaffold(
+        body: Center(
+          child: ElevatedButton(
+            child: Text('Hello, Flutter!'),
+            onPressed: () {},
+          ),
+        ),
+      ),
+    ),
+  );
+}
 ```
 
 #### Using the Theme Properties
@@ -102,24 +142,24 @@ Text(
 
 #### Dark and Light Themes
 
-Flutter also allows you to define separate themes for dark and light modes. You can set the `darkTheme` property of the `MaterialApp` widget. Make sure you set the `ColorScheme`'s `brightness` property to `Brightness.dark` to indicate it's a dark theme.
+Flutter also allows you to define separate themes for dark and light modes. You can set the `darkTheme` property of the `MaterialApp` widget. In Material Design 3, it's recommended to use the same seed color for both light and dark themes to maintain consistency, only changing the brightness.
 
 ```dart
 ThemeData darkTheme = ThemeData(
+  useMaterial3: true,
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: Colors.blue,  // Use the same seed color as light theme
+    brightness: Brightness.dark,
+  ),
+  // Optional: Customize specific theme attributes
   textTheme: const TextTheme(
     displayLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
-    bodyLarge: TextStyle(fontSize: 18, color: Colors.white70),
-  ),
-  appBarTheme: const AppBarTheme(
-    color: Colors.red,
-    iconTheme: IconThemeData(color: Colors.white),
-  ),
-  colorScheme: ColorScheme.fromSeed(
-    seedColor: Colors.red,
-    brightness: Brightness.dark,
+    bodyLarge: TextStyle(fontSize: 18),
   ),
 );
 ```
+
+The `ColorScheme.fromSeed` constructor automatically adjusts all colors to be appropriate for dark mode while maintaining the same color harmony as your light theme. This ensures a consistent brand identity across both themes.
 
 #### Applying Dark ThemeData Instance
 
@@ -148,28 +188,41 @@ MaterialApp(
 
 ## The Importance of ColorScheme in Material Design 3
 
-Flutter widgets pay particular attention to the `ColorScheme` in your theme data. They use the colors here for default color values.
+Flutter widgets pay particular attention to the `ColorScheme` in your theme data. The `ColorScheme` is the foundation of Material Design 3's color system and determines how your app's colors work together.
 
 #### What is ColorScheme?
 
-[`ColorScheme`](https://api.flutter.dev/flutter/material/ColorScheme-class.html) is a class that defines the set of colors that your app can use. It should have a cohesive set of colors and follow the Material Design [color system](https://m3.material.io/styles/color/the-color-system). It contains properties for primary, secondary, surface, background, error, and other colors that make up your application's color palette. 
+[`ColorScheme`](https://api.flutter.dev/flutter/material/ColorScheme-class.html) is a class that defines the complete set of colors used by Material Design 3. It includes not just primary and secondary colors, but also surface colors, container colors, and on-colors (colors used for content on top of other colors). The scheme ensures proper contrast ratios and accessibility.
 
-In Material Design 3, `ColorScheme` plays an even more significant role. It defines the default colors for many widgets and provides a straightforward way to create adaptive themes that work well in light and dark modes. 
+In Material Design 3, the recommended way to create a `ColorScheme` is using `ColorScheme.fromSeed()`. This method generates a complete, harmonious color scheme from a single color, following Material Design 3's color system rules. Here are the key color roles it generates:
+
+- Primary colors: Used for key components and actions
+- Secondary colors: Used for less prominent components
+- Tertiary colors: Used for contrasting accents
+- Error colors: Used for error states
+- Surface colors: Used for backgrounds and surfaces
+- Container colors: Used for contained elements
+- On-colors: Used for content appearing on top of any of the above colors
 
 #### Default colors in Material Design 3
 
-The primary purpose of a `ColorScheme` is to define a set of default colors for your app, which then applies to various widgets and UI elements. In Material Design 3, many components and themes rely on the `ColorScheme` to determine their default colors. This makes it easier to create a consistent color palette for your app while adhering to Material Design guidelines.
+The primary purpose of a `ColorScheme` is to provide a cohesive set of colors that work together. In Material Design 3, components automatically use the appropriate colors from your `ColorScheme`. This makes it easier to create a consistent color palette while adhering to Material Design guidelines.
 
-When creating a `ThemeData` object for your app, you can define a custom `ColorScheme` by using the [`ColorScheme.fromSeed()`](https://api.flutter.dev/flutter/material/ColorScheme/ColorScheme.fromSeed.html) (recommended for Material Design 3) or by specifying each color property individually. This example generates the colors from the seed color blue.
+Here's how to create a `ThemeData` with a custom `ColorScheme`:
 
 ```dart
 ThemeData(
   useMaterial3: true,
   colorScheme: ColorScheme.fromSeed(
     seedColor: Colors.blue,
+    // Optional: Customize specific colors
+    secondary: Colors.teal,  // Override a specific color if needed
+    brightness: Brightness.light,
   ),
 )
 ```
+
+While you can override specific colors in the `ColorScheme`, it's recommended to use `ColorScheme.fromSeed()` without overrides when possible, as it ensures all colors work together harmoniously and meet accessibility guidelines.
 
 ## Identifying How Widgets Get Their Default Color
 
@@ -255,23 +308,13 @@ You should try to utilize the `ColorScheme` colors because if you get these righ
 
 #### Override Default Colors
 
-In Material Design 3, [`ElevatedButton`](https://api.flutter.dev/flutter/material/ElevatedButton-class.html), [`OutlinedButton`](https://api.flutter.dev/flutter/material/OutlinedButton-class.html), and [`TextButton`](https://api.flutter.dev/flutter/material/TextButton-class.html) all use the `ColorScheme` to derive their default colors. However, you can override the default colors for these widgets by setting the `style` property of the specific button or by overriding the button's type's specific style. 
+In Material Design 3, while you can override specific colors for widgets, it's recommended to first try using the default color assignments that come from your `ColorScheme`. If you need to override colors, there are three levels where you can do this:
 
-For example, you can override the background color for `ElevatedButton` only like this. Note that we need to convert the color to a [`MaterialStateProperty<Color?>`](https://api.flutter.dev/flutter/material/MaterialStateProperty-class.html). This is because the background color can change depending on the state of the button. This example makes the button red in any state.
+1. **ColorScheme Level**: Modify the entire color scheme by adjusting the seed color or overriding specific scheme colors.
+2. **Component Theme Level**: Customize colors for all instances of a particular widget type using component themes.
+3. **Individual Widget Level**: Override colors for specific widget instances.
 
-```dart
-ThemeData theme = ThemeData(
-  elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ButtonStyle(
-    backgroundColor: MaterialStateProperty.resolveWith<Color?>(
-      (Set<MaterialState> states) => Colors.red,
-    ),
-  )),
-  useMaterial3: true,
-);
-```
-
-Remember that while you can set `buttonStyle` on the theme, it often has little or no effect. You might think this would make buttons appear in red, but it doesn't
+Here's an example showing all three approaches:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -279,21 +322,60 @@ import 'package:flutter/material.dart';
 void main() => runApp(
       MaterialApp(
         theme: ThemeData(
-          buttonTheme: const ButtonThemeData(buttonColor: Colors.red),
           useMaterial3: true,
+          // 1. ColorScheme Level: Adjust the entire color scheme
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.blue,
+            // Override specific scheme colors if needed
+            secondary: Colors.teal,
+          ),
+          // 2. Component Theme Level: Customize all ElevatedButtons
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ButtonStyle(
+              backgroundColor: MaterialStateProperty.resolveWith<Color?>(
+                (Set<MaterialState> states) {
+                  if (states.contains(MaterialState.disabled)) {
+                    return Colors.grey.withOpacity(0.5);
+                  }
+                  return Colors.blue;
+                },
+              ),
+            ),
+          ),
         ),
-        debugShowCheckedModeBanner: false,
         home: Scaffold(
-          body: ElevatedButton(
-            onPressed: () {},
-            child: const Text('test'),
+          body: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Uses the component theme
+                ElevatedButton(
+                  onPressed: () {},
+                  child: const Text('Default Theme Button'),
+                ),
+                const SizedBox(height: 16),
+                // 3. Individual Widget Level: Override for this instance
+                ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                  ),
+                  child: const Text('Custom Button'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
 ```
 
-‍![Not Red Button](/assets/images/blog/materialdesign/notredbutton.png){:width="100%"}
+Remember that in Material Design 3:
+- Always start with `ColorScheme.fromSeed()` for your base colors
+- Try to use the default color assignments before overriding
+- When overriding, prefer higher-level overrides (ColorScheme > Component Theme > Individual Widget)
+- Consider accessibility and contrast when overriding colors
+- Use MaterialStateProperty for state-dependent colors
 
 ## Complete Example
 
