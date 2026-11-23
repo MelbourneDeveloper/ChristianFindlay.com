@@ -10,10 +10,64 @@ document.addEventListener('DOMContentLoaded', function() {
   initOwlCarousel();
   optimizeContentWrappers();
   initTestimonials(); // Add specific testimonials initialization
+  initPageTransitions(); // Initialize page transitions
   
   //TODO: REMOVE THIS SHIT!! 
   //The dumbass LLM ignored the core problem and just 
   //patched it up like this FFS.
+
+  // Initialize page transitions
+  function initPageTransitions() {
+    // Create transition overlay if it doesn't exist
+    if (!document.querySelector('.page-transition-overlay')) {
+      const overlay = document.createElement('div');
+      overlay.className = 'page-transition-overlay';
+      document.body.appendChild(overlay);
+    }
+
+    // Handle click events on links for page transitions
+    document.addEventListener('click', function(e) {
+      // Find closest anchor tag (if any)
+      const link = e.target.closest('a');
+      
+      // If it's a link to another page on our site
+      if (link && 
+          link.href && 
+          link.href.indexOf(window.location.hostname) !== -1 && 
+          !link.getAttribute('target') &&
+          !link.getAttribute('download') &&
+          !link.href.startsWith('mailto:') &&
+          !link.href.startsWith('tel:') &&
+          !link.classList.contains('no-transition')) {
+            
+        // Prevent default navigation
+        e.preventDefault();
+        
+        // Get the href
+        const href = link.getAttribute('href');
+        
+        // Same-page anchor links should use smooth scroll instead
+        if (href.startsWith('#')) {
+          const targetElement = document.querySelector(href);
+          if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
+          return;
+        }
+        
+        // Show transition overlay
+        const overlay = document.querySelector('.page-transition-overlay');
+        if (overlay) {
+          overlay.classList.add('active');
+        }
+        
+        // Navigate after transition
+        setTimeout(function() {
+          window.location.href = href;
+        }, 300);
+      }
+    });
+  }
 
   // Remove duplicate elements and clean DOM
   function cleanupDOM() {

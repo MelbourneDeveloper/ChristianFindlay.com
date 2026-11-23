@@ -6,11 +6,14 @@ layout: default
 
 <div class="wrapper light-wrapper">
   <div class="container inner">
+    <div class="blog-header">
+      <h1>Flutter & .NET Blog</h1>
+      <p class="blog-subtitle">Expert insights on Flutter, Dart, and .NET development</p>
+    </div>
+
     <div class="blog grid">
       {% for post in paginator.posts %}
-      <article class="post">
         {% include post_loop.html %}
-      </article>
       {% endfor %}
     </div>
     
