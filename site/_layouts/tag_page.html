@@ -16,18 +16,9 @@ autopages:
   <div class="container inner">
     <div class="blog-header-wrapper">
       <div class="blog-header">
-        {% assign tag_name = page.autopages.display_name %}
-        {% unless tag_name %}
-          {% assign tag_name = page.title | default: page.tag %}
-        {% endunless %}
-        
-        <!-- Handle pagination page numbers in title -->
-        {% assign clean_tag = tag_name | downcase %}
-        {% assign clean_tag = clean_tag | replace: ' page 2', '' | replace: ' page 3', '' | replace: ' page 4', '' | replace: ' page 5', '' | replace: ' page 6', '' | replace: ' page 7', '' | replace: ' page 8', '' | replace: ' page 9', '' | replace: ' page 10', '' %}
-
-        <h1>{{ clean_tag | capitalize | replace: "-", " " }} Articles</h1>
+        <h1>Posts tagged: {{ page.autopages.display_name }}</h1>
         <div class="header-divider"></div>
-        <p class="blog-subtitle">Articles related to {{ clean_tag | capitalize | replace: "-", " " }}</p>
+        <p class="blog-subtitle">Explore all content tagged with {{ page.autopages.display_name }}</p>
       </div>
     </div>
 
