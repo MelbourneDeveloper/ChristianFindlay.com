@@ -10,13 +10,9 @@
 			{% endif %}
 			
 			<div class="post-card-content">
-				{% if post.categories.size > 0 %}
-				<div class="post-card-categories">
-					{% for category in post.categories %}
-					<a href="/category/{{ category | slugify }}" class="post-card-category">{{ category }}</a>
-					{% endfor %}
+				<div class="post-card-taxonomy">
+					{% include taxonomy_chips.html categories=post.categories tags=post.tags %}
 				</div>
-				{% endif %}
 
 				<h3 class="post-card-title">
 					<a href="{{ post.url | relative_url }}">{{ post.title }}</a>
@@ -24,7 +20,7 @@
 
 				<div class="post-card-meta">
 					{% if post.author %}
-					<span class="post-card-author">{{ post.author }}</span>
+					{% include author_display.html author=post.author %}
 					{% endif %}
 					<span class="post-card-date">{{ post.date | date: "%b %d, %Y" }}</span>
 					<span class="post-card-read-time">{{ post.content | number_of_words | divided_by: 250 | plus: 1 }} min read</span>
@@ -34,17 +30,6 @@
 					{{ post.excerpt | strip_html | truncatewords: 25 }}
 				</div>
 				
-				{% if post.tags.size > 0 %}
-				<div class="post-card-tags">
-					{% for tag in post.tags limit:3 %}
-					<span class="post-card-tag">#{{ tag }}</span>
-					{% endfor %}
-					{% if post.tags.size > 3 %}
-					<span class="post-card-tag-more">+{{ post.tags.size | minus: 3 }}</span>
-					{% endif %}
-				</div>
-				{% endif %}
-
 				<a href="{{ post.url | relative_url }}" class="post-card-read-more">
 					Read Article
 				</a>

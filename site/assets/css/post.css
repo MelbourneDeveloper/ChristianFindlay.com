@@ -83,13 +83,35 @@ body {
   background: linear-gradient(to right, rgba(var(--primary-rgb), 0.1), transparent);
   padding: 0.2rem 0.8rem 0.2rem 0.4rem;
   border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.post-card-author:hover {
+  background: linear-gradient(to right, rgba(var(--primary-rgb), 0.2), transparent);
+  color: var(--gray-100);
+}
+
+.author-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: var(--spacing-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(110, 140, 255, 0.4);
+}
+
+.author-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .post-card-author::before {
-  content: '👤';
-  margin-right: var(--spacing-2);
-  font-size: 0.9rem;
-  opacity: 0.8;
+  display: none;
 }
 
 .post-card-date, .post-card-read-time {
@@ -117,6 +139,108 @@ body {
   margin-bottom: var(--spacing-6);
   font-size: 0.9rem;
   color: var(--gray-400);
+}
+
+.taxonomy-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-3);
+}
+
+.taxonomy-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.category-chip {
+  background-color: #6e8cff;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.category-chip:hover {
+  background-color: #526ed9;
+  box-shadow: 0 2px 6px rgba(110, 140, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.tag-chip {
+  background-color: rgba(110, 140, 255, 0.1);
+  color: #6e8cff;
+  border: 1px solid rgba(110, 140, 255, 0.3);
+  text-transform: capitalize;
+}
+
+.tag-chip:hover {
+  background-color: rgba(110, 140, 255, 0.2);
+  border-color: rgba(110, 140, 255, 0.5);
+  box-shadow: 0 2px 6px rgba(110, 140, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+/* Edit on GitHub button */
+.github-edit-wrapper {
+  position: relative;
+  margin-left: auto;
+}
+
+.edit-on-github {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: 0.85rem;
+  color: var(--gray-100);
+  text-decoration: none;
+  padding: 0.2rem 0.8rem;
+  border-radius: 100px;
+  border: 1px solid rgba(110, 140, 255, 0.4);
+  background-color: rgba(13, 18, 30, 0.8);
+  transition: all 0.2s ease;
+}
+
+.edit-on-github:hover {
+  background-color: rgba(110, 140, 255, 0.2);
+  border-color: rgba(110, 140, 255, 0.6);
+  color: var(--gray-100);
+}
+
+.edit-on-github svg {
+  width: 14px;
+  height: 14px;
+}
+
+.edit-tooltip {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 280px;
+  padding: var(--spacing-3);
+  background-color: rgba(13, 18, 30, 0.95);
+  border: 1px solid rgba(110, 140, 255, 0.5);
+  border-radius: var(--rounded-md);
+  font-size: 0.85rem;
+  color: var(--gray-100);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.github-edit-wrapper:hover .edit-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(5px);
 }
 
 .post-categories, .post-tags {
@@ -803,18 +927,17 @@ img[alt="Christian Findlay"] {
 
 @media (max-width: 768px) {
   .post-content {
-    padding: var(--spacing-8) 0;
+    padding: var(--spacing-6) 0;
   }
   
   .post-content .container {
+    grid-template-columns: 1fr;
     padding: 0 var(--spacing-4);
-    width: 100%;
-    box-sizing: border-box;
+    gap: var(--spacing-6);
   }
   
   .article-header, .article-content, .article-footer {
-    padding: var(--spacing-6) 0;
-    width: 100%;
+    padding: 0;
   }
   
   .article-title {
@@ -822,8 +945,29 @@ img[alt="Christian Findlay"] {
   }
   
   .article-meta {
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--spacing-2);
+  }
+  
+  .github-edit-wrapper {
+    margin-left: 0;
+    margin-top: var(--spacing-2);
+  }
+  
+  .edit-tooltip {
+    left: 0;
+    right: auto;
+    width: 220px;
+  }
+  
+  .taxonomy-chips {
+    margin: var(--spacing-4) 0;
+  }
+  
+  .taxonomy-chip {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
   }
   
   .article-content h2 {

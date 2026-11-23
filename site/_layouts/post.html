@@ -11,29 +11,20 @@ layout: default
       
       {% unless page.is_document %}
       <div class="article-meta">
-        <span class="post-card-author">{{ page.author }}</span>
+        {% include author_display.html author=page.author %}
         <span class="post-card-date">{{ page.date | date: "%B %d, %Y" }}</span>
         <span class="post-card-read-time">{{ content | number_of_words | divided_by: 250 | plus: 1 }} min read</span>
+        <div class="github-edit-wrapper">
+          <a href="https://github.com/MelbourneDeveloper/ChristianFindlay.com/edit/main/site/_posts/{{ page.name }}" class="edit-on-github" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            Edit on GitHub
+          </a>
+          <div class="edit-tooltip">Found an inaccuracy or want to improve this page? Clicking will prompt you to fork the repository and submit a pull request with your changes!</div>
+        </div>
       </div>
       
       <div class="post-taxonomy">
-        {% if page.categories.size > 0 %}
-        <div class="post-categories">
-          <span>Category:</span>
-          {% for category in page.categories %}
-            <a href="{{ site.baseurl }}/category/{{ category | slugify }}/">{{ category }}</a>
-          {% endfor %}
-        </div>
-        {% endif %}
-        
-        {% if page.tags.size > 0 %}
-        <div class="post-tags">
-          <span>Tags:</span>
-          {% for tag in page.tags %}
-            <a href="{{ site.baseurl }}/tag/{{ tag | slugify }}/">{{ tag }}</a>
-          {% endfor %}
-        </div>
-        {% endif %}
+        {% include taxonomy_chips.html categories=page.categories tags=page.tags %}
       </div>
       {% endunless %}
       

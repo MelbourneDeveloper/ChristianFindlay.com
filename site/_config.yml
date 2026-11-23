@@ -15,6 +15,8 @@ plugins:
 redirect_from:
   enabled: true
   json: false
+  # Exclude redirects from sitemap
+  noindex: true
 
 collections:
   authors:
@@ -98,7 +100,7 @@ autopages:
     enabled: true
     layouts: 
       - 'tag_page.html'
-    title: 'Test'
+    title: 'Flutter and .NET Blog - :tag Articles'
     permalink: '/tag/:tag/'
     slugify:
       mode: 'default'
@@ -114,11 +116,30 @@ jekyll-archives:
     category: 'category'
   permalinks:
     category: '/category/:name/'
+  # Disable date-based archives
+  exclude:
+    - year
+    - month
+    - day
 
 feed:
   collections:
     posts:
       path: "/index.xml"
+
+# Defaults - used to set default front matter values
+defaults:
+  # Exclude date-based archive pages from being generated
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: "[0-9][0-9][0-9][0-9]"
+    values:
+      sitemap: false
+      published: false
 
 markdown: kramdown
 highlighter: rouge
