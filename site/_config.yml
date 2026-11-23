@@ -122,24 +122,42 @@ jekyll-archives:
     - month
     - day
 
+# Exclude date-based patterns from being generated at all
+exclude:
+  - "20*/*"
+  - "20*/*/*"
+  - "[0-9][0-9][0-9][0-9]"
+  - "[0-9][0-9][0-9][0-9]/*"
+  - "[0-9][0-9][0-9][0-9]/*/*"
+
+# Ensure date URLs aren't in the sitemap
+defaults:
+  -
+    scope:
+      path: "[0-9][0-9][0-9][0-9]"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "[0-9][0-9][0-9][0-9]/*"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: "[0-9][0-9][0-9][0-9]/*/*"
+    values:
+      sitemap: false
+  -
+    scope:
+      path: ""
+      type: "redirects"
+    values:
+      sitemap: false
+
 feed:
   collections:
     posts:
       path: "/index.xml"
-
-# Defaults - used to set default front matter values
-defaults:
-  # Exclude date-based archive pages from being generated
-  - scope:
-      path: ""
-      type: "posts"
-    values:
-      layout: "post"
-  - scope:
-      path: "[0-9][0-9][0-9][0-9]"
-    values:
-      sitemap: false
-      published: false
 
 markdown: kramdown
 highlighter: rouge
