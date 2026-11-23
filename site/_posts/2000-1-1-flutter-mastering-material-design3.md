@@ -283,7 +283,7 @@ Unfortunately, there is no one-size-fits-all way to determine which property of 
 
 You won't always find the answer in the documentation, so look at the widget's source code. Flutter is open-source. You can view the source code for any widget to see exactly how it works. Simply ctrl+click (or cmd+click on macOS) on the widget name in your editor if you are using an IDE like VSCode or Android Studio. This should take you to the definition in the source code.
 
-Buttons have a `defaultStyleOf` method that returns a `ButtonStyle`. This code is from the Flutter source code for `_TextButtonDefaultsM3`, which shows you how the `TextButton` widget picks up the foreground color from the `ColorScheme.primary` property when the button is enabled. Notice how the code applies difference opacity values to the colors depending on the state of the button.
+For example, buttons have a `defaultStyleOf` method that returns a `ButtonStyle`. This code is from the Flutter source code for `_TextButtonDefaultsM3`, which shows you how the `TextButton` widget picks up the foreground color from the `ColorScheme.primary` property. Notice how the code applies difference opacity values to the colors depending on the state of the button. Also notice how the background color for `TextButton` is set to transparent, instead of a M3 color.
 
 ```dart
 class _TextButtonDefaultsM3 extends ButtonStyle {
@@ -404,15 +404,21 @@ class _TextButtonDefaultsM3 extends ButtonStyle {
 }
 ```
 
-You should try to utilize the `ColorScheme` colors because if you get these right, your app will automatically adhere to the Material Design guidelines and have a coherent color scheme. However, you can also override the colors for the specific widget at the theme level. This can be a shortcut to finding the `ColorScheme` default color, but it means you only change the color for a given widget. Widgets that should have the same colors according to M3 may end up with different colors.
+#### Override Default Colors For Widgets
 
-#### Override Default Colors
+You can override colors for a specific widget at the theme level. This can be a shortcut to finding the `ColorScheme` default color, but it means you only change the color for a given widget. Widgets that should have the same colors according to M3 may end up with different colors. If you need to override colors, there are three levels where you can do this:
 
-While you can override specific colors for widgets in, it's recommended to first try using the default color assignments that come from your `ColorScheme`. If you need to override colors, there are three levels where you can do this:
+#### ColorScheme Level
 
-1. **ColorScheme Level**: Modify the entire color scheme by adjusting the seed color or overriding specific scheme colors.
-2. **Component Theme Level**: Customize colors for all instances of a particular widget type using component themes.
-3. **Individual Widget Level**: Override colors for specific widget instances.
+Modify the entire color scheme by adjusting the seed color or overriding specific scheme colors.
+  
+#### Widget Theme Level
+
+Customize colors for all instances of a particular widget type using component themes.
+  
+#### Individual Widget Level
+
+Override colors for specific widget instances.
 
 Here's an example showing all three approaches:
 
@@ -421,8 +427,8 @@ import 'package:flutter/material.dart';
 
 void main() => runApp(
       MaterialApp(
+        debugShowCheckedModeBanner: false,
         theme: ThemeData(
-          useMaterial3: true,
           // 1. ColorScheme Level: Adjust the entire color scheme
           colorScheme: ColorScheme.fromSeed(
             seedColor: Colors.blue,
@@ -432,10 +438,10 @@ void main() => runApp(
           // 2. Component Theme Level: Customize all ElevatedButtons
           elevatedButtonTheme: ElevatedButtonThemeData(
             style: ButtonStyle(
-              backgroundColor: MaterialStateProperty.resolveWith<Color?>(
-                (Set<MaterialState> states) {
-                  if (states.contains(MaterialState.disabled)) {
-                    return Colors.grey.withOpacity(0.5);
+              backgroundColor: WidgetStateProperty.resolveWith<Color?>(
+                (Set<WidgetState> states) {
+                  if (states.contains(WidgetState.disabled)) {
+                    return Colors.grey.withValues(alpha: 0.5);
                   }
                   return Colors.blue;
                 },
