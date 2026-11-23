@@ -1,0 +1,163 @@
+/* Critical Fix CSS - Override everything else with !important */
+
+/* Force dark mode */
+body {
+  background-color: #121927 !important;
+  color: #e5e7eb !important;
+}
+
+/* Fix the logo and duplicate headers */
+#ChristianFindlay-com {
+  display: none !important;
+}
+
+.one-page-nav {
+  background-color: #121927 !important;
+  color: white !important;
+  padding: 1rem 0 !important;
+  position: relative !important;
+  z-index: 999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+/* Fix the main navigation */
+.one-page-nav a {
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  padding: 0.5rem 1rem !important;
+  margin: 0 0.25rem !important;
+  text-decoration: none !important;
+  border-radius: 0.25rem !important;
+  transition: background-color 0.2s !important;
+}
+
+.one-page-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+/* Remove/hide duplicate elements */
+[id="ChristianFindlay.com"] {
+  display: none !important;
+}
+
+body > a[href="ChristianFindlay.com"] {
+  display: none !important;
+}
+
+/* Remove all 'x' buttons that might be visible */
+a:has(> svg), 
+a:has(> img[alt="x"]),
+.x-button,
+img[alt="x"] {
+  display: none !important;
+}
+
+/* Fix heading text */
+h1, h2, h3, h4, h5, h6 {
+  color: #e5e7eb !important;
+}
+
+a {
+  color: #6e8cff !important;
+}
+
+a:hover {
+  color: #a8bfff !important;
+}
+
+/* Ensure proper spacing for main headings */
+.wrapper {
+  padding: 3rem 0 !important;
+}
+
+.wrapper:first-of-type {
+  padding-top: 5rem !important;
+}
+
+/* More section specific fixes */
+.location, .more {
+  display: none !important;
+}
+
+.content-wrapper > div:first-child {
+  padding-top: 4rem !important;
+}
+
+/* Fix double navigation entries by hiding second set */
+.content-wrapper > div > a {
+  display: none !important;
+}
+
+/* Clean up any footer remnants */
+.footer {
+  margin-top: 3rem !important;
+  border-top: 1px solid rgba(255,255,255,0.1) !important;
+  padding: 2rem 0 !important;
+}
+
+/* Fix blog grid */
+.blog.grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+  gap: 2rem !important;
+}
+
+.post {
+  background-color: #1a2235 !important;
+  border-radius: 0.5rem !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+  transition: transform 0.3s, box-shadow 0.3s !important;
+}
+
+.post:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Fix spacing issues */
+.inner {
+  padding: 4rem 0 !important;
+}
+
+/* Fix sidebar */
+.sidebar-widget {
+  background-color: #1a2235 !important;
+  border-radius: 0.5rem !important;
+  padding: 1.5rem !important;
+  margin-bottom: 2rem !important;
+}
+
+/* Emergency fixes for the most broken parts */
+.content-wrapper > div:not(.wrapper):not(.container):not(.footer):not(.navbar):not(.one-page-nav) {
+  display: none !important;
+}
+
+/* Remove any visibility:hidden elements to prevent layout issues */
+[style*="visibility: hidden"],
+[style*="visibility:hidden"] {
+  display: none !important;
+}
+
+.navbar, .one-page-nav {
+  padding: 1rem 0 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+/* Media query for mobile responsiveness */
+@media (max-width: 768px) {
+  .one-page-nav {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+  
+  .one-page-nav a {
+    margin: 0.25rem !important;
+    font-size: 0.9rem !important;
+  }
+} 
