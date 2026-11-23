@@ -48,7 +48,7 @@
   <meta property="og:type" content="website'" />
   {% endif %}
 
-  {% assign seo_description = "Christian Findlay, Melbourne's expert in Flutter and .NET development, offers tailored solutions for building high-performance apps. Book a session today to turn your ideas into reality with expert guidance on mobile, web, and scalable backend development." %}
+  {% assign seo_description = "Christian Findlay, Melbourne’s expert in Flutter and .NET development, offers tailored solutions for building high-performance apps. Book a session today to turn your ideas into reality with expert guidance on mobile, web, and scalable backend development." %}
 
   {% assign seo_blog_description = "Discover the latest insights and trends in the world of app development with Christian Findlay's Flutter and dotnet blog. This blog is a treasure trove of information for both beginners and seasoned developers, featuring in-depth articles, tutorials, and tips on Flutter and .NET technologies. Whether you're looking to enhance your coding skills, stay updated with the latest developments, or find practical solutions to complex programming challenges, our blog is your ultimate resource. Join the community of passionate developers and start elevating your Flutter and .NET expertise today!" %}
 
@@ -97,11 +97,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   
   <!-- Custom modern CSS -->
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/fonts.css"/>
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/layout.css"/>
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/components.css"/>
+  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/style.css"/>
   <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/syntax.css"/>
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/dark-mode.css"/>
   
   <!--page wise css-->
   {% if page.custom_css -%}
@@ -116,11 +113,7 @@
   {% endif %}
   <!--/.page wise css-->
   
-  <!-- Emergency fixes - consolidated from multiple CSS files -->
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/custom-fixes.css"/>
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/critical-consolidated.css"/>
-  <link rel="stylesheet" type="text/css" href="{{relative_url}}/assets/css/post-fix.css"/>
-  
+
   {% if site.data.general_settings.google_analytics.enable %}
    {% include analytics.html %}
   {% endif %}
@@ -131,12 +124,6 @@
     {{ content }}
   </div>
  
-  <!-- JavaScript -->
-  <script src="{{relative_url}}/assets/js/jquery.min.js"></script>
-  <script src="{{relative_url}}/assets/js/bootstrap.min.js"></script>
-  <script src="{{relative_url}}/assets/js/plugins.js"></script>
-  <script src="{{relative_url}}/assets/js/scripts.js"></script>
-  
   <!-- Custom modern JavaScript -->
   <script src="{{relative_url}}/assets/js/main.js"></script>
 </body>
