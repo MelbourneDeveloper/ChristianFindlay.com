@@ -5,9 +5,9 @@ main_menu:
 
   - text: "Services"
     url: "/services"    
-
-  - text: "Testimonials"
-    url: "/elements/testimonials"  
+  
+  - text: "FAQ"
+    url: "/faq"
 
   - text: "Portfolio"
     url: "/portfolio"
