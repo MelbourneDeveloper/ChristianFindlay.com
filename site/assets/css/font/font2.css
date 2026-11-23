@@ -49,13 +49,10 @@ label:not(.custom-control-label) {
 .navbar-nav .nav-link,
 .dropdown-item,
 .mega-menu-content a {
-    font-size: 0.8rem;
 }
 @media (min-width: 992px) {
     .dropdown-item,
     .mega-menu-content a {
-        font-size: 0.7rem;
-        font-weight: 400;
     }
     .navbar.extended .navbar-nav .nav-link {
         padding-top: 1.35rem;
@@ -65,8 +62,6 @@ label:not(.custom-control-label) {
 @media (max-width: 991.98px) {
     .dropdown-item,
     .mega-menu-content a {
-        font-size: 0.75rem;
-        font-weight: 400;
     }
 }
 .nav-tabs .nav-link {

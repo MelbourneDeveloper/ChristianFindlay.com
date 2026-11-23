@@ -70,20 +70,17 @@ blockquote.larger p {
 .navbar-nav .nav-link,
 .dropdown-item,
 .mega-menu-content a {
-    font-size: 0.8rem;
+
 }
 @media (min-width: 992px) {
     .dropdown-item,
     .mega-menu-content a {
-        font-size: 0.7rem;
-        font-weight: 400;
     }
 }
 @media (max-width: 991.98px) {
     .dropdown-item,
     .mega-menu-content a {
-        font-size: 0.75rem;
-        font-weight: 400;
+
     }
 }
 .btn {

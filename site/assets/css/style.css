@@ -505,13 +505,12 @@ canvas {
     z-index: 1008;
     width: 100%;
     padding: 0;
-    height: 60px;
 }
 
 .navbar.fixed.banner--stick,
 .navbar.shadow:not(.fixed):not(.banner--stick) {
     -webkit-box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.04);
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.04);
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.04)
 }
 
 .navbar-nav,
@@ -521,9 +520,6 @@ canvas {
 
 .navbar .container {
     position: relative;
-    height: 100%;
-    display: flex;
-    align-items: center;
 }
 
 .navbar.absolute {
@@ -538,9 +534,6 @@ canvas {
     padding-top: 0;
     padding-bottom: 0;
     margin: 0;
-    height: 100%;
-    display: flex;
-    align-items: center;
 }
 
 .navbar .navbar-brand a {
@@ -555,7 +548,6 @@ canvas {
     height: auto;
     width: auto;
     max-width: none;
-    max-height: 100%;
 }
 
 @media all and (-webkit-min-device-pixel-ratio: 0) and (min-resolution: .001dpcm) {
@@ -591,7 +583,6 @@ canvas {
 .navbar-nav .nav-link,
 .dropdown-item,
 .mega-menu-content a {
-
 }
 
 .nav-uppercase .navbar-nav .nav-link {
@@ -630,15 +621,12 @@ canvas {
 }
 
 .mega-menu-content a {
-
 }
 
 .mega-menu-content .icon-list i {
-
 }
 
 .mega-menu-content a:hover {
-
 }
 
 .dropdown-item.active {
@@ -660,7 +648,6 @@ canvas {
 .dropdown-item:focus,
 .mega-menu-content a:hover,
 .mega-menu-content a:focus {
-    color: var(--color-white);
 }
 
 .dropdown-toggle::after {
@@ -2395,7 +2382,6 @@ ol {
 }
 
 .mega-menu-content .unordered-list>li:before {
-    vertical-align: 0;
 }
 
 .unordered-list-circle {
@@ -7689,7 +7675,6 @@ footer.inverse-text address {
     .dropdown-item:focus,
     .mega-menu-content a:hover,
     .mega-menu-content a:focus {
-        background: none;
     }
 
     .navbar-nav .nav-link:hover,
@@ -7773,8 +7758,6 @@ footer.inverse-text address {
 
     .dropdown-item,
     .mega-menu-content a {
-        font-size: 0.75rem;
-        font-weight: 400;
     }
 
     .navbar.wide .navbar-nav>li>ul.mega-menu,
@@ -7795,16 +7778,12 @@ footer.inverse-text address {
     }
 
     .mega-menu-content .row {
-        padding-left: 0;
-        padding-right: 0;
     }
 
     .mega-menu-content [class*="col-"] {
-        padding-left: 1.5rem;
     }
 
     .navbar-nav>li>ul.mega-menu .mega-menu-content {
-        padding: 1.5rem;
     }
 
     .navbar.extended .navbar-collapse {
@@ -7978,8 +7957,6 @@ footer.inverse-text address {
     .navbar-nav .nav-link,
     .dropdown-item,
     .mega-menu-content a {
-        padding-top: 0.7rem;
-        padding-bottom: 0.7rem;
     }
 
     .navbar-other .nav-item a:not(.btn),
@@ -8007,8 +7984,6 @@ footer.inverse-text address {
 
     .dropdown-item,
     .mega-menu-content a {
-        font-size: 0.8rem;
-        font-weight: 400;
     }
 
     .navbar .dropdown-menu:not(.search-dropdown-menu) {
