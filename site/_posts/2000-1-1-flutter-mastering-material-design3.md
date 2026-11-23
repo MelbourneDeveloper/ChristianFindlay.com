@@ -67,6 +67,8 @@ This article details how to create, customize, and apply themes in your Flutter 
 
 [Complete Example](#complete-example)
 
+[Staying Up To Date](#staying-up-to-date)
+
 ## Typography
 
 [Modifying Typography with TextStyles](#modifying-typography-with-textstyles)
@@ -220,41 +222,36 @@ Flutter widgets pay particular attention to the [`ColorScheme` class](https://ap
 
 #### What is ColorScheme?
 
-ColorScheme defines the complete set of colors used by M3. It includes primary, secondary colors, and also surface colors, container colors, and on-colors (colors used for content on top of other colors). The scheme ensures proper contrast ratios and accessibility.
+ColorScheme defines the complete set of colors used by M3. Using `ColorScheme`s ensure proper contrast ratios and accessibility. Here are the key [color roles](https://m3.material.io/styles/color/roles) included in the class:
 
-The recommended way to create a `ColorScheme` is using `ColorScheme.fromSeed()`. This method generates a complete, harmonious color scheme from a single color, following M3's color system rules. Here are the key color roles it generates:
-
-- Primary colors: Used for key components and actions
-- Secondary colors: Used for less prominent components
-- Tertiary colors: Used for contrasting accents
-- Error colors: Used for error states
-- Surface colors: Used for backgrounds and surfaces
-- Container colors: Used for contained elements
-- On-colors: Used for content appearing on top of any of the above colors
+- [Primary colors](https://m3.material.io/styles/color/roles#41f55188-5c63-4107-ac41-822ebca8ae1b): Used for key components and actions
+- [Secondary colors](https://m3.material.io/styles/color/roles#290bcc49-b728-414c-8cc5-04336c1c799c): Used for less prominent components
+- [Tertiary colors](https://m3.material.io/styles/color/roles#727a0bf8-c95f-4f83-bc43-290d20f24e8e): Used for contrasting accents
+- [Error colors](https://m3.material.io/styles/color/roles#47a25970-8a80-43be-8307-c12e0f7a2b43): Used for error states
+- [Surface colors](https://m3.material.io/styles/color/roles#89f972b1-e372-494c-aabc-69aea34ed591): 
 
 #### Default colors in Material Design 3
 
 The primary purpose of a `ColorScheme` is to provide a cohesive set of colors that work together. Components automatically use the appropriate colors from your `ColorScheme` in M3. This makes it easier to create a consistent color palette while adhering to Material Design guidelines.
 
-Here's how to create a `ThemeData` with a custom `ColorScheme`:
+You can create a `ThemeData` with a custom secondary color in the `ColorScheme` like the code below. However, this is not recommended because it can break the color harmony of the app. If you do specify a secondary color, you will need to work out if it harmonizes with the other default colors. 
 
 ```dart
 ThemeData(
   useMaterial3: true,
   colorScheme: ColorScheme.fromSeed(
     seedColor: Colors.blue,
-    // Optional: Customize specific colors
-    secondary: Colors.teal,  // Override a specific color if needed
+    secondary: Colors.teal,  // Overrides the secondary color
     brightness: Brightness.light,
   ),
 )
 ```
 
-While you can override specific colors in the `ColorScheme`, it's recommended to use `ColorScheme.fromSeed()` without overrides when possible, as it ensures all colors work together harmoniously and meet accessibility guidelines.
+While you can override specific colors in the `ColorScheme`, you're best of sticking to `ColorScheme.fromSeed()` without overrides. This ensures all colors work together harmoniously and meet accessibility guidelines.
 
 ## Identifying How Widgets Get Their Default Color
 
-Widgets get their default color from the `ColorScheme`. Each widget has a set of specific properties that define the various colors it uses. For example, `TextButton` gets the foreground text color from `ColorScheme.primary`. In this example, the button's text displays as green.
+Widgets get their default color from the `ColorScheme`. Each widget has a set of specific properties that define the various colors it uses. For example, `TextButton` gets the foreground text color from `ColorScheme.primary`. In this example, the button's text displays as green. This example demonstrates how changing the primary color changes the button's color.
 
 ```dart
 import 'package:flutter/material.dart';
@@ -263,7 +260,6 @@ void main() => runApp(
       MaterialApp(
         theme: ThemeData(
           brightness: Brightness.light,
-          useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(
             seedColor: Colors.blue,
           ).copyWith(
@@ -285,25 +281,9 @@ void main() => runApp(
 
 Unfortunately, there is no one-size-fits-all way to determine which property of the `ColorScheme` the widget uses because they use different color properties for their default color. The primary sources for learning these are a) the Flutter source code and b) the documentation. 
 
-You won't always find the answer in the documentation, so look at the widget's source code. Flutter is open-source; you can view the source code for any widget to see exactly how it works. Simply ctrl+click (or cmd+click on macOS) on the widget name in your editor if you are using an IDE like VSCode or Android Studio, and it should take you to the definition in the source code.
+You won't always find the answer in the documentation, so look at the widget's source code. Flutter is open-source. You can view the source code for any widget to see exactly how it works. Simply ctrl+click (or cmd+click on macOS) on the widget name in your editor if you are using an IDE like VSCode or Android Studio. This should take you to the definition in the source code.
 
-Buttons have a `defaultStyleOf` method that returns a `ButtonStyle`. This example this is from the Flutter source code and returns the defaults from `_TextButtonDefaultsM3`. 
-
-```dart
-@override
-  ButtonStyle defaultStyleOf(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    final ColorScheme colorScheme = theme.colorScheme;
-
-    return Theme.of(context).useMaterial3
-      ? _TextButtonDefaultsM3(context)
-      : styleFrom(
-        // [This code is irrelevant for Material Design 3]
-        );
-  }
-```
-
-This is the definition of the `_TextButtonDefaultsM3` class. Most widgets have a class suffixed with `DefaultsM3` that you can find in the widget's source code file. This code shows you how the widget picks up the foreground color from the `ColorScheme.primary` property when the button is enabled.
+Buttons have a `defaultStyleOf` method that returns a `ButtonStyle`. This code is from the Flutter source code for `_TextButtonDefaultsM3`, which shows you how the `TextButton` widget picks up the foreground color from the `ColorScheme.primary` property when the button is enabled. Notice how the code applies difference opacity values to the colors depending on the state of the button.
 
 ```dart
 class _TextButtonDefaultsM3 extends ButtonStyle {
@@ -317,7 +297,13 @@ class _TextButtonDefaultsM3 extends ButtonStyle {
   final BuildContext context;
   late final ColorScheme _colors = Theme.of(context).colorScheme;
 
-  // ...
+  @override
+  MaterialStateProperty<TextStyle?> get textStyle =>
+    MaterialStatePropertyAll<TextStyle?>(Theme.of(context).textTheme.labelLarge);
+
+  @override
+  MaterialStateProperty<Color?>? get backgroundColor =>
+    const MaterialStatePropertyAll<Color>(Colors.transparent);
 
   @override
   MaterialStateProperty<Color?>? get foregroundColor =>
@@ -328,7 +314,93 @@ class _TextButtonDefaultsM3 extends ButtonStyle {
       return _colors.primary;
     });
 
-  // ...
+  @override
+  MaterialStateProperty<Color?>? get overlayColor =>
+    MaterialStateProperty.resolveWith((Set<MaterialState> states) {
+      if (states.contains(MaterialState.pressed)) {
+        return _colors.primary.withOpacity(0.1);
+      }
+      if (states.contains(MaterialState.hovered)) {
+        return _colors.primary.withOpacity(0.08);
+      }
+      if (states.contains(MaterialState.focused)) {
+        return _colors.primary.withOpacity(0.1);
+      }
+      return null;
+    });
+
+  @override
+  MaterialStateProperty<Color>? get shadowColor =>
+    const MaterialStatePropertyAll<Color>(Colors.transparent);
+
+  @override
+  MaterialStateProperty<Color>? get surfaceTintColor =>
+    const MaterialStatePropertyAll<Color>(Colors.transparent);
+
+  @override
+  MaterialStateProperty<double>? get elevation =>
+    const MaterialStatePropertyAll<double>(0.0);
+
+  @override
+  MaterialStateProperty<EdgeInsetsGeometry>? get padding =>
+    MaterialStatePropertyAll<EdgeInsetsGeometry>(_scaledPadding(context));
+
+  @override
+  MaterialStateProperty<Size>? get minimumSize =>
+    const MaterialStatePropertyAll<Size>(Size(64.0, 40.0));
+
+  // No default fixedSize
+
+  @override
+  MaterialStateProperty<double>? get iconSize =>
+    const MaterialStatePropertyAll<double>(18.0);
+
+  @override
+  MaterialStateProperty<Color>? get iconColor {
+    return MaterialStateProperty.resolveWith((Set<MaterialState> states) {
+      if (states.contains(MaterialState.disabled)) {
+        return _colors.onSurface.withOpacity(0.38);
+      }
+      if (states.contains(MaterialState.pressed)) {
+        return _colors.primary;
+      }
+      if (states.contains(MaterialState.hovered)) {
+        return _colors.primary;
+      }
+      if (states.contains(MaterialState.focused)) {
+        return _colors.primary;
+      }
+      return _colors.primary;
+    });
+  }
+
+  @override
+  MaterialStateProperty<Size>? get maximumSize =>
+    const MaterialStatePropertyAll<Size>(Size.infinite);
+
+  // No default side
+
+  @override
+  MaterialStateProperty<OutlinedBorder>? get shape =>
+    const MaterialStatePropertyAll<OutlinedBorder>(StadiumBorder());
+
+  @override
+  MaterialStateProperty<MouseCursor?>? get mouseCursor =>
+    MaterialStateProperty.resolveWith((Set<MaterialState> states) {
+      if (states.contains(MaterialState.disabled)) {
+        return SystemMouseCursors.basic;
+      }
+      return SystemMouseCursors.click;
+    });
+
+  @override
+  VisualDensity? get visualDensity => Theme.of(context).visualDensity;
+
+  @override
+  MaterialTapTargetSize? get tapTargetSize => Theme.of(context).materialTapTargetSize;
+
+  @override
+  InteractiveInkFeatureFactory? get splashFactory => Theme.of(context).splashFactory;
 }
 ```
 
@@ -412,6 +484,16 @@ This example allows you to toggle between the three theme modes to see how the d
 <figure>
   <iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-flutter.html?id=940b8910603af83786d34e416bc89901"></iframe>
 </figure>
+
+## Staying Up To Date
+
+Flutter's implementation of M3 is always evolving. Some Flutter releases involve breaking changes to how colors and theming for M3 work. You can stay up to date with the latest changes on the offical Flutter documentation website.
+
+[Introduce new ColorScheme roles for Material 3](https://docs.flutter.dev/release/breaking-changes/new-color-scheme-roles)
+
+[Breaking changes and migration guides](https://docs.flutter.dev/release/breaking-changes)
+
+[What's new in the docs](https://docs.flutter.dev/release/whats-new)
 
 ## Modifying Typography with TextStyles
 
