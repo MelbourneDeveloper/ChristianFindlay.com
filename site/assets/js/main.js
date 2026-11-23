@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
   initOwlCarousel();
   optimizeContentWrappers();
   initTestimonials(); // Add specific testimonials initialization
-  initPageTransitions(); // Initialize page transitions
+  initPageTransitions(); // Fixed transitions that don't break nav menu
   
   //TODO: REMOVE THIS SHIT!! 
   //The dumbass LLM ignored the core problem and just 
@@ -25,47 +25,37 @@ document.addEventListener('DOMContentLoaded', function() {
       document.body.appendChild(overlay);
     }
 
-    // Handle click events on links for page transitions
-    document.addEventListener('click', function(e) {
-      // Find closest anchor tag (if any)
-      const link = e.target.closest('a');
-      
-      // If it's a link to another page on our site
-      if (link && 
-          link.href && 
-          link.href.indexOf(window.location.hostname) !== -1 && 
-          !link.getAttribute('target') &&
-          !link.getAttribute('download') &&
-          !link.href.startsWith('mailto:') &&
-          !link.href.startsWith('tel:') &&
-          !link.classList.contains('no-transition')) {
-            
-        // Prevent default navigation
-        e.preventDefault();
-        
-        // Get the href
-        const href = link.getAttribute('href');
-        
-        // Same-page anchor links should use smooth scroll instead
-        if (href.startsWith('#')) {
-          const targetElement = document.querySelector(href);
-          if (targetElement) {
-            targetElement.scrollIntoView({ behavior: 'smooth' });
+    // Only add transitions to non-nav, non-navbar links that navigate within the site
+    const blogLinks = document.querySelectorAll('.post-card-read-more, .pagination a');
+    
+    blogLinks.forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        if (link.href && 
+            link.href.indexOf(window.location.hostname) !== -1 && 
+            !link.getAttribute('target') &&
+            !link.getAttribute('download') &&
+            !link.href.startsWith('mailto:') &&
+            !link.href.startsWith('tel:') &&
+            !link.href.startsWith('#')) {
+              
+          // Prevent default only for blog/pagination links
+          e.preventDefault();
+          
+          // Get the href
+          const href = link.getAttribute('href');
+          
+          // Show transition overlay
+          const overlay = document.querySelector('.page-transition-overlay');
+          if (overlay) {
+            overlay.classList.add('active');
           }
-          return;
+          
+          // Navigate after transition
+          setTimeout(function() {
+            window.location.href = href;
+          }, 300);
         }
-        
-        // Show transition overlay
-        const overlay = document.querySelector('.page-transition-overlay');
-        if (overlay) {
-          overlay.classList.add('active');
-        }
-        
-        // Navigate after transition
-        setTimeout(function() {
-          window.location.href = href;
-        }, 300);
-      }
+      });
     });
   }
 
