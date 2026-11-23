@@ -420,7 +420,13 @@ Customize colors for all instances of a particular widget type using component t
 
 Override colors for specific widget instances.
 
-Here's an example showing all three approaches:
+Tips:
+- Always start with `ColorScheme.fromSeed()` for your base colors
+- Try to use the default color assignments before overriding
+- When overriding, prefer higher-level overrides (ColorScheme > Component Theme > Individual Widget)
+- Consider accessibility and contrast when overriding colors
+- Use [`WidgetStateProperty`](https://api.flutter.dev/flutter/widgets/WidgetStateProperty-class.html) (formerly `MaterialStateProperty`) for state-dependent colors
+
 
 ```dart
 import 'package:flutter/material.dart';
@@ -432,7 +438,7 @@ void main() => runApp(
           // 1. ColorScheme Level: Adjust the entire color scheme
           colorScheme: ColorScheme.fromSeed(
             seedColor: Colors.blue,
-            // Override specific scheme colors if needed
+            // Override specific scheme colors if needed (not recommended)
             secondary: Colors.teal,
           ),
           // 2. Component Theme Level: Customize all ElevatedButtons
@@ -475,13 +481,6 @@ void main() => runApp(
       ),
     );
 ```
-
-Remember that in M3:
-- Always start with `ColorScheme.fromSeed()` for your base colors
-- Try to use the default color assignments before overriding
-- When overriding, prefer higher-level overrides (ColorScheme > Component Theme > Individual Widget)
-- Consider accessibility and contrast when overriding colors
-- Use MaterialStateProperty for state-dependent colors
 
 ## Complete Example
 
