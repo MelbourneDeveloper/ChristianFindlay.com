@@ -1,6 +1,5 @@
 ---
 layout: default
-title: Tag Page
 ---
 
 {% include one_page_nav.html %}
@@ -10,13 +9,11 @@ title: Tag Page
     <div class="blog-header-wrapper">
       <div class="blog-header">
         {% assign tag_name = page.tag %}
-        {% assign clean_tag = tag_name | replace: ' page 2', '' | replace: ' page 3', '' | replace: ' page 4', '' |
-        replace: ' page 5', '' | replace: ' page 6', '' | replace: ' page 7', '' | replace: ' page 8', '' | replace: '
-        page 9', '' | replace: ' page 10', '' %}
+        {% assign clean_tag = tag_name | downcase %}
 
-        <h1>{{ clean_tag | capitalize | replace: "-", " " }} Articles</h1>
+        <h1>{{ tag_name | capitalize | replace: "-", " " }} Articles</h1>
         <div class="header-divider"></div>
-        <p class="blog-subtitle">Articles related to {{ clean_tag | capitalize | replace: "-", " " }}</p>
+        <p class="blog-subtitle">Articles related to {{ tag_name | capitalize | replace: "-", " " }}</p>
       </div>
     </div>
 
@@ -41,4 +38,4 @@ title: Tag Page
   </div>
 </div>
 
-{% include footer_2.html light_logo="true" %}
+{% include footer_2.html light_logo="true" %} 

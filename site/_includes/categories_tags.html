@@ -26,7 +26,7 @@
     {% for tag in tags %}
       {% assign tag_name = tag[0] %}
       {% assign tag_slug = tag_name | slugify %}
-      <a href="{{ site.baseurl }}/custom-tag/{{ tag_slug }}/" class="tag-link">
+      <a href="{{ site.baseurl }}/tag/{{ tag_slug }}/" class="tag-link">
         {% if tag_name == "dotnet" %}
         .NET
         {% else %}
