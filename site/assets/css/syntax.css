@@ -28,7 +28,6 @@
 /* Code Language Label */
 .highlight:before {
   visibility: hidden;
-  /* this displays the language name but it gets duplicated for some reason 
   content: attr(data-language);
   position: absolute;
   top: 0;
@@ -40,7 +39,7 @@
   background-color: rgba(255, 255, 255, 0.05);
   border-bottom-left-radius: var(--rounded);
   text-transform: uppercase;
-  letter-spacing: 0.05em; */
+  letter-spacing: 0.05em;
 }
 
 /* Line Numbers */
