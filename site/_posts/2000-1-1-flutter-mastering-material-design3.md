@@ -1,13 +1,13 @@
 ---
 layout: post
 title: "Mastering Material Design 3: The Complete Guide to Theming in Flutter"
-date: "2024/01/04 00:00:00 +0000"
+date: "2025/02/25 00:00:00 +0000"
 author: "Christian Findlay"
 post_image: "/assets/images/blog/materialdesign/logo.webp"
 post_image_height: 300
 post_image_width: 300
 image: "/assets/images/blog/materialdesign/logo.webp"
-description: Master Material Design 3 Theming in Flutter with this comprehensive guide. Explore custom themes with ThemeData, define color palettes with ColorScheme, and learn how to adhere to Material Design guidelines. Discover how to override colors, customize typography, and automate theme switching in Flutter. Perfect for Flutter developers looking to enhance their UI design skills and create visually stunning, user-friendly applications.
+description: Master Material Design 3 Theming in Flutter with this comprehensive guide. Explore custom themes with ThemeData, define color palettes with ColorScheme, and learn how to adhere to Material Design guidelines. This is a guide for Flutter developers looking to enhance their UI design skills and create visually stunning, user-friendly applications.
 categories: flutter
 tags: material-design
 permalink: /blog/:title
@@ -35,11 +35,7 @@ keywords: [
 ]
 ---
 
-One of the most common questions developers ask when working with Flutter is how to efficiently manage themes to create visually appealing and consistent UIs across their apps. Themes are part of the design system we use. Flutter apps usually use Material Design or Cupertino, but this article focuses on theming with [Material Design 3](https://m3.material.io/) (M3). 
-
-> **Note**: As of Flutter 3.16, Material Design 3 is enabled by default for new apps. While you can still explicitly set `useMaterial3: true` in your `ThemeData` for clarity, it's no longer required. This article assumes you're using Flutter 3.16 or later.
-
-This article details how to create, customize, and apply themes in your Flutter applications.
+One of the most common questions developers ask when working with Flutter is how to manage themes to create consistent UI styles across their apps. Themes are part of the design system we use. Flutter apps usually use Material Design or Cupertino, but this article focuses on theming with [Material Design 3](https://m3.material.io/) (M3) in Flutter. This article details how to create, customize, and apply themes in your Flutter applications.
 
 ## Theming
 
@@ -63,7 +59,7 @@ This article details how to create, customize, and apply themes in your Flutter 
 
 [Identifying How Widgets Get Their Default Color](#identifying-how-widgets-get-their-default-color)
 
-[Override Default Colors](#override-default-colors)
+[Override Default Colors](#override-default-colors-for-widgets)
 
 [Complete Example](#complete-example)
 
@@ -92,6 +88,8 @@ The `ThemeData` class encapsulates a Material Design theme's colors, typography,
 Create a `ThemeData` instance and assign values to the properties you wish to customize. Let's create a custom theme and apply it to our Flutter app. You can try this out in [Dartpad](https://dartpad.dev/). Just modify the existing default app there. M3 is now the default design system in Flutter so you don't need to configure anything, but you can still explicitly set `useMaterial3` to true if you want to make your intentions clear.
 
 ```dart
+import 'package:flutter/material.dart';
+
 ThemeData lightTheme = ThemeData(
   useMaterial3: true, // This is not necessary or recommended anymore.
   colorScheme: ColorScheme.fromSeed(
@@ -230,11 +228,16 @@ ColorScheme defines the complete set of colors used by M3. Using `ColorScheme`s 
 - [Error colors](https://m3.material.io/styles/color/roles#47a25970-8a80-43be-8307-c12e0f7a2b43): Used for error states
 - [Surface colors](https://m3.material.io/styles/color/roles#89f972b1-e372-494c-aabc-69aea34ed591): 
 
+
+**Try our new Seed Color Picker**, which allows you to see how the seed color affects common widgets in your app.
+load hfref in new tab
+<a href ="https://melbournedeveloper.github.io/seed_color_picker/"   >‍![Seed Color Picker](/assets/images/blog/materialdesign/seed-color-picker.png){:width="100%"}</a>
+
 #### Default colors in Material Design 3
 
 The primary purpose of a `ColorScheme` is to provide a cohesive set of colors that work together. Components automatically use the appropriate colors from your `ColorScheme` in M3. This makes it easier to create a consistent color palette while adhering to Material Design guidelines.
 
-You can create a `ThemeData` with a custom secondary color in the `ColorScheme` like the code below. However, this is not recommended because it can break the color harmony of the app. If you do specify a secondary color, you will need to work out if it harmonizes with the other default colors. 
+You can create a `ThemeData` with a custom secondary color in the `ColorScheme` like the code below. However, you should exercise caution because it can break the color harmony of the app. If you do specify a secondary color, you will need to work out if it harmonizes with the other default colors. 
 
 ```dart
 ThemeData(
@@ -482,6 +485,8 @@ void main() => runApp(
     );
 ```
 
+‍![Not Red Button](/assets/images/blog/materialdesign/buttons.png){:width="100%"}
+
 ## Complete Example
 
 This example allows you to toggle between the three theme modes to see how the dark and light themes look. You can modify the code to check out how the different colors apply to the widgets.
@@ -575,4 +580,4 @@ This is a complete example. The first card uses the default shape, and the secon
 ## Conclusion
 Grasping Flutter's M3 themes is key for modern application design, so spend some time on the [Material Design website](https://m3.material.io/) to learn more about the system and how to use it in your apps. Refer back to this guide when you need an overview but remember to take the time to read the official documentation. Also, experiment with themes in Dartpad. This will save you a lot of time. Lastly, remember than you may need to check the actual Flutter code of the widgets to find out where they are getting their default theme values from.
 
-<sub>This article has had some minor corrections, particularly around generating the ColorScheme. You can view the document history [here](https://github.com/MelbourneDeveloper/ChristianFindlay.com/blob/main/site/_posts/2000-1-1-flutter-mastering-material-design3.md)</sub>
+<sub>Updated Feburary 2025. Previous versions, such as 2024/01/04 are available on [GitHub as markdown](https://github.com/MelbourneDeveloper/ChristianFindlay.com/blob/main/site/_posts/2000-1-1-flutter-mastering-material-design3.md). </sub>
