@@ -1,19 +1,16 @@
 ---
 layout: post
 title: "Blazor Vs. Traditional Web Apps"
-description: "Blazor vs traditional web apps: how Microsoft's C# SPA framework compares to ASP.NET MVC, and the difference between server-side and client-side rendering."
 date: "Jul 9, 2020"
 author: "Christian Findlay"
 post_image: "/assets/images/blog/blazor/logo.jpg"
 image: "/assets/images/blog/blazor/logo.jpg"
-tags: blazor web wasm
+tags: blazor web
 categories: dotnet
 permalink: /blog/:title
-redirect_from: 
-    - /2020/07/09/blazor-vs-traditional-web-apps
 ---
 
-Blazor is a new Single Page Application (SPA) technology by Microsoft. It is a comparable technology to [React, Angular, and Vue.js](blazor-vs-react-angular-vue-js) but uses C# instead of JavaScript. It brings C# to the world of SPAs and challenges traditional web apps frameworks such as ASP .NET Web Forms and ASP .NET Core MVC for building web apps. This article discusses the choice between SPAs and traditional web apps and explains the difference between server-side and client-side rendering. 
+Blazor is a new Single Page Application (SPA) technology by Microsoft. It is a comparable technology to [React, Angular, and Vue.js](/blazor-vs-react-angular-vue-js/) but uses C# instead of JavaScript. It brings C# to the world of SPAs and challenges traditional web apps frameworks such as ASP .NET Web Forms and ASP .NET Core MVC for building web apps. This article discusses the choice between SPAs and traditional web apps and explains the difference between server-side and client-side rendering. 
 
 What are Traditional Web Apps?
 ==============================

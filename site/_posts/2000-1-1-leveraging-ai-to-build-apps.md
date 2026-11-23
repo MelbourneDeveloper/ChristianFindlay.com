@@ -5,11 +5,9 @@ date: "2023/01/09 00:00:00 +0000"
 author: "Christian Findlay"
 post_image: "/assets/images/blog/ai/header.jpg"
 image: "/assets/images/blog/ai/header.jpg"
-tags: app-development ai
+tags: AI
 categories: [software development]
 permalink: /blog/:title
-description: "A practical guide to using AI coding assistant tools for app development: generating boilerplate, writing tests, code review, and cutting costs."
-keywords: [AI app development, ChatGPT coding, AI code generation, AI testing, AI code review, AI development tools, AI coding assistant tools comparison, GitHub Copilot alternatives, AI agents for software development]
 ---
 
 Artificial intelligence (AI) has already significantly impacted various industries and is quickly making its way into software development. As AI technology advances, software businesses will increasingly leverage it to build apps. In this blog post, I will explore how software businesses can and should use AI to streamline the app development process and reduce development costs.  
@@ -43,7 +41,7 @@ Digital agencies and consultancies often use "App Templates" or "Accelerators" t
 
 If the template includes more, the app will start with too much bloat. This means extra maintenance, such as extra testing from the beginning. Developers will need to trim down the extra code or spend time maintaining it. If the template is missing code, the developer will need to write the code by hand.  
 
-AI code assistants, including several strong GitHub Copilot alternatives, offer a solution. You can ask them to generate small or large amounts of code at any time. While the current tooling, such as GitHub Copilot and ChatGPT, don't directly give you the tools to generate the entire app, you can feed your app's code to the AI, and it will write code in a style that you specify. You saw an example of this above. This means it can generate the initial code for you in the style you need.   
+AI code assistants offer a solution. You can ask it to generate small or large amounts of code at any time. While the current tooling, such as GitHub Copilot and ChatGPT, don't directly give you the tools to generate the entire app, you can feed your app's code to the AI, and it will write code in a style that you specify. You saw an example of this above. This means it can generate the initial code for you in the style you need.   
 
 Improve Existing Apps
 ---------------------
@@ -63,7 +61,7 @@ It is important for software businesses to be mindful of the ethical implication
 
 There has been some controversy around AI using other people's code verbatim and not referencing the original code license. This is a legitimate concern. AI doesn't give you carte blanche rights to use other people's code. If AI rewrites other peoples' code for you, and that code is under a restrictive license, the author can still take you to court. But services like [GitHub](https://github.com/) are introducing [tools](https://github.blog/2022-11-01-preview-referencing-public-code-in-github-copilot/) to help users recognize where the code comes from. That means you can make educated decisions about what code violates licenses and what code doesn't  
 
-AI still doesn't deal well with complex concepts, logic, and ideas. It can handle routine and repetitive tasks efficiently but struggles with more abstract and creative tasks that require problem-solving and critical thinking. You can see this easily. I asked ChatGPT a simple logic problem.  
+AI still doesn't deal well with complex concepts, logic, and ideas. It can handle routine and repetitive tasks efficiently but struggles with more abstract and creative tasks that require problem-solving and critical thinking. You can see this easily. I asked ChatGPT a simple logic problem. 
 
 ![Sample App](/assets/images/blog/ai/chat.png){:width="100%"}
 
@@ -71,14 +69,14 @@ ChatGPT fails with basic logic
 
 I never specified how many actual birds there were - only how many I could see. It made a huge logical leap. This illustrates how AI often makes mistakes and can even be misleading. Humans will need to guide it, test it, and curate the code for the foreseeable future, which is why AI won't replace humans or take away people's jobs.  
 
-Companies need to be mindful of making copyright violations, but this is not a new concern. Developers already copy and paste code from multiple sources, which could easily result in a lawsuit. Companies need to put processes in place to ensure that team members review the code for possible copyright infringements.  
+Companies need to be mindful of making copyright violations, but this is not a new concern. Developers already copy and paste code from multiple sources, which could easily result in a lawsuit. Companies need to put processes in place to ensure that team members review the code for possible copyright infringements.   
 
 As a business owner, you'd know that efficiencies don't usually make people redundant. Instead, efficiencies usually lead to company growth. That means your employees can focus on quality rather than struggling to keep up.  
 
 Conclusion
 ----------
 
-AI has the potential to revolutionize the way that software businesses build apps. It is a powerful tool for software businesses to build apps more efficiently, but it is not a replacement for human developers. We can look at it as a way to augment and enhance the work of developers, allowing them to focus on more complex and creative tasks while AI handles the more routine and repetitive ones. I've already had great success with it, and I will continue to use it to deliver value to my clients.  
+AI has the potential to revolutionize the way that software businesses build apps. It is a powerful tool for software businesses to build apps more efficiently, but it is not a replacement for human developers. We can look at it as a way to augment and enhance the work of developers, allowing them to focus on more complex and creative tasks while AI handles the more routine and repetitive ones. I've already had great success with it, and I will continue to use it to deliver value to my clients.   
 
 Feel free to get in contact to discuss how AI can help your business or how I can build an app with AI for you.
 

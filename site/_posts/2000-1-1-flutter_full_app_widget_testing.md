@@ -4,23 +4,29 @@ title: "Flutter - Full App Widget Testing"
 date: "2023/04/04 00:00:00 +0000"
 author: "Christian Findlay"
 post_image: "/assets/images/blog/testing/testingheader.jpg"
-post_image_width: 600
 image: "/assets/images/blog/testing/testingheader.jpg"
-description: "Learn full app Flutter widget testing with pumpAndSettle, dependency injection, and comprehensive UI coverage for reliable apps."
+description: Discover the benefits of full app widget testing in Flutter, and learn how to ensure your app's UI works as intended with comprehensive coverage. This in-depth guide provides code examples, tips on dependency injection, and insights into automated testing and UI behavior for building reliable and high-quality Flutter applications.
 tags: testing
 categories: flutter
 permalink: /blog/:title
-canonical_url: https://www.nimblesite.co/blog/flutter_full_app_widget_testing/
-keywords: [flutter widget test pumpAndSettle, flutter testing best practices 2026, flutter golden test screenshot testing, flutter test driven development TDD, Flutter widget testing, full app testing Flutter, dependency injection Flutter testing]
+hide_banner: true
 ---
 
-> **Key Takeaways**: Test the entire widget tree, not individual widgets. Use dependency injection to mock APIs. Widget tests run on a fake clock making them fast. Share test code between widget and integration tests for maximum coverage with minimal maintenance.
+<a href="https://pub.dev/packages/ioc_container" class="adbanner" target="_blank"
+  rel="noopener noreferrer">
 
-Testing is a critical aspect of software development and one of the most important flutter testing best practices. It ensures the quality and reliability of an app and allows you to make changes over time without the fear of bugs occurring. Flutter has several [types of tests](https://docs.flutter.dev/testing), including unit tests, widget tests, and integration tests. Unit testing focuses on testing the logic of individual components of an application. While this can sometimes be useful for isolating the logic, it does not test the UI, and this is the most important part of a Flutter app. 
+  <div class="adbannericon">
+    <img src="/assets/images/icons/ioc_container.png">
+  </div>
+  <div class="adbannercontent">
+    <h1>Testing</h1>
+    <p>Testing!</p>
+  </div>
+</a>
+
+Testing is a critical aspect of software development. It ensures the quality and reliability of an app and allows you to make changes over time without the fear of bugs occurring. Flutter has several [types of tests](https://docs.flutter.dev/testing), including unit tests, widget tests, and integration tests. Unit testing focuses on testing the logic of individual components of an application. While this can sometimes be useful for isolating the logic, it does not test the UI, and this is the most important part of a Flutter app. 
 
 This blog post takes a deep dive into the advantages of full app [widget testing](https://docs.flutter.dev/cookbook/testing/widget/introduction) and explains how it's more comprehensive than unit testing for controllers. Full app widget tests test the entire widget tree instead of focusing on a single widget. This allows you to verify that the whole app works as intended This post will also provide code examples, discuss dependency injection, and explore the broader concepts of automated testing and UI behavior.
-
-This article belongs to [Nimblesite](https://www.nimblesite.co). They specialize in widget testing and training. Send an email at <strong>sales at nimblesite.co</strong>, or fill out the [contact form](https://www.nimblesite.co/#contact)
 
 ## Why Full App Widget Testing?
 
@@ -35,10 +41,10 @@ Full app widget testing evaluates how the UI behaves and responds to user intera
 Full app widget tests simulate how users would interact with the app, enabling a more accurate assessment of the app's performance and responsiveness. Unit tests, on the other hand, focus on specific components without considering the overall user experience. Widget tests can simulate things like button taps, entering text, and scrolling. This is how your users will interact with the app, so it's important to test it this way.
 
 ### Comprehensive Coverage
-By testing the entire widget tree, full app widget tests cover all UI components, ensuring that the app works as intended. You will get higher test coverage with less test code. Full app widget tests take less time to build and have less maintenance over time. Unit tests may miss certain interactions and dependencies between components, which makes it much harder to test the app comprehensively. See my articles on why [test isolation](test-isolation-expensive) is expensive, and how to achieve good [test coverage](test-coverage) for a more in-depth analysis of this.
+By testing the entire widget tree, full app widget tests cover all UI components, ensuring that the app works as intended. You will get higher test coverage with less test code. Full app widget tests take less time to build and have less maintenance over time. Unit tests may miss certain interactions and dependencies between components, which makes it much harder to test the app comprehensively. See my articles on why [test isolation](/blog/test-isolation-expensive) is expensive, and how to achieve good [test coverage](blog/test-coverage) for a more in-depth analysis of this.
 
 ### Speed (Fake clock)
-Widget testing is fast. Methods like `pumpAndSettle` let you advance animations instantly since Flutter's animations run on a fake clock, so you don't have to wait for animations to complete. Completing a full test as a user may take many seconds or minutes, but widget tests often execute in under a second or milliseconds. This is a critical aspect of widget testing, and a strong reason to embrace widget tests.
+Widget testing is fast. Flutter's animations run on a fake clock so you don't have to wait for animations to complete. Completing a full test as a user may take many seconds or minutes, but widget tests often execute in under a second or milliseconds. This is a critical aspect of widget testing, and a strong reason to embrace widget tests.
 
 ## Examples
 

@@ -4,14 +4,11 @@ title: "Rounded Buttons in Flutter with Material Design 3"
 date: "2023/04/03 00:00:00 +0000"
 author: "Christian Findlay"
 post_image: "/assets/images/blog/buttons/header.png"
-post_image_width: 300
 image: "/assets/images/blog/buttons/header.png"
 description: Learn how to create Material Design 3 rounded buttons in Flutter with this simple guide.
 tags: 
 categories: flutter
 permalink: /blog/:title
-keywords: [rounded buttons Flutter, Material Design 3 Flutter, ElevatedButton customization, useMaterial3 flag, Flutter BorderRadius, Flutter button styling, Material 3 theming, Flutter button colors, Material 3 Flutter implementation, custom button design Flutter]
-description: "Learn to create and customize rounded buttons in Flutter using Material Design 3. This guide covers enabling Material 3, basic and advanced button styling, and live examples for immediate practice."
 ---
 
 Rounded buttons in Material Design 3 is even simpler than before. Google's latest design language offers the ability to enable rounded buttons by default with a single flag in the theme configuration. This blog post will walk you through the process of creating rounded buttons in Flutter using Material Design 3. It will demonstrate how to enable the [`useMaterial3`](https://api.flutter.dev/flutter/material/ThemeData/useMaterial3.html) flag in [`ThemeData`](https://api.flutter.dev/flutter/material/ThemeData-class.html) and showcase four different button configurations.

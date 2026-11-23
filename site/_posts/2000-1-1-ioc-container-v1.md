@@ -2,15 +2,13 @@
 layout: post
 title: "Flutter Dependency Injection: ioc_container V1"
 date: 2022-10-24 20:37:13 +0600
-tags: cross-platform dart
+tags: ioc-container cross-platform dart
 categories: [flutter]
 author: "Christian Findlay"
 post_image: "/assets/images/blog/ioc_container/header.jpeg"
 image: "/assets/images/blog/ioc_container/header.jpeg"
 trending: true
 permalink: /blog/:title
-description: "Introducing ioc_container v1.0 - a lightweight dependency injection container for Dart and Flutter in just 81 lines of code. Features scoped dependencies, lazy initialization, and compile-time safety for testing."
-keywords: [ioc_container, Flutter dependency injection, Dart DI, IoC container, Flutter testing, dependency injection Flutter]
 ---
 
 `ioc_container` is an IoC Container for Dart and Flutter. It started about five months ago as a quick way to replace dependencies for testing but evolved into a comprehensive Dependency Injection library for Dart and Flutter. Version 1.0.0 rounds off the major features and weighs in at [81 lines of code](https://github.com/MelbourneDeveloper/ioc_container/blob/f92bb3bd03fb3e3139211d0a8ec2474a737d7463/lib/ioc_container.dart#L2) according to test coverage. You should try it in your project, and here's why.
@@ -26,7 +24,7 @@ Dependency Injection
 
 Dependency Injection is an established approach, and you can bring your knowledge of DI from other platforms to Flutter. The library takes inspiration from [DI in .NET](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection) and other technologies like Java.
 
-Saying all that, you can also use ioc_container as a [service locator](https://en.wikipedia.org/wiki/Service_locator_pattern). If you're interested in the service locator approach, see this article on [how to use service locators with Flutter](https://blog.burkharts.net/one-to-find-them-all-how-to-use-service-locators-with-flutter). Just declare the container in a global location, and you can access it anywhere. That means you can create scoped dependencies for a widget and dispose of them when you dispose of the widget.
+Saying all that, you can also use ioc_container as a [service locator](https://en.wikipedia.org/wiki/Service_locator_pattern). Just declare the container in a global location, and you can access it anywhere. That means you can create scoped dependencies for a widget and dispose of them when you dispose of the widget.
 
 It's Fast
 ---------

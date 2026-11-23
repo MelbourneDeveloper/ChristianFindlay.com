@@ -1,14 +1,12 @@
 ---
 layout: post
 title: "Dart Immutable Collections"
-description: "Why a Dart class with a mutable collection isn't truly immutable, and how to use immutable collections so every member of your class stays unchangeable."
 date: "2022-09-29 00:00:00 +0000"
-tags: dart functional-programming
+tags: immutability dart
 categories: [flutter]
 author: "Christian Findlay"
-post_image: "/assets/images/blog/Immutability/header.png"
-post_image_width: 300
-image: "/assets/images/blog/Immutability/header.png"
+post_image: "/assets/images/blog/immutability/header.jpeg"
+image: "/assets/images/blog/immutability/header.jpeg"
 permalink: /blog/:title
 ---
 

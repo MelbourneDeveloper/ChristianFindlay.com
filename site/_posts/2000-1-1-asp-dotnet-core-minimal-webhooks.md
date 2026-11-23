@@ -4,19 +4,44 @@ title: "Receive and Test Incoming Webhooks in an ASP.NET Core Minimal API: A Com
 date: "2023/04/02 00:00:00 +0000"
 author: "Christian Findlay"
 post_image: "/assets/images/blog/dotnet/logo.svg"
-post_image_width: 300
-post_image_height: 300
 image: "/assets/images/blog/dotnet/logo.svg"
-description: "Receive and test webhooks with ASP.NET Core minimal API. Step-by-step guide covering endpoint creation, integration testing, and ngrok setup."
-tags: csharp visual-studio
+description: An article about how developers misuse the term anti-pattern.
+tags: csharp 
 categories: dotnet
 permalink: /blog/:title
-keywords: [ASP.NET Core minimal API, webhook implementation, C# webhook handling, ASP.NET Core webhook, Minimal API testing, webhook integration testing, ASP.NET Core integration tests, ngrok webhook testing, .NET 7 webhook, Minimal API POST request, C# webhook receiver, ASP.NET Core HTTP POST]
 ---
+
+[Introduction](#introduction)
+
+[Prerequisites](#prerequisites)
+
+[Building The App](#building-the-app)
+
+[Step 1 - Create the Project](#step-1---create-the-project)
+
+[Step 2 - Create the IReceiveWebhook Interface](#step-2---create-the-ireceivewebhook-interface)
+
+[Step 3 - Create the ConsoleMinimalWebhook Implementation](#step-3---create-the-consoleminimalwebhook-implementation)
+
+[Testing](#testing)
+
+[Overview](#overview)
+
+[Step 1 - Create a Test Project and Install NuGet Packages](#step-1---create-a-test-project-and-install-nuget-packages)
+
+[Step 2 - Create a Fake Implementation of IReceiveWebhook](#step-2---create-a-fake-implementation-of-ireceivewebhook)
+
+[Step 3 - Add This Helper Method](#step-3---add-this-helper-method)
+
+[Step 4 - Add The Test](#step-4---add-the-test)
+
+[Step 5 - Hit The Endpoint](#step-5---hit-the-endpoint)
+
+[Step 6 - End to End Test With ngrok (optional)](#step-6---end-to-end-test-with-ngrok-optional)
 
 ## Introduction
 
-[ASP.NET Core Minimal APIs](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis?view=aspnetcore-7.0) is a lightweight approach for building web APIs with minimal boilerplate code. An ASP.NET Core minimal API is a great approach for building web APIs that receive incoming webhook POST requests because there is minimal ceremony to get an app up and running. If you're looking for a place to host your webhook service, read my article on [Google Cloud Run](/blog/google-cloud-run).
+[ASP.NET Core Minimal APIs](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis?view=aspnetcore-7.0) is a lightweight approach for building web APIs with minimal boilerplate code. Minimal APIs is a great approach for building web APIs that receive incoming webhook POST requests because there is minimal ceremony to get an app up and running. If you're looking for a place to host your webhook service, read my article on [Google Cloud Run](/blog/google-cloud-run).
 
 In this blog post, I will walk you through creating an ASP.NET Core Minimal API application that accepts incoming webhook POST requests and responds accordingly. You will also learn how to test that the API receives webhook POST requests.
 
@@ -99,8 +124,6 @@ public class ConsoleWebhookReceiver : IReceiveWebhook
 That's all you need. You now have a working endpoint that can receive POST data on the path `webhook`. Check the full code [here](https://github.com/MelbourneDeveloper/Samples/blob/9ed985b70ed5b43fd71d234a12876458b0a14aa8/MinimalWebhook/MinimalWebhook/Program.cs#L2).
 
 You can use a tool like Postman, curl to send a POST request to your API's "/webhook" endpoint. You should see the webhook payload printed in your console and receive a JSON response with the message "Thanks! We got your webhook."
-
-Note that this endpoint is wide open: anyone who discovers the URL can POST to it. Most webhook senders sign their payloads, so verifying the signature inside `ProcessRequest` is usually the right first step. If you'd rather push the check up into the authorization pipeline, Samson Amaugo's guide to [policy-based authorization in Minimal APIs](https://swacblooms.com/exploring-policy-based-authorization-in-minimal-api-with-net-8/) walks through building custom requirements and handlers and attaching them to a `MapPost` endpoint.
 
 # Testing
 

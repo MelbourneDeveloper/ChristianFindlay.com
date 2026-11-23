@@ -8,9 +8,6 @@ image: "/assets/images/blog/nrt/header.jpeg"
 tags: csharp
 categories: dotnet
 permalink: /blog/:title
-redirect_from: /2021/03/18/stop-nullreferenceexceptions/
-description: "Stop C# null reference exceptions with NRT, null object pattern, and defensive coding. Practical guide with code examples for .NET projects."
-keywords: [NullReferenceException, C# null safety, Nullable Reference Types, NRT C#, null object pattern, C# best practices, .NET null handling, C# null reference exceptions NRT, ASP.NET Core minimal API, mutation testing Stryker .NET]
 ---
 
 This article gives you a toolset for stopping NullReferenceExceptions in .NET code. The article centers around [Nullable Reference Types](https://docs.microsoft.com/en-us/dotnet/csharp/nullable-references) (NRT), a feature that Microsoft added in C# 8. This article mentions five additional tools to ensure that users will never encounter the exception and explains how to implement them in your code.
@@ -22,7 +19,7 @@ The Toolset
 *   [Treat NRT warnings as errors](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-options/errors-warnings): enforce the NRT rules to ensure that variables cannot enter a null/not-null state at the wrong time. Treat NRT warnings as errors so code will not compile if it breaks the NRT rules.
 *   [Immutability](https:/.ndepend.com/c-sharp-immutable-types-understanding-attraction/): reduce the risk of NullReferenceException by only setting the reference once
 *   [ArgumentNullException](https://docs.microsoft.com/en-us/dotnet/api/system.argumentnullexception?view=net-5.0): An oldy but a goody. Stop code execution early in cases where the consuming code does not treat NRT warnings as errors.
-*   [Unit testing](https://docs.microsoft.com/en-us/visualstudio/test/unit-test-basics?view=vs-2019): pass nulls into your code to make sure the appropriate result occurs. [Mutation testing with Stryker .NET](https://stryker-mutator.io/docs/stryker-net/technical-reference/introduction/) can help you achieve a higher level of certainty in your tests.
+*   [Unit testing](https://docs.microsoft.com/en-us/visualstudio/test/unit-test-basics?view=vs-2019): pass nulls into your code to make sure the appropriate result occurs. [Mutation testing](https://stryker-mutator.io/docs/stryker-net/Introduction/) can help you achieve a higher level of certainty in your tests.
 
 **Note**: This article talks about libraries and consumers of those libraries. This might sound like it’s about open-source libraries, and it is, but it’s also about maintaining libraries in your team. If you publish libraries, someone will be consuming them, and that might even be you.
 
@@ -174,13 +171,13 @@ There is no need for null checking. Null checking is error-prone and makes code 
 
 You can also use the same pattern for delegate types like Funcs and Actions. Check out [this example](https://github.com/MelbourneDeveloper/Device.Net/blob/4ebf7d7df15b12d4d652c2e39b069f0faa15c3f3/src/Device.Net/Observer.cs#L22) in Device.Net. Lastly, this same principle applies to static methods and extension methods.
 
-**Note**: Null object refers to null behavior – not a null object reference. See my article [ILogger and Null Object Pattern](ilogger-nullobject). You will encounter ILogger and ILoggerFactory often.
+**Note**: Null object refers to null behavior – not a null object reference. See my article [ILogger and Null Object Pattern](/ilogger-nullobject/). You will encounter ILogger and ILoggerFactory often.
 
 ### Unit Testing
 
 Lastly, Unit Testing is your friend. Unit testing is a whole topic by itself, but people sometimes overlook it. The important thing is to pass nulls into your methods and constructors as input permutations. This ensures that your code does the right thing when it receives a null. If you are using non-nullable variables, you can [supress](https://docs.microsoft.com/en-us/dotnet/fundamentals/code-analysis/suppress-warnings) code rules off in certain parts of your code to force the compiler to allow exceptions. This can be useful for testing scenarios where users do not treat NRT warnings as errors.
 
-Lastly, I strongly recommend learning about Mutation Testing. Unit tests test your code, but mutation testing tests your tests. It ensures that you have high-quality tests with a lot of assertions. Check out [Stryker.NET](https://stryker-mutator.io/docs/stryker-net/technical-reference/introduction/).
+Lastly, I strongly recommend learning about Mutation Testing. Unit tests test your code, but mutation testing tests your tests. It ensures that you have high-quality tests with a lot of assertions. Check out [Stryker.NET](https://stryker-mutator.io/docs/stryker-net/Introduction/).
 
 ### Something To Think About
 

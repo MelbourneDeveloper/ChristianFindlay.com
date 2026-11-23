@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "Choose ASP.NET Core in 2021"
-description: "Why ASP.NET Core is the right choice for building web apps and Web APIs in 2021, how it differs from classic ASP.NET, and where it fits in the cloud."
 date: "2021/02/26 00:00:00 +0000"
 author: "Christian Findlay"
 post_image: "/assets/images/blog/dotnet/logo.svg"
@@ -90,7 +89,7 @@ Explore [Telerik UI for ASP.NET Core](https://www.telerik.com/aspnet-core-ui?utm
 
 ### Blazor
 
-Blazor is a [game-changer](blazor-vs-traditional-web-apps) for ASP.NET Core web apps. Blazor allows you to build web front-end end SPA apps with C# instead of JavaScript. Blazor is a part of the ASP.NET Core ecosystem and shares the page rendering razor syntax with MVC. When your application requires a full SPA experience, you can write the view with Blazor. This modern framework competes with the likes of React and Angular.
+Blazor is a [game-changer](/blazor-vs-traditional-web-apps/) for ASP.NET Core web apps. Blazor allows you to build web front-end end SPA apps with C# instead of JavaScript. Blazor is a part of the ASP.NET Core ecosystem and shares the page rendering razor syntax with MVC. When your application requires a full SPA experience, you can write the view with Blazor. This modern framework competes with the likes of React and Angular.
 
 ### Wrap-up
 

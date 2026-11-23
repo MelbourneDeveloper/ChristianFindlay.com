@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "ILogger and Null Object Pattern"
-description: "How to apply the Null Object Pattern to ILogger in C#, avoiding null checks and NullReferenceExceptions without forcing callers to supply a logger."
 date: "2020/09/30 00:00:00 +0000"
 author: "Christian Findlay"
 post_image: "/assets/images/blog/ilogger/nothing.jpg"
@@ -9,7 +8,6 @@ image: "/assets/images/blog/ilogger/nothing.jpg"
 tags: ilogger
 categories: dotnet
 permalink: /blog/:title
-redirect_from: /2020/09/29/ilogger-nullobject/
 ---
 
 The [Null Object Pattern](https://en.wikipedia.org/wiki/Null_object_pattern) is a pattern that uses objects with null behavior instead of performing null checks throughout the codebase. [ILogger](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.ilogger?view=dotnet-plat-ext-3.1) and [ILoggerFactory](https://docs.microsoft.com/en-us/dotnet/api/microsoft.extensions.logging.iloggerfactory?view=dotnet-plat-ext-3.1) are dependencies that often require a lot of null checking, so they are perfect candidates for the null object pattern. Suppose your classes take `ILogger` or `ILoggerFactory` as a dependency, and you are not using the null object pattern. In that case, you will probably find that your code is either subject to NullReferenceExceptions, or forcing implementors to supply loggers as arguments. Use the null object pattern to avoid both these problems. This article teaches you how in C#.
@@ -22,7 +20,7 @@ Support this blog by signing up for my course [Introduction to Uno Platform](htt
 
 If you inject dependencies into your classes, you need to validate against null or perform null checking throughout your code. The null conditional operator ?. helps, but it is still very easy to miss one. Every single missed question mark is a bug in the code. The null object pattern gives you a third option of using a dummy object instead. This reduces the number of code paths and therefore decreases the chance of NullReferenceExceptions while still allowing the implementor to instantiate the class without creating an instance of the dependency.
 
-In the case of `ILogger`, it is quite onerous to create an implementation. Simply put, you shouldn’t do it. If you want to implement logging, you should use an existing logging library. It becomes even more onerous if the dependency is `ILoggerFactory`. The implementor needs to pull in external dependencies or create a cascading set of classes that they may have no idea how to implement. It gets much worse when you try to mock `ILogger` or `ILoggerFactory` dependencies. Although it is still important to verify that logging gets called. You can read about that [here](ilogger).
+In the case of `ILogger`, it is quite onerous to create an implementation. Simply put, you shouldn’t do it. If you want to implement logging, you should use an existing logging library. It becomes even more onerous if the dependency is `ILoggerFactory`. The implementor needs to pull in external dependencies or create a cascading set of classes that they may have no idea how to implement. It gets much worse when you try to mock `ILogger` or `ILoggerFactory` dependencies. Although it is still important to verify that logging gets called. You can read about that [here](/ilogger/).
 
 ### The Basics
 

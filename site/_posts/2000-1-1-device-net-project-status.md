@@ -1,7 +1,6 @@
 ---
 layout: post
 title: "Device.Net Project Status"
-description: "A status update on Device.Net, the cross-platform C# USB and HID library: project history, the search for contributors, and thoughts on funding open source."
 date: "2022/08/06 00:00:00 +0000"
 author: "Christian Findlay"
 post_image: "/assets/images/blog/devicenet/logo.png"
@@ -22,7 +21,7 @@ My original intention was to create something that the .NET community could get 
 
 Over time, I have attempted to work on a few projects with USB connectivity and Device.Net, but people seem to underestimate device connectivity's complexity. Getting software working with USB devices is a long, difficult task. Testing is so much harder because unit testing simply does not cut it.  I have not been able to establish any revenue stream to support the development of Device.Net.   
 
-The other avenue I had hoped to pursue was the [.NET Foundation](https://dotnetfoundation.org/) route. I went through most of the work to submit it to the foundation, but just look at the kind of [criteria](https://github.com/dotnet-foundation/projects#eligibility-criteria) that the foundation expects before submission. A large aspect of submission is the "Health Criteria" which basically feels like a popularity contest. Then came this [controversy](https://github.com/dotnet-foundation/Home/discussions/59). This all felt like too much, and from what I understand, the foundation does not directly fund OSS development work anyway.  
+The other avenue I had hoped to pursue was the [.NET Foundation](https://dotnetfoundation.org/) route. I went through most of the work to submit it to the foundation, but just look at the kind of [criteria](https://dotnetfoundation.org/projects/net-foundation-project-committee#eligibility-criteria) that the foundation expects before submission. A large aspect of submission is the "Health Criteria" which basically feels like a popularity contest. Then came this [controversy](https://github.com/dotnet-foundation/Home/discussions/59). This all felt like too much, and from what I understand, the foundation does not directly fund OSS development work anyway.  
 
 I put a lot of work in to this framework, and the only options for getting funding involve doing a lot more work that I don't have time for. I'm grateful for the enthusiasm from the community, and I also appreciate your frustration.  
 

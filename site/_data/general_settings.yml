@@ -1,13 +1,16 @@
 
-title: "Hire a Flutter Expert in Melbourne, Australia"
-description: >-
-  Director of <a href="https://www.nimblesite.co/" style="color:white;text-decoration: underline;">Nimblesite</a>, Melbourne's Premiere Flutter Development Agency. He has been developing software for over 20 years. Passionate about Mobile Apps and developers, Nimblesite can help you hire the right developer for your project.
+title: "Flutter Developer in Melbourne, Australia"
+description: >- 
+  Christian Findlay is an independent Flutter developer working in
+  Melbourne, Australia and working with .NET, Firebase, 
+  Google Cloud, and Microsoft Azure.
 
 twitter:
   username: cfdevelop
   card: summary
 
 address_01: 'Melbourne, Australia'
+copyright_text: "© 2023 Christian Findlay. All rights reserved."
 
 #For jekyll-seo-tag
 social:
@@ -38,48 +41,28 @@ social_accounts:
 external_links:
   title: "More"
   links:
-    - text: "Home"
-      url: "/#home"
-    - text: "Services"
-      url: "/#services"
-    - text: "About"
-      url: "/#about"
-    - text: "Portfolio"
-      url: "/#portfolio"
-    - text: "Testimonials"
-      url: "/#testimonials"
     - text: "Contact"
-      url: "/#contact"
+      url: "/contact.html"    
+    - text: "Services"
+      url: "/services.html"
+    - text: "FAQ"
+      url: "/FAQ.html"    
+    - text: "Portfolio"
+      url: "/portfolio.html"  
     - text: "Blog"
       url: "/blog"
-
-one_page_nav_settings:
-  links:
-    - text: "Home"
-      url: "/#home"
-    - text: "Services"
-      url: "/#services"
-    - text: "About"
-      url: "/#about"
-    - text: "Portfolio"
-      url: "/#portfolio"
-    - text: "Testimonials"
-      url: "/#testimonials"
-    - text: "Contact"
-      url: "/#contact"
-    - text: "Blog"
-      url: "/blog"
+      
 
 author_page_header:
   header_background_image: "assets/images/art/bg31.jpg"
 
 gallery:
   images:
-    - img: "assets/images/art/z1.svg"
-    - img: "assets/images/art/z2.svg"
-    - img: "assets/images/art/z3.svg"
-    - img: "assets/images/art/z4.svg"
-    - img: "assets/images/art/z5.svg"
-    - img: "assets/images/art/z6.svg"
-    - img: "assets/images/art/z7.svg"
-    - img: "assets/images/art/z8.svg"
+  - img: "assets/images/art/z1.svg"
+  - img: "assets/images/art/z2.svg"
+  - img: "assets/images/art/z3.svg"
+  - img: "assets/images/art/z4.svg"
+  - img: "assets/images/art/z5.svg"
+  - img: "assets/images/art/z6.svg"
+  - img: "assets/images/art/z7.svg"
+  - img: "assets/images/art/z8.svg"
