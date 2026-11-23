@@ -1,0 +1,74 @@
+/* Fix for blog post layout - header image positioning */
+
+/* Force the nimble_charts gallery to be inside the content panel */
+.nimble_charts,
+div[class^="nimble_"],
+.blog-classic-view > div:first-child,
+.blog > div:first-child {
+  position: static !important;
+  margin-top: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: var(--rounded-lg) var(--rounded-lg) 0 0 !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+}
+
+/* Remove absolute positioning from header in blog posts */
+.navbar.absolute,
+.navbar.navbar-hover-opacity {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  background-color: var(--dark) !important;
+  margin-bottom: 0 !important;
+  z-index: 10 !important;
+}
+
+/* Adjust wrapper padding to remove excessive space */
+.wrapper.light-wrapper {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Ensure header is contained within the same panel as text */
+.container.inner.pt-80,
+.container.inner.pt-0 {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Adjust blog post content container to include header image */
+.blog.classic-view {
+  margin-top: 0 !important;
+  border-radius: var(--rounded-lg) !important;
+  overflow: hidden !important;
+  background-color: var(--light) !important;
+  padding: 0 !important;
+}
+
+/* Style the content inside the blog post */
+.blog.classic-view > * {
+  padding-left: var(--spacing-8) !important;
+  padding-right: var(--spacing-8) !important;
+}
+
+/* But don't add padding to the gallery/header image */
+.blog.classic-view > div[class^="nimble_"],
+.blog.classic-view > .nimble_charts {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Add padding to the top of the first text element */
+.blog.classic-view > h1:first-of-type,
+.blog.classic-view > h2:first-of-type,
+.blog.classic-view > p:first-of-type {
+  padding-top: var(--spacing-8) !important;
+}
+
+/* Ensure images in blog posts are contained */
+img {
+  max-width: 100% !important;
+  height: auto !important;
+}

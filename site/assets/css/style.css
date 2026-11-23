@@ -1644,7 +1644,7 @@ section:not(#home) {
 
 #contact .calendly-inline-widget {
   min-width: 320px;
-  height: 700px;
+  height: 400px;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
@@ -3825,6 +3825,7 @@ section:not(#home) {
   min-height: 120px;
   resize: vertical;
   margin-bottom: 10px;
+  color: var(--dark);
 }
 
 #contact .button-enhanced {
@@ -3851,7 +3852,7 @@ section:not(#home) {
   border-radius: 8px;
   padding: 15px;
   font-size: 1rem;
-  color: var(--gray-600);
+  color: var(--dark);
   transition: all 0.3s ease;
   width: 100%;
 }
@@ -3861,6 +3862,7 @@ section:not(#home) {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
   outline: none;
+  color: var(--darker);
 }
 
 #contact .calendly-inline-widget {
@@ -3869,7 +3871,8 @@ section:not(#home) {
   justify-content: center;
   align-items: center;
   height: 100%;
-  min-height: 500px;
+  min-height: 400px;
+  color: var(--dark);
 }
 
 #contact .card-title {
@@ -3899,6 +3902,7 @@ section:not(#home) {
   resize: vertical;
   min-height: 120px;
   line-height: 1.5;
+  color: var(--dark);
 }
 
 #contact .button-enhanced {
@@ -4044,8 +4048,7 @@ section:not(#home) {
   background-color: var(--darker);
   border-radius: 12px;
   padding: 15px;
-  height: auto;
-  min-height: 300px;
+  height: 600px;
   position: relative;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   overflow: hidden;
@@ -4107,30 +4110,140 @@ section:not(#home) {
 }
 
 #contact .form-group {
-  margin-bottom: 12px;
+  margin-bottom: 25px;
 }
 
 #contact .form-control {
-  background-color: var(--dark);
-  border: none;
-  padding: 10px 15px;
-  color: var(--gray-300);
+  background-color: var(--gray-800);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
+  padding: 15px;
+  font-size: 1rem;
+  color: var(--dark);
   transition: all 0.3s ease;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+#contact .form-control:focus {
+  background-color: var(--gray-700);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  outline: none;
+}
+
+#contact .form-control::placeholder {
+  color: var(--gray-500);
 }
 
 #contact textarea.form-control {
-  resize: none;
-  min-height: 100px;
+  font-family: var(--font-sans) !important;
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
 }
 
-.calendly-inline-widget {
-  height: 320px !important;
+#contact .button-enhanced {
+  position: relative;
+  display: inline-block;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+  overflow: hidden;
+  z-index: 1;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#contact .button-enhanced::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#contact .button-enhanced:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+}
+
+#contact .button-enhanced:hover::before {
+  opacity: 1;
+}
+
+/* Contact Info Styling */
+#contact .contact-info {
+  margin-top: 0;
+  text-align: center;
+}
+
+#contact .contact-info-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#contact .contact-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  color: var(--gray-400);
+  padding: 15px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+#contact .contact-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateX(5px);
+}
+
+#contact .contact-item:last-child {
   margin-bottom: 0;
 }
 
-/* Connect With Me standalone section */
-.connect-section {
+#contact .contact-item i {
+  color: var(--primary);
+  margin-right: 15px;
+  font-size: 1.5rem;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(37, 99, 235, 0.1);
+  border-radius: 50%;
+  padding: 20px;
+}
+
+#contact .contact-item a {
+  color: var(--primary-light);
+  font-weight: 600;
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+
+#contact .contact-item a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
 
 /* Social Icons in Contact Section */
 #contact .contact-social {
@@ -4208,21 +4321,48 @@ section:not(#home) {
   box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
 }
 
-/* Responsive styles */
-@media (max-width: 1200px) {
-  #contact .contact-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* Success and Error Messages */
+#contact #success, 
+#contact #error {
+  display: none;
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: 500;
+  text-align: center;
 }
 
-@media (max-width: 768px) {
+#contact #success {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+#contact #error {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991px) {
   #contact .contact-grid {
     grid-template-columns: 1fr;
   }
   
   #contact .contact-card {
-    margin-bottom: 20px;
+    margin-bottom: 0;
   }
+}
+
+@media (max-width: 991px) {
+  #contact .row > div {
+    margin-bottom: 30px;
+  }
+  
+  #contact .service-card {
+    margin-bottom: 30px;
+  }
+}
+
 /* Connect With Me standalone section */
 .connect-section {
   text-align: center;
