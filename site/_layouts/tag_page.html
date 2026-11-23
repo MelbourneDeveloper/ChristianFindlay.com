@@ -8,23 +8,16 @@ layout: default
   <div class="container inner">
     <div class="blog-header-wrapper">
       <div class="blog-header">
-        {% assign tag_name = page.tag %}
-        {% assign clean_tag = tag_name | downcase %}
-
-        <h1>{{ tag_name | capitalize | replace: "-", " " }} Articles</h1>
+        <h1>{{ page.title }}</h1>
         <div class="header-divider"></div>
-        <p class="blog-subtitle">Articles related to {{ tag_name | capitalize | replace: "-", " " }}</p>
+        <p class="blog-subtitle">Articles related to {{ page.tag | capitalize | replace: "-", " " }}</p>
       </div>
     </div>
 
     <div class="blog-container">
       <div class="blog grid">
-        {% assign tag_lower = page.tag | downcase %}
-        {% for post in site.posts %}
-          {% assign post_tags_downcase = post.tags | map: "downcase" %}
-          {% if post_tags_downcase contains tag_lower or post.tags contains page.tag %}
-            {% include post_loop.html %}
-          {% endif %}
+        {% for post in page.posts %}
+          {% include post_loop.html %}
         {% endfor %}
       </div>
     </div>
