@@ -98,6 +98,7 @@ autopages:
     enabled: true
     layouts: 
       - 'tag_page.html'
+    title: ':tag'
     permalink: '/tag/:tag/'
     slugify:
       mode: 'default'

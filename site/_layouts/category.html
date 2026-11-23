@@ -4,7 +4,6 @@ pagination:
 enabled: true
 per_page: 6
 permalink: "/page:num/"
-title: Daasds
 ---
 
 {% include one_page_nav.html %}
@@ -13,9 +12,28 @@ title: Daasds
   <div class="container inner">
     <div class="blog-header-wrapper">
       <div class="blog-header">
+
         <h1>{{ page.title }}</h1>
+
+        {% assign category_name = page.pagination.category | default: page.title %}
+        {% assign clean_category = category_name | replace: ' page 2', '' | replace: ' page 3', '' | replace: ' page 4',
+        '' | replace: ' page 5', '' | replace: ' page 6', '' | replace: ' page 7', '' | replace: ' page 8', '' |
+        replace: ' page 9', '' | replace: ' page 10', '' %}
+
+        {% if clean_category == "flutter" %}
         <div class="header-divider"></div>
-        <p class="blog-subtitle">Expert insights on development</p>
+        <p class="blog-subtitle">Expert insights on Flutter and Dart development</p>
+        {% elsif clean_category == "dotnet" %}
+        <div class="header-divider"></div>
+        <p class="blog-subtitle">Professional .NET development tips and best practices</p>
+        {% elsif clean_category == "software-development" %}
+        <div class="header-divider"></div>
+        <p class="blog-subtitle">Insights on building high-performance mobile applications and backends</p>
+        {% else %}
+        <div class="header-divider"></div>
+        <p class="blog-subtitle">Expert insights on {{ clean_category | capitalize | replace: "-", " " }} development
+        </p>
+        {% endif %}
       </div>
     </div>
 
