@@ -6,8 +6,8 @@
       <a href="/">
 
         <div class="navbar-collapse offcanvas-nav">
-          <ul class="navbar-nav mx-auto" data-smartmenus-id="16788737226691028">
-            <li class="nav-item dropdown"><a class="nav-rink dropdown-toggle" href="/">ChristianFindlay.com</a>
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="/">ChristianFindlay.com</a>
             </li>
           </ul>
         </div>
@@ -54,7 +54,7 @@
         class="navbar-nav {% if include.alignment_class %} {{include.alignment_class}} {% else %} mx-auto {% endif %}">
         {% for menu in site.data.navigation.main_menu %}
 
-        <li class="nav-item dropdown"><a class="nav-rink dropdown-toggle" href="{{menu.url}}">{{menu.text}}</a>
+        <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="{{menu.url}}">{{menu.text}}</a>
 
           {% if menu.submenu %}
           <ul class="dropdown-menu">
