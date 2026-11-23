@@ -6,20 +6,16 @@ layout: default
 
 <div class="wrapper light-wrapper">
   <div class="container inner">
-    <div class="row">
-      <div class="col-lg-8">
-        <div class="blog grid">
-          {% for post in paginator.posts %}
-          <article class="post">
-            {% include post_loop.html %}
-          </article>
-          {% endfor %}
-        </div>
-        {% include pagination.html %}
-      </div>
-      <aside class="col-lg-4 sidebar">
-        {% include sidebar.html %}
-      </aside>
+    <div class="blog grid">
+      {% for post in paginator.posts %}
+      <article class="post">
+        {% include post_loop.html %}
+      </article>
+      {% endfor %}
+    </div>
+    
+    <div class="pagination-wrapper">
+      {% include pagination.html %}
     </div>
   </div>
 </div>

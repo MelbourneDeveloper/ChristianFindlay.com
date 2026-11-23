@@ -2,23 +2,21 @@
  * ChristianFindlay.com - Main JavaScript
  */
 document.addEventListener('DOMContentLoaded', function() {
-  // Initialize navigation
+  // Initialize core functionality
   initNavigation();
-
-  // Initialize syntax highlighting
   initSyntaxHighlighting();
-
-  // Add copy button to code blocks
   addCopyButtons();
-
-  // Initialize smooth scrolling
   initSmoothScrolling();
-
-  // Initialize owl carousel
   initOwlCarousel();
+  optimizeContentWrappers();
+  initTestimonials(); // Add specific testimonials initialization
+  
+  //TODO: REMOVE THIS SHIT!! 
+  //The dumbass LLM ignored the core problem and just 
+  //patched it up like this FFS.
 
-  // Remove duplicate elements
-  function removeDuplicateElements() {
+  // Remove duplicate elements and clean DOM
+  function cleanupDOM() {
     // Remove any duplicate navigation and problematic elements
     const removeSelectors = [
       '.one-page-nav', 
@@ -30,7 +28,8 @@ document.addEventListener('DOMContentLoaded', function() {
       'img[alt="x"]',
       'a > img[alt="x"]',
       '.content-wrapper > div > a:not(.nav-link)',
-      'nav:not(#main-nav)'
+      'nav:not(#main-nav)',
+      '.content-wrapper .content-wrapper'
     ];
     
     removeSelectors.forEach(function(selector) {
@@ -45,8 +44,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   
-  // Fix containers and layout
-  function fixContainers() {
+  // Organize containers for proper layout
+  function organizeContainers() {
     const wrappers = document.querySelectorAll('.wrapper');
     wrappers.forEach(function(wrapper) {
       // Check if wrapper already has a container
@@ -62,39 +61,96 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   
+  // Optimize content wrapper nesting
+  function optimizeContentWrappers() {
+    // Handle multiple nested content-wrapper divs
+    const nestedWrappers = document.querySelectorAll('.content-wrapper .content-wrapper');
+    nestedWrappers.forEach(function(nestedWrapper) {
+      // Get all child nodes
+      const childNodes = Array.from(nestedWrapper.childNodes);
+      
+      // Get parent wrapper
+      const parentWrapper = nestedWrapper.parentNode;
+      
+      // Move all children to parent and remove nested wrapper
+      childNodes.forEach(function(node) {
+        parentWrapper.insertBefore(node, nestedWrapper);
+      });
+      
+      // Remove the now-empty nested wrapper
+      if (nestedWrapper.parentNode) {
+        nestedWrapper.parentNode.removeChild(nestedWrapper);
+      }
+    });
+    
+    // Consolidate content-wrapper divs that might have ended up with the same parent
+    const firstLevelWrappers = document.querySelectorAll('.content-wrapper');
+    firstLevelWrappers.forEach(function(wrapper, index) {
+      if (index > 0) {
+        const prevWrapper = firstLevelWrappers[index - 1];
+        if (wrapper.parentNode === prevWrapper.parentNode) {
+          // Move children of this wrapper to the first wrapper
+          const childNodes = Array.from(wrapper.childNodes);
+          childNodes.forEach(function(node) {
+            prevWrapper.appendChild(node);
+          });
+          
+          // Remove this wrapper
+          if (wrapper.parentNode) {
+            wrapper.parentNode.removeChild(wrapper);
+          }
+        }
+      }
+    });
+  }
+  
   // Set active navigation links
   function setActiveNavLinks() {
-    const currentPath = document.body.getAttribute('data-path');
+    const currentPath = document.body.getAttribute('data-path') || window.location.pathname;
+    const currentHash = window.location.hash;
+    
     if (!currentPath) return;
     
     const navLinks = document.querySelectorAll('.nav-link');
     
     navLinks.forEach(function(link) {
-      const linkPath = link.getAttribute('data-path');
+      const linkPath = link.getAttribute('data-path') || link.getAttribute('href');
       if (!linkPath) return;
       
+      // Extract path and hash from link
+      const linkParts = linkPath.split('#');
+      const linkPathPart = linkParts[0];
+      const linkHashPart = linkParts.length > 1 ? linkParts[1] : '';
+      
       // Exact match for home
-      if (linkPath === '/' && currentPath === '/') {
-        link.classList.add('active');
+      if ((linkPathPart === '/' || linkPathPart === '') && (currentPath === '/' || currentPath === '/index.html')) {
+        // For anchored links on home page
+        if (linkHashPart && currentHash === '#' + linkHashPart) {
+          link.classList.add('active');
+        } 
+        // For home link with no hash
+        else if (!linkHashPart && !currentHash && (linkPathPart === '/' || linkPathPart === '')) {
+          link.classList.add('active');
+        }
       }
       // Match for other pages (including sub-pages)
-      else if (linkPath !== '/' && currentPath && currentPath.startsWith(linkPath)) {
+      else if (linkPathPart !== '/' && currentPath && currentPath.startsWith(linkPathPart)) {
         link.classList.add('active');
       }
       // Special case for blog posts
-      else if (linkPath === '/blog/' && currentPath && currentPath.includes('/20')) {
+      else if (linkPathPart === '/blog/' && currentPath && currentPath.includes('/20')) {
         link.classList.add('active');
       }
     });
   }
   
-  // Fix the blog grid if it exists
-  function fixBlogGrid() {
+  // Optimize blog grid layout
+  function optimizeBlogGrid() {
     const blogGrid = document.querySelector('.blog.grid');
     if (!blogGrid) return;
     
-    // Clear any existing layout classes that might conflict
-    blogGrid.classList.add('grid-fixed');
+    // Apply grid-specific styling
+    blogGrid.classList.add('grid-optimized');
     
     // Ensure proper display for the row and isotope elements inside
     const rowsAndIsotope = blogGrid.querySelectorAll('.row, .isotope');
@@ -103,7 +159,7 @@ document.addEventListener('DOMContentLoaded', function() {
       element.style.width = '100%';
     });
     
-    // Fix the grid items
+    // Optimize grid items
     const items = blogGrid.querySelectorAll('.item, .post');
     items.forEach(function(item) {
       item.style.width = '100%';
@@ -113,43 +169,43 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   
-  // Fix post styling
-  function fixPosts() {
-    // Fix any posts
+  // Enhance post styling
+  function enhancePostStyling() {
+    // Process all posts
     const posts = document.querySelectorAll('.post');
     posts.forEach(function(post) {
-      // Add styling to make posts look better
-      post.classList.add('post-fixed');
+      // Add enhanced styling
+      post.classList.add('post-enhanced');
       
-      // Fix post content padding if needed
+      // Process post content padding
       const postContent = post.querySelector('.post-content');
       if (postContent) {
-        postContent.classList.add('post-content-fixed');
+        postContent.classList.add('post-content-enhanced');
       }
       
-      // Fix post images if they exist
+      // Process post images
       const postFigure = post.querySelector('figure');
       if (postFigure) {
-        postFigure.classList.add('post-figure-fixed');
+        postFigure.classList.add('post-figure-enhanced');
       }
     });
   }
   
-  // Fix sidebar styling
-  function fixSidebar() {
+  // Enhance sidebar styling
+  function enhanceSidebarStyling() {
     const sidebar = document.querySelector('.sidebar');
     if (!sidebar) return;
     
-    sidebar.classList.add('sidebar-fixed');
+    sidebar.classList.add('sidebar-enhanced');
     
-    // Fix sidebar widgets
+    // Process sidebar widgets
     const widgets = sidebar.querySelectorAll('.widget');
     widgets.forEach(function(widget) {
-      widget.classList.add('widget-fixed');
+      widget.classList.add('widget-enhanced');
     });
   }
   
-  // Add class to body based on the current page
+  // Set body class based on current page
   function setBodyClass() {
     const currentPath = document.body.getAttribute('data-path');
     if (!currentPath) return;
@@ -163,19 +219,123 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
   
-  // Initialize all fixes
-  function initFixes() {
-    removeDuplicateElements();
-    fixContainers();
+  // Optimize homepage layout
+  function optimizeHomePageLayout() {
+    // Check if we're on the home page
+    if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+      // Optimize hero section proportions
+      const heroSection = document.querySelector('#home');
+      if (heroSection) {
+        heroSection.style.marginTop = '0';
+        heroSection.style.paddingTop = '60px';
+      }
+      
+      // Optimize services section spacing
+      const servicesSection = document.querySelector('#services');
+      if (servicesSection) {
+        servicesSection.style.marginTop = '40px';
+      }
+      
+      // Process nested content-wrapper divs
+      const contentWrappers = document.querySelectorAll('.content-wrapper');
+      if (contentWrappers.length > 1) {
+        // Keep only the outermost content-wrapper
+        contentWrappers.forEach(function(wrapper, index) {
+          if (index > 0 && wrapper.parentElement && wrapper.parentElement.classList.contains('content-wrapper')) {
+            // This is a nested content-wrapper, move its children up and remove it
+            const parent = wrapper.parentElement;
+            while (wrapper.firstChild) {
+              parent.insertBefore(wrapper.firstChild, wrapper);
+            }
+            wrapper.remove();
+          }
+        });
+      }
+    }
+  }
+  
+  // Initialize testimonials section
+  function initTestimonials() {
+    const testimonialSection = document.querySelector('#testimonials');
+    if (!testimonialSection) return;
+    
+    // Fix testimonial blockquotes
+    const blockquotes = testimonialSection.querySelectorAll('blockquote');
+    blockquotes.forEach(function(blockquote) {
+      // Ensure proper styling for blockquotes
+      blockquote.classList.add('testimonial-quote');
+      
+      // Fix paragraphs inside blockquotes
+      const paragraphs = blockquote.querySelectorAll('p');
+      paragraphs.forEach(function(p) {
+        // Remove any unnecessary line breaks or white space
+        p.innerHTML = p.innerHTML.replace(/\s+/g, ' ').trim();
+        
+        // Wrap the text content in a div for controlled expansion
+        const textWrapper = document.createElement('div');
+        textWrapper.className = 'testimonial-text collapsed';
+        textWrapper.innerHTML = p.innerHTML;
+        p.innerHTML = '';
+        p.appendChild(textWrapper);
+        
+        // Add read more button
+        const readMoreBtn = document.createElement('button');
+        readMoreBtn.className = 'read-more-btn';
+        readMoreBtn.onclick = function() {
+          textWrapper.classList.toggle('collapsed');
+          textWrapper.classList.toggle('expanded');
+          readMoreBtn.classList.toggle('expanded');
+        };
+        p.appendChild(readMoreBtn);
+      });
+      
+      // Fix details section
+      const details = blockquote.querySelector('.blockquote-details');
+      if (details) {
+        details.style.display = 'flex';
+        details.style.alignItems = 'center';
+        details.style.justifyContent = 'flex-start';
+      }
+      
+      // Fix image blobs - make them simple circles
+      const imgBlob = blockquote.querySelector('.img-blob');
+      if (imgBlob) {
+        imgBlob.classList.remove('blob1');
+        imgBlob.style.width = '70px';
+        imgBlob.style.height = '70px';
+        imgBlob.style.overflow = 'hidden';
+        imgBlob.style.borderRadius = '50%';
+        imgBlob.style.border = '3px solid rgba(255, 255, 255, 0.3)';
+        imgBlob.style.position = 'relative';
+        imgBlob.style.display = 'block';
+        
+        // Fix image size inside blob
+        const img = imgBlob.querySelector('img');
+        if (img) {
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.objectFit = 'cover';
+          img.style.borderRadius = '50%';
+          img.style.display = 'block';
+        }
+      }
+    });
+  }
+  
+  // Initialize all enhancements
+  function initEnhancements() {
+    cleanupDOM();
+    organizeContainers();
     setActiveNavLinks();
-    fixBlogGrid();
-    fixPosts();
-    fixSidebar();
+    optimizeBlogGrid();
+    enhancePostStyling();
+    enhanceSidebarStyling();
     setBodyClass();
+    optimizeHomePageLayout();
     
     // Set up mutation observer to continuously clean the DOM
     const observer = new MutationObserver(function() {
-      removeDuplicateElements();
+      cleanupDOM();
     });
     
     observer.observe(document.body, { 
@@ -184,25 +344,28 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
   
-  // Run all the fixes
-  initFixes();
+  // Run all enhancements
+  initEnhancements();
 });
 
 /**
  * Handle navigation functionality
  */
 function initNavigation() {
-  // Set active navigation links
-  const currentPath = document.body.getAttribute('data-path');
+  // Set active navigation links based on current URL
+  const currentPath = window.location.pathname;
   const navLinks = document.querySelectorAll('.nav-link');
   
-  if (!currentPath) return;
-  
+  // Add data-path attributes to navigation links if missing
   navLinks.forEach(function(link) {
+    if (!link.getAttribute('data-path')) {
+      link.setAttribute('data-path', link.getAttribute('href'));
+    }
+    
     const linkPath = link.getAttribute('data-path');
     
     // Handle active states
-    if (linkPath === '/' && currentPath === '/') {
+    if (linkPath === '/' && (currentPath === '/' || currentPath === '/index.html')) {
       link.classList.add('active');
     } 
     else if (linkPath !== '/' && currentPath.startsWith(linkPath)) {
@@ -214,11 +377,129 @@ function initNavigation() {
     }
   });
   
-  // Remove any duplicate navigation systems
-  const duplicateNavs = document.querySelectorAll('.one-page-nav, nav:not(#main-nav)');
-  duplicateNavs.forEach(function(nav) {
-    nav.style.display = 'none';
+  // Handle header transparency on scroll for homepage
+  if (currentPath === '/' || currentPath === '/index.html') {
+    const header = document.getElementById('header');
+    if (header) {
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 100) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+        
+        // Update active nav link based on scroll position
+        updateActiveNavOnScroll();
+      });
+    }
+    
+    // Function to update active nav link based on current scroll position
+    function updateActiveNavOnScroll() {
+      // Get all sections with IDs that match nav links
+      const sections = ['home', 'services', 'about', 'testimonials', 'contact'];
+      const navLinks = document.querySelectorAll('.nav-link');
+      
+      // Determine which section is currently in view
+      let currentSection = '';
+      const scrollPosition = window.scrollY + 100; // Adding offset for header
+      
+      sections.forEach(function(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.offsetHeight;
+          
+          if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+            currentSection = sectionId;
+          }
+        }
+      });
+      
+      // Update active class on nav links
+      if (currentSection) {
+        navLinks.forEach(function(navLink) {
+          const href = navLink.getAttribute('href');
+          
+          // Remove active class from all links
+          navLink.classList.remove('active');
+          
+          // Add active class to matching link
+          if (href === '/' && currentSection === 'home') {
+            navLink.classList.add('active');
+          } else if (href && href.endsWith('#' + currentSection)) {
+            navLink.classList.add('active');
+          }
+        });
+      }
+    }
+  }
+  
+  // Enhance hero section/images
+  if (currentPath === '/' || currentPath === '/index.html') {
+    const heroImage = document.querySelector('#home img');
+    if (heroImage) {
+      heroImage.style.maxHeight = '70vh';
+      heroImage.style.borderRadius = '10px';
+      heroImage.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+    }
+  }
+  
+  // Handle mobile navigation toggle
+  const toggleButtons = document.querySelectorAll('.navbar-toggler');
+  toggleButtons.forEach(function(button) {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const target = this.closest('.navbar').querySelector('.navbar-collapse');
+      if (target) {
+        if (target.classList.contains('show')) {
+          target.classList.remove('show');
+          target.style.height = '0';
+        } else {
+          target.classList.add('show');
+          target.style.height = 'auto';
+        }
+      }
+    });
   });
+  
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', function(event) {
+    const navbarCollapse = document.querySelector('.navbar-collapse.show');
+    if (navbarCollapse && !event.target.closest('.navbar')) {
+      navbarCollapse.classList.remove('show');
+      navbarCollapse.style.height = '0';
+    }
+  });
+  
+  // Close mobile menu when clicking a link
+  navLinks.forEach(function(link) {
+    link.addEventListener('click', function() {
+      const navbarCollapse = document.querySelector('.navbar-collapse.show');
+      if (navbarCollapse) {
+        navbarCollapse.classList.remove('show');
+        navbarCollapse.style.height = '0';
+      }
+      
+      // If this is an anchor link to a section on the same page
+      const href = link.getAttribute('href');
+      if (href && href.includes('#') && (href.startsWith('#') || href.startsWith('/#'))) {
+        // Highlight this link as active
+        navLinks.forEach(navLink => navLink.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  });
+  
+  // Remove duplicate navigation systems
+  setTimeout(function() {
+    const duplicateNavs = document.querySelectorAll('.navbar:not(:first-of-type)');
+    duplicateNavs.forEach(function(nav) {
+      if (nav.parentElement && nav.parentElement !== document.getElementById('header')) {
+        nav.parentElement.remove();
+      }
+    });
+  }, 100);
 }
 
 /**
@@ -252,7 +533,7 @@ function initSyntaxHighlighting() {
         langLabel.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
         langLabel.style.borderBottomLeftRadius = '0.25rem';
         
-        // Make sure pre is positioned relative
+        // Ensure pre has relative positioning for proper label placement
         pre.style.position = 'relative';
         pre.appendChild(langLabel);
       }
@@ -283,7 +564,7 @@ function addCopyButtons() {
     copyButton.style.cursor = 'pointer';
     copyButton.style.zIndex = '10';
     
-    // Make sure pre is positioned relative
+    // Ensure pre has relative positioning for proper button placement
     pre.style.position = 'relative';
     
     // Add copy functionality
@@ -307,24 +588,35 @@ function addCopyButtons() {
  * Initialize smooth scrolling for anchor links
  */
 function initSmoothScrolling() {
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  // Handle all anchor links
+  document.querySelectorAll('a[href*="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
-      const targetId = this.getAttribute('href');
+      // Get the target hash from the href
+      const hrefParts = this.getAttribute('href').split('#');
+      if (hrefParts.length < 2) return; // No hash part
       
-      if (targetId === '#') return;
+      const targetId = hrefParts[1];
+      if (!targetId) return; // Empty hash
       
-      const targetElement = document.getElementById(targetId.substring(1));
-      if (!targetElement) return;
+      // Check if we need to navigate to a different page first
+      const pathPart = hrefParts[0];
+      const currentPath = window.location.pathname;
       
-      e.preventDefault();
-      
-      window.scrollTo({
-        top: targetElement.offsetTop - 80, // Account for fixed header
-        behavior: 'smooth'
-      });
-      
-      // Update URL without jumping
-      history.pushState(null, null, targetId);
+      // If we're already on the correct page, or it's an anchor on the same page
+      if (pathPart === '' || pathPart === '/' && (currentPath === '/' || currentPath === '/index.html')) {
+        const targetElement = document.getElementById(targetId);
+        if (!targetElement) return;
+        
+        e.preventDefault();
+        
+        window.scrollTo({
+          top: targetElement.offsetTop - 80, // Account for header height
+          behavior: 'smooth'
+        });
+        
+        // Update URL without page jump
+        history.pushState(null, null, '#' + targetId);
+      }
     });
   });
 }
@@ -333,8 +625,20 @@ function initSmoothScrolling() {
  * Initialize Owl Carousel for the "You Might Also Like" section
  */
 function initOwlCarousel() {
-  if (typeof $.fn.owlCarousel === 'undefined') {
+  if (typeof $.fn === 'undefined' || typeof $.fn.owlCarousel === 'undefined') {
     console.warn('Owl Carousel plugin not found');
+    
+    // Load jQuery if not available
+    if (typeof $ === 'undefined') {
+      const script = document.createElement('script');
+      script.src = 'https://code.jquery.com/jquery-3.6.0.min.js';
+      script.onload = function() {
+        loadOwlCarousel();
+      };
+      document.head.appendChild(script);
+    } else {
+      loadOwlCarousel();
+    }
     return;
   }
 
@@ -346,43 +650,141 @@ function initOwlCarousel() {
     const dots = $carousel.data('dots') !== undefined ? $carousel.data('dots') : true;
     const autoplay = $carousel.data('autoplay') !== undefined ? $carousel.data('autoplay') : false;
     const autoplayTimeout = $carousel.data('autoplay-timeout') || 5000;
+    
+    // Special settings for testimonials section
+    const isTestimonial = $carousel.closest('#testimonials').length > 0;
+    
     const responsive = $carousel.data('responsive') || {
       "0": { "items": 1 },
-      "768": { "items": 2 },
-      "992": { "items": 3 }
+      "768": { "items": isTestimonial ? 2 : 2 },
+      "992": { "items": isTestimonial ? 3 : 3 }
     };
     
-    // Initialize carousel
+    // Initialize carousel with specific settings for testimonials
     $carousel.owlCarousel({
-      margin: margin,
-      nav: false,
-      dots: dots,
-      autoplay: autoplay,
-      autoplayTimeout: autoplayTimeout,
-      responsive: responsive,
-      loop: false,
+      margin: isTestimonial ? 20 : margin,
+      nav: true,
+      navText: ['<i class="jam jam-arrow-left"></i>', '<i class="jam jam-arrow-right"></i>'],
+      dots: true,
+      autoplay: isTestimonial ? true : autoplay,
+      autoplayTimeout: isTestimonial ? 7000 : autoplayTimeout,
+      responsive: isTestimonial ? {
+        "0": { "items": 1 },
+        "768": { "items": 2 },
+        "992": { "items": 3 }
+      } : responsive,
+      loop: true,
       rewind: true,
-      onInitialized: fixCarouselHeight,
-      onResized: fixCarouselHeight,
-      onTranslated: fixCarouselHeight
+      autoHeight: false,
+      items: isTestimonial ? 3 : 3,
+      stagePadding: isTestimonial ? 20 : 0,
+      onInitialized: function(event) {
+        if (isTestimonial) {
+          // Force visibility for Nav buttons and profile images
+          setTimeout(function() {
+            $carousel.find('.owl-nav').css('display', 'flex');
+            $carousel.find('.owl-nav button').css('opacity', '1');
+            $carousel.find('.img-blob').css('opacity', '1');
+            $carousel.find('.img-blob img').css('opacity', '1');
+            equalizeTestimonialHeight(event);
+          }, 100);
+        } else {
+          equalizeCarouselHeight(event);
+        }
+      },
+      onResized: function(event) {
+        if (isTestimonial) {
+          setTimeout(function() {
+            equalizeTestimonialHeight(event);
+          }, 100);
+        } else {
+          equalizeCarouselHeight(event);
+        }
+      },
+      onTranslated: function(event) {
+        if (isTestimonial) {
+          setTimeout(function() {
+            equalizeTestimonialHeight(event);
+          }, 100);
+        } else {
+          equalizeCarouselHeight(event);
+        }
+      }
     });
     
-    // Fix carousel height on initialization
-    function fixCarouselHeight(event) {
+    // Special function for testimonial height equalization
+    function equalizeTestimonialHeight(event) {
       const items = $carousel.find('.owl-item');
       items.height('auto');
       
-      // Find the maximum height
-      let maxHeight = 0;
+      // Reset blockquote heights
+      items.find('blockquote').css('height', 'auto');
+      
+      // Separately calculate max height for blockquotes, avoiding full height item setting
+      let maxBlockquoteHeight = 0;
       items.each(function() {
-        const height = $(this).height();
-        maxHeight = Math.max(maxHeight, height);
+        const blockquote = $(this).find('blockquote');
+        const height = blockquote.outerHeight();
+        maxBlockquoteHeight = Math.max(maxBlockquoteHeight, height);
       });
       
-      // Set equal height to all items
-      if (maxHeight > 0) {
-        items.height(maxHeight);
+      // Set equal height to all blockquotes, not the entire item
+      if (maxBlockquoteHeight > 0) {
+        items.find('blockquote').height(maxBlockquoteHeight);
       }
     }
+
+    // Standard equalizer for other carousels
+    function equalizeCarouselHeight(event) {
+      setTimeout(function() {
+        const items = $carousel.find('.owl-item');
+        items.height('auto');
+        
+        // Find the maximum height
+        let maxHeight = 0;
+        items.each(function() {
+          const height = $(this).height();
+          maxHeight = Math.max(maxHeight, height);
+        });
+        
+        // Set equal height to all items
+        if (maxHeight > 0) {
+          items.height(maxHeight);
+          $carousel.find('.owl-stage').height(maxHeight);
+        }
+      }, 100);
+    }
   });
+}
+
+/**
+ * Load Owl Carousel script if not already loaded
+ */
+function loadOwlCarousel() {
+  if (typeof $.fn.owlCarousel === 'undefined') {
+    // First load font awesome for navigation arrows
+    const fontAwesome = document.createElement('link');
+    fontAwesome.rel = 'stylesheet';
+    fontAwesome.href = 'https://cdn.jsdelivr.net/npm/jam-icons@2.0.0/css/jam-icons.min.css';
+    document.head.appendChild(fontAwesome);
+    
+    // Then load Owl Carousel scripts and styles
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js';
+    script.onload = function() {
+      initOwlCarousel();
+    };
+    document.head.appendChild(script);
+    
+    // Also load the CSS
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css';
+    document.head.appendChild(link);
+    
+    const linkTheme = document.createElement('link');
+    linkTheme.rel = 'stylesheet';
+    linkTheme.href = 'https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css';
+    document.head.appendChild(linkTheme);
+  }
 } 
