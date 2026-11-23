@@ -48,15 +48,18 @@ blockquote p,
 .navbar-nav .nav-link,
 .dropdown-item,
 .mega-menu-content a {
+    font-size: 0.9rem;
 }
 @media (min-width: 992px) {
     .dropdown-item,
     .mega-menu-content a {
+        font-size: 0.8rem;
     }
 }
 @media (max-width: 991.98px) {
     .dropdown-item,
     .mega-menu-content a {
+        font-size: 0.85rem;
     }
 }
 .display-1,

@@ -59,7 +59,7 @@ label:not(.custom-control-label) {
 @media (min-width: 992px) {
     .dropdown-item,
     .mega-menu-content a {
-   
+        font-size: 0.8rem;
     }
 }
 .meta,
