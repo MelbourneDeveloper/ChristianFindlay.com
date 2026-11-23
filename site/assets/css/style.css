@@ -611,8 +611,29 @@ canvas {
 }
 
 .dropdown-menu .nav-item,
+.mega-menu-content li {
+    line-height: 1;
+}
 
 .dropdown-item,
+.mega-menu-content a {
+    padding: 0.6rem 1.2rem;
+}
+
+.mega-menu-content a {
+    padding-left: 0;
+    padding-right: 0;
+    display: block;
+}
+
+.mega-menu-content .icon-list i {
+    font-size: 0.7rem;
+    width: 1.1rem;
+}
+
+.mega-menu-content a:hover {
+    color: var(--color-white);
+}
 
 .dropdown-item.active {
     background: none;
@@ -628,9 +649,13 @@ canvas {
 
 .dropdown-menu,
 .dropdown-item,
+.mega-menu-content a,
 .dropdown-item:hover,
 .dropdown-item:focus,
-
+.mega-menu-content a:hover,
+.mega-menu-content a:focus {
+    color: var(--color-white);
+}
 
 .dropdown-toggle::after {
     display: none;
@@ -2361,6 +2386,10 @@ ol {
     display: inline-block;
     margin-right: 0.35rem;
     content: "\2022";
+}
+
+.mega-menu-content .unordered-list>li:before {
+    vertical-align: 0;
 }
 
 .unordered-list-circle {
@@ -7652,6 +7681,10 @@ footer.inverse-text address {
     .navbar-nav .nav-link.highlighted,
     .dropdown-item:hover,
     .dropdown-item:focus,
+    .mega-menu-content a:hover,
+    .mega-menu-content a:focus {
+        background: none;
+    }
 
     .navbar-nav .nav-link:hover,
     .navbar-nav .nav-link.active,
@@ -7660,6 +7693,10 @@ footer.inverse-text address {
     .navbar-other .nav-item button:hover,
     .dropdown-item:hover,
     .dropdown-item:focus,
+    .mega-menu-content a:hover,
+    .mega-menu-content a:focus {
+        color: var(--color-default);
+    }
 
     .navbar-hover-opacity:not(.inverse-text) .navbar-nav .nav-link:hover,
     .navbar-hover-opacity:not(.inverse-text) .navbar-nav .nav-link.active,
@@ -7729,6 +7766,10 @@ footer.inverse-text address {
     }
 
     .dropdown-item,
+    .mega-menu-content a {
+        font-size: 0.75rem;
+        font-weight: 400;
+    }
 
     .navbar.wide .navbar-nav>li>ul.mega-menu,
     .navbar.wide .navbar-nav>.nav-item>.search-dropdown-menu {
@@ -7738,6 +7779,26 @@ footer.inverse-text address {
 
     .navbar.wide .navbar-nav>.nav-item>.search-dropdown-menu {
         width: calc(100% - 60px) !important
+    }
+
+    .navbar-nav>li>ul.mega-menu .row {
+        display: -ms-flexbox;
+        display: -webkit-box;
+        display: flex;
+        overflow: hidden;
+    }
+
+    .mega-menu-content .row {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .mega-menu-content [class*="col-"] {
+        padding-left: 1.5rem;
+    }
+
+    .navbar-nav>li>ul.mega-menu {
+        padding: 1.5rem;
     }
 
     .navbar.extended .navbar-collapse {
@@ -7910,6 +7971,10 @@ footer.inverse-text address {
 
     .navbar-nav .nav-link,
     .dropdown-item,
+    .mega-menu-content a {
+        padding-top: 0.7rem;
+        padding-bottom: 0.7rem;
+    }
 
     .navbar-other .nav-item a:not(.btn),
     .navbar-other .nav-item button {
@@ -7935,6 +8000,10 @@ footer.inverse-text address {
     }
 
     .dropdown-item,
+    .mega-menu-content a {
+        font-size: 0.8rem;
+        font-weight: 400;
+    }
 
     .navbar .dropdown-menu:not(.search-dropdown-menu) {
         padding-left: 1rem
@@ -8167,6 +8236,7 @@ footer.inverse-text address {
 
     .row>[class*="col-"]:last-child,
     .row>[class*="col-"]:only-child,
+    .mega-menu-content .row>[class*="col-"],
     form .row>[class*="col-"],
     .block-wrapper>[class*="col-"] {
         margin-bottom: 0;
