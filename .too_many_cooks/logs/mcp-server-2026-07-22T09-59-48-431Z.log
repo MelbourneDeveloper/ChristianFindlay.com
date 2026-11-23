@@ -1,0 +1,7 @@
+[TMC] [2026-07-22T09:59:48.434Z] [INFO] Server starting...
+[TMC] [2026-07-22T09:59:48.434Z] [INFO] Acquired single-instance lock {"workspace":"/Users/christianfindlay/Documents/Code/ChristianFindlay.com","port":4040}
+[TMC] [2026-07-22T09:59:48.435Z] [INFO] Creating server...
+[TMC] [2026-07-22T09:59:48.435Z] [INFO] Backend: SQLite (local mode)
+[TMC] [2026-07-22T09:59:49.273Z] [INFO] Database created.
+[TMC] [2026-07-22T09:59:49.277Z] [INFO] Server listening {"port":4040}
+[TMC] [2026-07-22T09:59:49.277Z] [ERROR] Port already in use by another process — stepping aside (Too Many Cooks never kills the process holding a port). Set TMC_PORT to run on a different port. {"port":4040}
