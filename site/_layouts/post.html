@@ -103,37 +103,6 @@ layout: default
       });
       
       toc.appendChild(tocList);
-      
-      // Highlight active section while scrolling
-      const tocLinks = toc.querySelectorAll('a');
-      
-      // Function to update active TOC item
-      function updateActiveTocItem() {
-        const scrollPosition = window.scrollY;
-        
-        // Find the current section
-        for (let i = headings.length - 1; i >= 0; i--) {
-          const heading = headings[i];
-          // Offset to trigger slightly before reaching the heading
-          if (scrollPosition >= heading.offsetTop - 120) {
-            // Remove active class from all links
-            tocLinks.forEach(link => link.classList.remove('active'));
-            
-            // Add active class to the current link
-            const id = heading.id;
-            const activeLink = toc.querySelector(`a[href="#${id}"]`);
-            if (activeLink) activeLink.classList.add('active');
-            
-            break;
-          }
-        }
-      }
-      
-      // Initial update
-      updateActiveTocItem();
-      
-      // Update on scroll
-      window.addEventListener('scroll', updateActiveTocItem);
     }
   });
 </script>
