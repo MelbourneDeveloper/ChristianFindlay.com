@@ -83,24 +83,35 @@ pagination:
   # Without file extension
   indexpage: 'index'
 
-  # Old jekyll-paginate pagination logic
-#paginate: 3
-#paginate_path: "/legacy/page:num/"
-
-
 ############################################################
+# AutoPages Configuration (Standard way for handling tags)
+autopages:
+  enabled: true
+  
+  categories:
+    enabled: false
+  
+  collections:
+    enabled: false
+  
+  tags:
+    enabled: true
+    layouts: 
+      - 'tag_page'
+    title: ':tag Articles'
+    permalink: '/tag/:tag/'
+    slugify:
+      mode: 'default'
+      case: true
 
-# Configure jekyll-archives as the single source of truth for tags and categories
+# Configure jekyll-archives for categories only
 jekyll-archives:
   enabled: 
     - categories
-    - tags
   layouts: 
     category: 'category'
-    tag: 'tag_page'
   permalinks:
     category: '/category/:name/'
-    tag: '/tag/:name/'
 
 feed:
   collections:
