@@ -34,7 +34,8 @@
   />
   {% else %}
   <title>
-    Boopst
+    {% if page.title %} {{ page.title }} {% else %} {{
+    site.data.general_settings.title }}{% endif %}
   </title>
   {% endif %}
 
@@ -126,9 +127,20 @@
   <script src="{{relative_url}}/assets/revolution/js/extensions/revolution.extension.parallax.min.js"></script>
   <script src="{{relative_url}}/assets/revolution/js/extensions/revolution.extension.slideanims.min.js"></script>
   <script src="{{relative_url}}/assets/revolution/js/extensions/revolution.extension.video.min.js"></script>
-  <!-- <script src="{{relative_url}}/assets/js/plugins.js"></script> -->
   <script src="{{relative_url}}/assets/js/simple-jekyll-search.min.js"></script>
   <script src="{{relative_url}}/assets/js/scripts.js"></script>
+  <script>
+    window.addEventListener('scroll', function () {
+        var navbar = document.querySelector('.navbar');
+        var scrollPosition = window.scrollY;
+
+        if (scrollPosition > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+  </script>
 </body>
 
 </html>
