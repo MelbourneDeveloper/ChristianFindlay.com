@@ -1,13 +1,14 @@
 ---
 layout: default
 title: Christian Findlay - .NET & Flutter Developer in Melbourne, Australia
-custom_css: app-cards.css
+custom_css:
+  - app-cards.css
 
 hero_area:
   enable: true
-  title: "Hi, I'm Christian Findlay"
-  sub_title: "I'm the Director of <a href=\"https://www.nimblesite.co/\">Nimblesite</a>, Melbourne's Premiere Flutter Development Agency. We focus on building with Flutter, .NET and AI"
-  button_text: "Book a Consultation"
+  title: "Flutter & .NET Developer in Melbourne"
+  sub_title: "I'm Christian Findlay. 20+ years building apps, 10+ open source libraries. Director of <a href=\"https://www.nimblesite.co/\">Nimblesite</a>"
+  button_text: "Contact Me"
   button_url: "#contact"
   image: "/assets/images/art/ChristianFindlay.webp"
   section_id: "home"
@@ -75,7 +76,7 @@ about_area:
       button_text: "book an appointment"
       button_url: "#contact"
 
-    - title: "AI Integation"
+    - title: "AI Integration"
       image: "/assets/images/concept/ai.webp"
       description: |
         AI is the future. ChatGPT took the world by storm, and for good reason. AI can speed up your development workflow and automate repetitive tasks. I can help you integrate AI into your app or website, or teach your team how to improve productivity with coding assistants.
@@ -89,12 +90,12 @@ about_area:
 <section id="home">
   <div class="container">
     <div class="hero-content">
-      <h1>Hi, I'm Christian Findlay</h1>
-      <p class="subtitle">I'm the Director of <a href="https://www.nimblesite.co/">Nimblesite</a>, Melbourne's Premiere Flutter Development Agency. We focus on building with Flutter, .NET and AI</p>
-      <a href="#contact" class="hero-cta">Book a Consultation</a>
+      <h1>Flutter & .NET Developer in Melbourne</h1>
+      <p class="subtitle">I'm Christian Findlay. 20+ years building apps, 10+ open source libraries. Director of <a href="https://www.nimblesite.co/">Nimblesite</a></p>
+      <a href="#contact" class="hero-cta">Contact Me</a>
     </div>
     <div class="hero-image">
-      <img src="assets/images/art/ChristianFindlay.webp" alt="Christian Findlay - Flutter Developer">
+      <img src="assets/images/art/ChristianFindlay.webp" alt="Christian Findlay - Flutter and .NET Developer Melbourne">
     </div>
   </div>
 </section>
@@ -133,108 +134,168 @@ about_area:
               </div>
               <div class="skill-card">
                 <div class="skill-icon">
-                  <i class="fa fa-github"></i>
+                  <i class="fab fa-github"></i>
                 </div>
-                <div class="skill-text">Open source contributor with multiple libraries</div>
+                <div class="skill-text">Creator of 10+ open source libraries</div>
               </div>
             </div>
+
+            <a href="https://github.com/MelbourneDeveloper" target="_blank" class="github-follow-cta">
+              <i class="fab fa-github"></i> Follow me on GitHub
+            </a>
           </div>
-          
+
           <h3 class="text-white border-primary mb-4">Open Source Projects</h3>
-          
+
           <div class="projects-container">
-            <!-- Device.Net -->
-            <div class="project-card mb-4">
+            <!-- Osprey -->
+            <div class="project-card">
               <div class="project-header">
                 <div class="project-icon-wrapper">
                   <div class="project-icon">
-                    <img src="assets/images/icons/tech/device-net.svg" alt="Device.Net">
+                    <img src="https://www.ospreylang.dev/assets/images/logo.png" alt="Osprey" style="width: 48px; height: 48px;">
                   </div>
                 </div>
-                <h4 class="project-title">Device.Net</h4>
+                <h4 class="project-title">Osprey</h4>
               </div>
-              
               <div class="project-body">
-                <p class="project-description">C# cross platform connected device framework</p>
-                
-                <div class="project-stats">
-                  <div class="stat">
-                    <i class="fa fa-star"></i>
-                    <span>650+ stars</span>
-                  </div>
-                  <div class="stat">
-                    <i class="fa fa-code-fork"></i>
-                    <span>120+ forks</span>
-                  </div>
+                <p class="project-description">A modern functional programming language designed for elegance, safety, and performance</p>
+                <div class="project-actions">
+                  <a href="https://www.ospreylang.dev" target="_blank" class="project-link">
+                    ospreylang.dev <i class="fa fa-external-link"></i>
+                  </a>
+                  <iframe src="https://ghbtns.com/github-btn.html?user=melbournedeveloper&repo=osprey&type=star&count=true" frameborder="0" scrolling="0" width="100" height="20" title="Star osprey on GitHub"></iframe>
                 </div>
-                
-                <a href="https://github.com/MelbourneDeveloper/Device.Net" target="_blank" class="project-link">
-                  View on GitHub <i class="fa fa-external-link"></i>
-                </a>
               </div>
             </div>
-            
-            <!-- RestClient.Net -->
-            <div class="project-card mb-4">
+
+            <!-- Dart Node -->
+            <div class="project-card">
               <div class="project-header">
                 <div class="project-icon-wrapper">
                   <div class="project-icon">
-                    <img src="assets/images/icons/tech/rest-client.svg" alt="RestClient.Net">
+                    <i class="fab fa-node-js" style="font-size: 2.5rem; color: #68a063;"></i>
+                  </div>
+                </div>
+                <h4 class="project-title">dart_node</h4>
+              </div>
+              <div class="project-body">
+                <p class="project-description">Write React, React Native, and Express apps entirely in Dart with runtime type safety</p>
+                <div class="project-actions">
+                  <a href="https://dartnode.org" target="_blank" class="project-link">
+                    dartnode.org <i class="fa fa-external-link"></i>
+                  </a>
+                  <iframe src="https://ghbtns.com/github-btn.html?user=melbournedeveloper&repo=dart_node&type=star&count=true" frameborder="0" scrolling="0" width="100" height="20" title="Star dart_node on GitHub"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dart Mutant -->
+            <div class="project-card">
+              <div class="project-header">
+                <div class="project-icon-wrapper">
+                  <div class="project-icon">
+                    <span style="font-size: 2.5rem;">🧬</span>
+                  </div>
+                </div>
+                <h4 class="project-title">dart_mutant</h4>
+              </div>
+              <div class="project-body">
+                <p class="project-description">Mutation testing for Dart - inject bugs to expose weak tests. Powered by Rust</p>
+                <div class="project-actions">
+                  <a href="https://dartmutant.dev" target="_blank" class="project-link">
+                    dartmutant.dev <i class="fa fa-external-link"></i>
+                  </a>
+                  <iframe src="https://ghbtns.com/github-btn.html?user=melbournedeveloper&repo=dart_mutant&type=star&count=true" frameborder="0" scrolling="0" width="100" height="20" title="Star dart_mutant on GitHub"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <!-- Data Provider -->
+            <div class="project-card">
+              <div class="project-header">
+                <div class="project-icon-wrapper">
+                  <div class="project-icon">
+                    <i class="fa fa-database" style="font-size: 2rem; color: var(--primary);"></i>
+                  </div>
+                </div>
+                <h4 class="project-title">DataProvider</h4>
+              </div>
+              <div class="project-body">
+                <p class="project-description">.NET toolkit for type-safe, source-generated SQL access with Lambda Query Language</p>
+                <div class="project-actions">
+                  <a href="https://dataprovider.tech" target="_blank" class="project-link">
+                    dataprovider.tech <i class="fa fa-external-link"></i>
+                  </a>
+                  <iframe src="https://ghbtns.com/github-btn.html?user=melbournedeveloper&repo=DataProvider&type=star&count=true" frameborder="0" scrolling="0" width="100" height="20" title="Star DataProvider on GitHub"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <!-- RestClient.Net -->
+            <div class="project-card">
+              <div class="project-header">
+                <div class="project-icon-wrapper">
+                  <div class="project-icon">
+                    <img src="assets/images/icons/tech/rest-client.svg" alt="RestClient.Net" style="width: 48px; height: 48px;">
                   </div>
                 </div>
                 <h4 class="project-title">RestClient.Net</h4>
               </div>
-              
               <div class="project-body">
-                <p class="project-description">.NET REST Client Framework for all platforms</p>
-                
-                <div class="project-stats">
-                  <div class="stat">
-                    <i class="fa fa-star"></i>
-                    <span>360+ stars</span>
-                  </div>
-                  <div class="stat">
-                    <i class="fa fa-code-fork"></i>
-                    <span>40+ forks</span>
-                  </div>
+                <p class="project-description">The safest way to make REST calls in C# - type-safe with Result types and exhaustiveness</p>
+                <div class="project-actions">
+                  <iframe src="https://ghbtns.com/github-btn.html?user=melbournedeveloper&repo=RestClient.Net&type=star&count=true" frameborder="0" scrolling="0" width="100" height="20" title="Star RestClient.Net on GitHub"></iframe>
                 </div>
-                
-                <a href="https://github.com/MelbourneDeveloper/RestClient.Net" target="_blank" class="project-link">
-                  View on GitHub <i class="fa fa-external-link"></i>
-                </a>
               </div>
             </div>
-            
-            <!-- ioc_container -->
-            <div class="project-card mb-5">
+
+            <!-- Flutter VST3 -->
+            <div class="project-card">
               <div class="project-header">
                 <div class="project-icon-wrapper">
                   <div class="project-icon">
-                    <img src="assets/images/icons/tech/ioc-container.svg" alt="ioc_container">
+                    <i class="fa fa-music" style="font-size: 2rem; color: #02569B;"></i>
+                  </div>
+                </div>
+                <h4 class="project-title">flutter_vst3</h4>
+              </div>
+              <div class="project-body">
+                <p class="project-description">Build professional VST3 audio plugins with Flutter UIs and pure Dart audio processing</p>
+                <div class="project-actions">
+                  <iframe src="https://ghbtns.com/github-btn.html?user=melbournedeveloper&repo=flutter_vst3&type=star&count=true" frameborder="0" scrolling="0" width="100" height="20" title="Star flutter_vst3 on GitHub"></iframe>
+                </div>
+              </div>
+            </div>
+
+            <!-- ioc_container - pub.dev package -->
+            <div class="project-card">
+              <div class="project-header">
+                <div class="project-icon-wrapper">
+                  <div class="project-icon">
+                    <img src="assets/images/portfolio/dart.svg" alt="Dart" style="width: 48px; height: 48px;">
                   </div>
                 </div>
                 <h4 class="project-title">ioc_container</h4>
               </div>
-              
               <div class="project-body">
-                <p class="project-description">Lightweight dependency injection library for Dart/Flutter</p>
-                
-                <div class="project-stats">
-                  <div class="stat">
-                    <i class="fa fa-star"></i>
-                    <span>60+ stars</span>
-                  </div>
-                  <div class="stat">
-                    <i class="fa fa-code-fork"></i>
-                    <span>3+ forks</span>
-                  </div>
+                <p class="project-description">Lightweight dependency injection container for Dart and Flutter with compile-time safety</p>
+                <div class="project-actions">
+                  <a href="https://pub.dev/packages/ioc_container" target="_blank" class="project-link">
+                    pub.dev <i class="fa fa-external-link"></i>
+                  </a>
+                  <a href="https://pub.dev/packages/ioc_container" target="_blank" class="action-btn like-btn">
+                    <i class="fa fa-thumbs-up"></i> Like
+                  </a>
                 </div>
-                
-                <a href="https://github.com/MelbourneDeveloper/ioc_container" target="_blank" class="project-link">
-                  View on GitHub <i class="fa fa-external-link"></i>
-                </a>
               </div>
             </div>
+          </div>
+
+          <div class="text-center mt-4 mb-5">
+            <a href="/what-should-i-work-on" class="btn btn-outline-primary">
+              <i class="fa fa-star"></i> What Should I Work On Next?
+            </a>
           </div>
           
         <br/>
@@ -325,7 +386,7 @@ about_area:
           <img src="assets/images/icons/services/flutter-icon.svg" alt="Flutter Apps">
         </div>
         <h3 class="service-title">Flutter Apps</h3>
-        <p class="service-description">I've built and shipped multiple Flutter apps. Let me build your next app or improve your existing one with my deep mobile development expertise</p>
+        <p class="service-description">I've shipped 5+ Flutter apps to the App Store and Google Play. Let me build your next app or improve your existing one with my deep mobile development expertise</p>
       </div>
       
       <div class="service-card">
@@ -333,7 +394,7 @@ about_area:
           <img src="assets/images/icons/services/dotnet-icon.svg" alt=".NET Development">
         </div>
         <h3 class="service-title">.NET Development</h3>
-        <p class="service-description">Two decades of .NET experience. From legacy migrations to modern cloud-native solutions with .NET 8, I can architect and build robust backends</p>
+        <p class="service-description">Migrate your .NET Framework apps to .NET 8. Build microservices or modular monoliths with SQL Server, Postgres, or CosmosDB. Creator of RestClient.Net and DataProvider libraries</p>
       </div>
       
       <div class="service-card">
@@ -341,7 +402,7 @@ about_area:
           <img src="assets/images/icons/services/ai-icon.svg" alt="AI Integration">
         </div>
         <h3 class="service-title">AI Integration</h3>
-        <p class="service-description">Leverage my expertise in AI to enhance your apps with ChatGPT, or improve your team's productivity with AI Agent assisted development</p>
+        <p class="service-description">Add ChatGPT or Claude to your app. Train your team on AI coding agents like Cursor, Copilot, and Claude Code. I use AI daily to accelerate development</p>
       </div>
       
       <div class="service-card">
@@ -349,7 +410,7 @@ about_area:
           <img src="assets/images/icons/services/testing-icon.svg" alt="Flutter Testing">
         </div>
         <h3 class="service-title">Flutter Testing/Training</h3>
-        <p class="service-description">Learn from my extensive testing experience. I'll teach your team effective Widget and Integration testing strategies</p>
+        <p class="service-description">I've trained teams at companies across Australia on Flutter testing. Full app widget testing, dependency injection, mocking, and golden tests. Author of popular testing articles</p>
       </div>
       
       <div class="service-card">
@@ -357,7 +418,7 @@ about_area:
           <img src="assets/images/icons/services/cloud-icon.svg" alt="Cloud Architecture">
         </div>
         <h3 class="service-title">Cloud Architecture</h3>
-        <p class="service-description">Let me design and implement your cloud infrastructure using Azure, Google Cloud or AWS with modern best practices</p>
+        <p class="service-description">Deploy to Azure App Service, Google Cloud Run, or AWS. Serverless functions, Kubernetes, CI/CD pipelines with GitHub Actions. Cost optimization for growing startups</p>
       </div>
       
       <div class="service-card">
@@ -365,7 +426,7 @@ about_area:
           <img src="assets/images/icons/services/code-review-icon.svg" alt="Code Reviews">
         </div>
         <h3 class="service-title">Code Reviews</h3>
-        <p class="service-description">Get an expert review of your Flutter or .NET codebase. I'll help identify issues and suggest improvements based on decades of experience</p>
+        <p class="service-description">Identify architecture issues, test coverage gaps, and performance bottlenecks. Detailed reports with actionable recommendations. I've reviewed codebases for startups and enterprises</p>
       </div>
     </div>
     
@@ -425,64 +486,37 @@ about_area:
     <div class="section-header mb-3">
       <h2 class="section-title">Get in Touch</h2>
     </div>
-    
-    <div class="contact-grid">
-      <!-- Calendly widget card -->
-      <div class="contact-card">
-        <h3 class="card-title">Book a Free Consultation</h3>
-        <!-- Calendly inline widget -->
-        <div class="calendly-inline-widget" data-url="https://calendly.com/nimblesite/30min"></div>
-        <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-      </div>
-      
-      <!-- Contact form card -->
+
+    <div class="contact-centered">
       <div class="contact-card">
         <h3 class="card-title">Send a Message</h3>
         {% include contact_form.html %}
       </div>
-      
-      <!-- Contact info card -->
-      <div class="contact-card contact-info-card">
-        
-        <h3 class="card-title">Direct Contact</h3>
-        <br/>
-        <div class="contact-info">
-          <div class="contact-item">
-            <i class="fas fa-phone-alt"></i>
-            <span>Call <a href="tel:1300794205">1300 794 205</a></span>
-          </div>
-          <div class="contact-item">
-            <i class="fas fa-map-marker-alt"></i>
-            <span>Melbourne, Australia</span>
-          </div>
-        </div>
-        
-        <!-- Connect With Me Section -->
-        <div class="connect-section">
-          <h2 class="connect-title">Socials</h2>
-          <div class="connect-icons">
-            <a href="https://www.linkedin.com/in/christian-findlay/" class="connect-icon" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a href="https://www.tiktok.com/@cfdevelop" class="connect-icon" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-tiktok"></i>
-            </a>
-            <a href="https://bsky.app/profile/cfdevelop.bsky.social" class="connect-icon" target="_blank" rel="noopener noreferrer">
-              <img src="assets/images/icons/social/bluesky.svg" alt="Bluesky">
-            </a>
-            <a href="https://x.com/CFDevelop" class="connect-icon" target="_blank" aria-label="Twitter">
-              <i class="fab fa-twitter"></i>
-            </a>
-            <a href="https://www.facebook.com/cfdevelop/" class="connect-icon" target="_blank" aria-label="Facebook">
-              <i class="fab fa-facebook-f"></i>
-            </a>
-            <a href="https://www.youtube.com/channel/UCBEdRhnuksiUnLonJT9lIaw" class="connect-icon" target="_blank" aria-label="YouTube">
-              <i class="fab fa-youtube"></i>
-            </a>
-            <a href="https://github.com/melbournedeveloper" class="connect-icon" target="_blank" aria-label="GitHub">
-              <i class="fab fa-github"></i>
-            </a>
-          </div>
+
+      <div class="socials-section">
+        <h3 class="socials-title">Follow Me</h3>
+        <div class="socials-icons">
+          <a href="https://www.linkedin.com/in/christian-findlay/" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="https://github.com/melbournedeveloper" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.youtube.com/channel/UCBEdRhnuksiUnLonJT9lIaw" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+          <a href="https://www.tiktok.com/@cfdevelop" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <i class="fab fa-tiktok"></i>
+          </a>
+          <a href="https://bsky.app/profile/cfdevelop.bsky.social" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Bluesky">
+            <img src="assets/images/icons/social/bluesky.svg" alt="Bluesky">
+          </a>
+          <a href="https://x.com/CFDevelop" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="https://www.facebook.com/cfdevelop/" class="social-icon" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
         </div>
       </div>
     </div>

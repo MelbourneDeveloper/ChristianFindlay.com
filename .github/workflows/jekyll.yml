@@ -1,3 +1,4 @@
+# agent-pmo:2c6a5ba
 # This workflow uses actions that are not certified by GitHub.
 # They are provided by a third-party and are governed by
 # separate terms of service, privacy policy, and support
@@ -29,25 +30,47 @@ jobs:
   # Build job
   build:
     runs-on: ubuntu-22.04
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v3
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@ee2113536afb7f793eed4ce60e8d3b26db912da4 # v1.127.0
+
+      # Build Dart React app
+      - name: Setup Dart
+        uses: dart-lang/setup-dart@v1
         with:
-          ruby-version: '3.1' # Updated from 3.0 to be compatible with sass-embedded
-          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-          cache-version: 0 # Increment this number if you need to re-download cached gems
+          sdk: stable
+      - name: Build Dart React App
+        run: |
+          cd site/assets/js/repos
+          dart pub get
+          dart analyze
+          dart compile js web/app.dart -o ../repos.js -O2
+
+      # Build Jekyll
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.1'
+          # sass-embedded / google-protobuf / ffi ship PRECOMPILED gems for the
+          # libc-specific platform x86_64-linux-gnu. Selecting them (instead of
+          # building from source, which fails on the runner) needs libc-aware
+          # platform matching: RubyGems >= 3.5 AND Bundler >= 2.5. Ruby 3.1 ships
+          # RubyGems 3.3.7 + Bundler 2.4.2 (both too old), so we upgrade both.
+          # They are co-released; the bundler version must match BUNDLED WITH in
+          # Gemfile.lock so bundler does not self-switch back to 2.4.2.
+          rubygems: '3.5.23'
+          bundler: '2.5.23'
+          bundler-cache: true
+          cache-version: 2
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v4
       - name: Build with Jekyll
-        # Outputs to the './_site' directory by default
         run: cd site && bundle install && bundle exec jekyll build --destination ../_site/ --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
       - name: Upload artifact
-        # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3
 
   # Deployment job
@@ -56,6 +79,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-22.04
+    timeout-minutes: 10
     needs: build
     steps:
       - name: Deploy to GitHub Pages

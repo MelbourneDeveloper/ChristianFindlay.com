@@ -1,0 +1,105 @@
+---
+layout: react
+title: What Should I Work On?
+description: Browse my GitHub repos and star the ones you want me to prioritize. Your stars help me decide what to work on next!
+permalink: /what-should-i-work-on
+react_script: /assets/js/repos.js
+---
+
+{% include one_page_nav.html %}
+
+<!-- React App Mount Point -->
+<div id="repos-root"></div>
+
+<script>
+(function() {
+  var isShuffling = false;
+
+  function randomBetween(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function triggerShuffle() {
+    if (isShuffling) return;
+    isShuffling = true;
+
+    var cards = document.querySelectorAll('.post-card-wrapper');
+    if (cards.length === 0) {
+      isShuffling = false;
+      return;
+    }
+
+    // Use CSS transform only - no position changes
+    // This avoids all the viewport coordinate issues
+    var cardData = [];
+
+    cards.forEach(function(card) {
+      var rect = card.getBoundingClientRect();
+
+      // Random offset from current position - scatter around center area
+      // Use smaller range to keep on screen
+      var offsetX = randomBetween(-300, 300);
+      var offsetY = randomBetween(-200, 200);
+      var rotation = randomBetween(-30, 30);
+
+      cardData.push({
+        card: card,
+        offsetX: offsetX,
+        offsetY: offsetY,
+        rotation: rotation
+      });
+    });
+
+    // Scatter phase
+    requestAnimationFrame(function() {
+      cardData.forEach(function(data) {
+        var card = data.card;
+        card.style.transition = 'transform 0.4s cubic-bezier(0.4, 0, 0.6, 1)';
+        card.style.transform = 'translate(' + data.offsetX + 'px, ' + data.offsetY + 'px) rotate(' + data.rotation + 'deg) scale(0.4)';
+        card.style.zIndex = '1000';
+      });
+    });
+
+    // Return phase - triggered by transitionend
+    var returnStarted = false;
+    cards[0].addEventListener('transitionend', function onEnd(e) {
+      if (e.propertyName !== 'transform' || returnStarted) return;
+      returnStarted = true;
+      cards[0].removeEventListener('transitionend', onEnd);
+
+      cardData.forEach(function(data) {
+        var card = data.card;
+        card.style.transition = 'transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        card.style.transform = 'translate(0, 0) rotate(0deg) scale(1)';
+      });
+    });
+
+    // Cleanup
+    setTimeout(function() {
+      cardData.forEach(function(data) {
+        var card = data.card;
+        card.style.transition = '';
+        card.style.transform = '';
+        card.style.zIndex = '';
+      });
+      isShuffling = false;
+    }, 1000);
+  }
+
+  // Trigger on resize (debounced)
+  var resizeTimeout;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(triggerShuffle, 200);
+  });
+
+  // Trigger on sort button clicks
+  document.addEventListener('click', function(e) {
+    if (e.target.matches('.sort-controls button, .taxonomy-chip')) {
+      setTimeout(triggerShuffle, 50);
+    }
+  });
+})();
+</script>
+
+{% include footer_2.html %}

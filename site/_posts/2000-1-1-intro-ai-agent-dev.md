@@ -8,9 +8,13 @@ image: "/assets/images/blog/ai-agent/header.webp"
 tags: ai
 categories: [software development]
 permalink: /blog/:title
+description: "Compare the best AI coding agents in 2026: Cursor, GitHub Copilot, Claude Code, Aider, and Devin. Covers agent frameworks like LangChain and LangGraph."
+keywords: [AI coding agents, Claude Code, Cursor, GitHub Copilot, Aider, Devin AI, LangChain LangGraph, best AI coding agents 2026, Claude Code vs Cursor vs Copilot, GitHub Copilot alternatives]
 ---
 
-AI agents are new LLM (AI) based tools tools that can really enhance your productivity. They are transforming how we approach coding, testing, and deployment tasks. This article introduces you to the various tooling available right now, talks a little about the theory and mentions how development-based AI agents might evolve over the next few years.
+> **Key Takeaways**: AI coding agents are IDE-based (Cursor, Copilot, Cline), CLI-based (Claude Code, Aider), or cloud-based (Devin). Build custom agents with LangChain/LangGraph. Python dominates the AI agent space. Agents will change how we write code within 5 years.
+
+AI agents are new LLM (AI) based tools tools that can really enhance your productivity. As AI agents for software development mature, they are transforming how we approach coding, testing, and deployment tasks. This article introduces you to the various tooling available right now, talks a little about the theory and mentions how development-based AI agents might evolve over the next few years.
 
 ## What Are AI Agents?
 AI agents are virtual assistants that can take action to achieve specific goals on your behalf. [According to Oracle](https://www.oracle.com/au/artificial-intelligence/ai-agents/),
@@ -33,7 +37,7 @@ Most agents perform specific types of tasks. Coding agents perform software deve
 
 ### IDE-Based Agents
 
-IDE-based AI agents are built into your development environment. They offer real-time assistance as you code. These tools provide code completion with AI and automated refactoring and can respond to natural language. They usually have a chat interface, much like ChatGPT. Most importantly, the have built-in AI agents that have access to your code and can edit it directly as you work.
+IDE-based AI agents are built into your development environment. In any AI coding assistant tools comparison, these rank among the most accessible options. They offer real-time assistance as you code. These tools provide code completion with AI and automated refactoring and can respond to natural language. They usually have a chat interface, much like ChatGPT. Most importantly, the have built-in AI agents that have access to your code and can edit it directly as you work.
 
 **Examples:**
 
@@ -50,6 +54,14 @@ IDE-based AI agents are built into your development environment. They offer real
 CLI agents allow developers to interact with the terminal using natural language. You can give instructions in plain English instructions and the agent will attempt to execute the commands to achieve your goals.
 
 **Examples:**
+
+- [**Nimble agent:**](https://github.com/Nimblesite/nimble_agent) This my own open source porject. It's not complete, but I am looking for contributors. It's a LangChain, CLI based AI coding assistant and library aimed at fixing common issues that exist in other AI agents. 
+
+
+<video controls width="100%" height="360" poster="/assets/images/blog/ai-agent/moviethumbnail.png" style="border-radius: 6px; max-width: 100%; display: block; margin: 20px auto;" title="Nimble Agent Demo">
+  <source src="/assets/images/blog/ai-agent/nimble_agent.mov" type="video/quicktime">
+  Your browser does not support the video tag. You can <a href="/assets/images/blog/ai-agent/video/nimble_agent.mov" download>download the video</a> instead.
+</video>
 
 - [**Claude code:**](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview) This is a very popular agent from Anthropic, the maker of the Claude model. This has a pay-as-you-go model and uses the Claude model.
 
