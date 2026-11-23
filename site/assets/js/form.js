@@ -9,36 +9,18 @@ const safeFetch = async (url, options) => {
 
 const handleFormSubmission = (formId) => {
     const form = document.getElementById(formId);
-    if (!form) {
-        console.warn(`Form with id "${formId}" not found`);
-        return;
-    }
+    if (!form) return;
 
-    // Prevent the default form submission
     form.addEventListener('submit', async (e) => {
-        // Always prevent default first to ensure no page refresh
-        e.preventDefault();
 
         try {
-            // Get the elements - try ID first (for contactForm), then fallback to class (for newsletterForm)
+
+            e.preventDefault();
+
+            // Get the elements
             const submitButton = form.querySelector('button[type="submit"]');
-            
-            let errorElement, successElement;
-            
-            // For contact form 
-            if (formId === 'contactForm') {
-                errorElement = document.getElementById('error');
-                successElement = document.getElementById('success');
-            } 
-            // For newsletter form
-            else if (formId === 'newsletterForm') {
-                errorElement = document.getElementById('newsletter-error');
-                successElement = document.getElementById('newsletter-success');
-            }
-            
-            // Fallback to class selector if IDs aren't found
-            if (!errorElement) errorElement = form.querySelector('.error-message');
-            if (!successElement) successElement = form.querySelector('.success-message');
+            const errorElement = form.querySelector('#error');
+            const successElement = form.querySelector('#success');
 
             const setDisplayState = (element, state) => {
                 if (element) element.style.display = state ? 'block' : 'none';
@@ -73,16 +55,7 @@ const handleFormSubmission = (formId) => {
             formData.set('submission_time', new Date().toISOString());
 
             // Get the token
-            let token;
-            try {
-                token = window.turnstile.getResponse();
-            } catch (err) {
-                console.error('Error getting Turnstile response:', err);
-                resetSubmitButton();
-                toggleElements('error');
-                return;
-            }
-            
+            let token = window.turnstile.getResponse();
             if (!token) {
                 resetSubmitButton();
                 alert('Please complete the Turnstile challenge');
@@ -100,26 +73,17 @@ const handleFormSubmission = (formId) => {
 
             if (response?.ok) {
                 form.reset();
-                try {
-                    window.turnstile.reset();
-                } catch (err) {
-                    console.error('Error resetting Turnstile:', err);
-                }
+                window.turnstile.reset();
                 toggleElements('success');
             } else {
                 toggleElements('error');
             }
             resetSubmitButton();
         } catch (error) {
-            console.error('Form submission error:', error);
-            const errorElement = form.querySelector('.error-message');
-            if (errorElement) errorElement.style.display = 'block';
-            
-            const submitButton = form.querySelector('button[type="submit"]');
-            if (submitButton) {
-                submitButton.classList.remove('loading');
-                submitButton.disabled = false;
-            }
+            console.error('Turnstile error:', error);
+            resetSubmitButton();
+            toggleElements('error');
+            return;
         }
     });
 };
