@@ -502,32 +502,201 @@ canvas {
 /*  03. NAVBAR
 /*-----------------------------------------------------------------------------------*/
 .navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  padding: 1rem 0;
-  transition: all 0.3s ease;
+    z-index: 1008;
+    width: 100%;
+    padding: 0;
+    height: 60px;
 }
 
-.navbar-brand {
-  color: #303030;
+.navbar.fixed.banner--stick,
+.navbar.shadow:not(.fixed):not(.banner--stick) {
+    -webkit-box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.04);
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.04);
+}
+
+.navbar-nav,
+.navbar-nav * {
+    line-height: 1;
+}
+
+.navbar .container {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.navbar.absolute {
+    position: absolute;
+}
+
+.navbar.navbar-bg-light {
+    background: var(--color-white) !important;
+}
+
+.navbar .navbar-brand {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.navbar .navbar-brand a {
+    color: #303030;
+}
+
+.navbar-brand img {
+    -webkit-transition: all 0.3s;
+    -o-transition: all 0.3s;
+    transition: all 0.3s;
+    -webkit-transform: translateZ();
+    height: auto;
+    width: auto;
+    max-width: none;
+    max-height: 100%;
+}
+
+@media all and (-webkit-min-device-pixel-ratio: 0) and (min-resolution: .001dpcm) {
+    .navbar-brand img {
+        image-rendering: -webkit-optimize-contrast;
+    }
+}
+
+.navbar.transparent .logo-dark {
+    display: none;
+}
+
+.navbar.fixed.transparent .logo-light {
+    display: none;
+}
+
+.navbar.fixed.transparent .logo-dark {
+    display: inline-block;
+}
+
+.nav-fill .nav-item {
+    text-align: left;
+}
+
+.nav-fill>.nav-item {
+    text-align: center;
 }
 
 .navbar-nav .nav-link {
-  color: #303030;
-  font-size: 0.85rem;
-  font-weight: 500;
+    color: #303030;
 }
 
-.navbar.scrolled {
-  background-color: #fff;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+.navbar-nav .nav-link,
+.dropdown-item,
+.mega-menu-content a {
+
 }
 
-.content {
-  padding-top: 80px; /* Adjust based on your navbar height */
+.nav-uppercase .navbar-nav .nav-link {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dropdown-menu {
+    min-width: 170px;
+    padding: 0;
+    margin: 0;
+    background: #1e2228;
+    border: 0;
+    border-radius: 0;
+    border-bottom-left-radius: 0.2rem;
+    border-bottom-right-radius: 0.2rem;
+}
+
+.dropdown-menu .dropdown-menu {
+    border-radius: 0.2rem;
+}
+
+.navbar.extended:not(.banner--clone) .dropdown-menu,
+.navbar.transparent:not(.banner--clone) .dropdown-menu {
+    border-top-left-radius: 0.2rem;
+    border-top-right-radius: 0.2rem;
+}
+
+.dropdown-menu .nav-item,
+.mega-menu-content li {
+}
+
+.dropdown-item,
+.mega-menu-content a {
+}
+
+.mega-menu-content a {
+
+}
+
+.mega-menu-content .icon-list i {
+
+}
+
+.mega-menu-content a:hover {
+
+}
+
+.dropdown-item.active {
+    background: none;
+    color: inherit;
+}
+
+.dropdown-item:focus,
+.dropdown-item:hover,
+.dropdown-item.highlighted {
+    background: none !important;
+    border-top-color: transparent;
+}
+
+.dropdown-menu,
+.dropdown-item,
+.mega-menu-content a,
+.dropdown-item:hover,
+.dropdown-item:focus,
+.mega-menu-content a:hover,
+.mega-menu-content a:focus {
+    color: var(--color-white);
+}
+
+.dropdown-toggle::after {
+    display: none;
+}
+
+.navbar-nav:not(.sm-collapsible) .dropdown-item.has-submenu {
+    padding-right: 2rem;
+}
+
+.navbar-other .nav-item a:not(.btn),
+.navbar-other .nav-item button {
+    color: #303030;
+    cursor: pointer;
+    -webkit-transition: all 200ms ease-in-out;
+    -o-transition: all 200ms ease-in-out;
+    transition: all 200ms ease-in-out;
+}
+
+.navbar-other .nav-item+.nav-item {
+    padding-left: 0.8rem;
+}
+
+.navbar-other .nav-item+.nav-item.search-dropdown {
+    padding-left: 1rem !important;
+}
+
+abbr[title],
+acronym[title] {
+    cursor: help !important;
+    text-decoration: none !important;
+}
+
+.navbar:not(.extended) .topbar {
+    font-size: 0.75rem;
+    padding: 0.15rem 0;
 }
 
 /*-----------------------------------------------------------------------------------*/
