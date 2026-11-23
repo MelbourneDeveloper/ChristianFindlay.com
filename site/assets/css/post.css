@@ -3,6 +3,10 @@
  * Styles for individual blog post pages
  *****************************************/
 
+body {
+  padding-top: 80px !important;
+}
+
 /* Post content container */
 .post-content {
   padding: var(--spacing-12) 0;
@@ -32,6 +36,8 @@
   z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
+  padding: 0 var(--spacing-4);
+  box-sizing: border-box;
 }
 
 /* Main article styling */
@@ -189,6 +195,10 @@
   padding: 0.2em 0.4em;
   border-radius: var(--rounded-sm);
   font-size: 0.9em;
+  max-width: 100%;
+  word-wrap: break-word;
+  word-break: normal;
+  white-space: pre-wrap;
 }
 
 .article-content pre {
@@ -197,6 +207,8 @@
   border-radius: var(--rounded-md);
   overflow-x: auto;
   margin: var(--spacing-6) 0;
+  max-width: 100%;
+  position: relative;
 }
 
 .article-content pre code {
@@ -204,13 +216,19 @@
   padding: 0;
   font-size: 0.9rem;
   line-height: 1.6;
+  white-space: pre;
+  word-wrap: normal;
+  word-break: normal;
+  overflow-x: auto;
+  tab-size: 2;
 }
 
 /* Sidebar */
 .post-sidebar {
   position: sticky;
-  top: var(--spacing-8);
+  top: 100px;
   align-self: start;
+  height: auto;
 }
 
 .sidebar-widget {
@@ -232,6 +250,11 @@
 }
 
 /* Table of contents */
+.table-of-contents {
+  display: block;
+  position: relative;
+}
+
 .table-of-contents ul {
   list-style: none;
   padding: 0;
@@ -249,6 +272,7 @@
   font-size: 0.9rem;
   border-radius: var(--rounded-md);
   transition: all 0.2s ease;
+  text-decoration: none;
 }
 
 .table-of-contents a:hover {
@@ -258,6 +282,13 @@
 
 .toc-subitem {
   padding-left: var(--spacing-4);
+}
+
+/* Make TOC active item stand out */
+.table-of-contents a.active {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: var(--primary);
+  font-weight: 500;
 }
 
 /* Related posts */
@@ -335,6 +366,13 @@
 }
 
 /* Responsive styles */
+@media (max-width: 1230px) {
+  .post-sidebar {
+    right: var(--spacing-4);
+    width: calc(30% - var(--spacing-8));
+  }
+}
+
 @media (max-width: 992px) {
   .post-content .container {
     grid-template-columns: 1fr;
@@ -346,6 +384,7 @@
   
   .post-sidebar {
     position: static;
+    width: 100%;
     margin-top: var(--spacing-8);
   }
 }
@@ -375,10 +414,65 @@
   .article-content h3 {
     font-size: 1.3rem;
   }
+  
+  /* Prevent horizontal overflow on mobile */
+  .article-content {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+  }
+  
+  /* Fix code blocks that might overflow */
+  .article-content pre {
+    max-width: 100%;
+    white-space: pre-wrap;
+  }
+  
+  /* Fix images */
+  .article-content img {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 @media (max-width: 480px) {
   .article-title {
     font-size: 1.6rem;
   }
+  
+  /* Fix container padding for small screens */
+  .post-content .container {
+    padding-left: var(--spacing-4);
+    padding-right: var(--spacing-4);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* Ensure all content stays within viewport */
+  .article, .article-content {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  
+  /* Adjust font sizes for better readability */
+  .article-content {
+    font-size: 1rem;
+  }
+}
+
+/* Global fix to prevent horizontal overflow */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+/* Post container - add padding to container but keep structure intact */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-4);
+  box-sizing: border-box;
 }

@@ -4,18 +4,14 @@
 document.addEventListener('DOMContentLoaded', function() {
   // Initialize core functionality
   initNavigation();
-  initSyntaxHighlighting();
-  addCopyButtons();
+  initCodeSyntaxHighlighting();
+  addCopyButtonsToCodeBlocks();
   initSmoothScrolling();
   initOwlCarousel();
   optimizeContentWrappers();
   initTestimonials(); // Add specific testimonials initialization
   initPageTransitions(); // Fixed transitions that don't break nav menu
   
-  //TODO: REMOVE THIS SHIT!! 
-  //The dumbass LLM ignored the core problem and just 
-  //patched it up like this FFS.
-
   // Initialize page transitions
   function initPageTransitions() {
     // Create transition overlay if it doesn't exist
@@ -547,9 +543,9 @@ function initNavigation() {
 }
 
 /**
- * Initialize code syntax highlighting
+ * Initialize syntax highlighting for code blocks
  */
-function initSyntaxHighlighting() {
+function initCodeSyntaxHighlighting() {
   document.querySelectorAll('pre.highlight').forEach(pre => {
     // Apply styling to code blocks
     pre.style.backgroundColor = '#1e293b';
@@ -558,29 +554,31 @@ function initSyntaxHighlighting() {
     pre.style.padding = '1rem';
     pre.style.overflow = 'auto';
     pre.style.margin = '1.5rem 0';
+    pre.style.maxWidth = '100%';
     
     const code = pre.querySelector('code');
     if (code) {
-      // Set language indicator
+      // Get language from class
       const language = code.className.match(/language-(\w+)/);
-      if (language) {
-        const langLabel = document.createElement('div');
-        langLabel.className = 'code-lang-label';
-        langLabel.textContent = language[1].toUpperCase();
-        langLabel.style.position = 'absolute';
-        langLabel.style.top = '0';
-        langLabel.style.right = '0';
-        langLabel.style.padding = '0.2rem 0.6rem';
-        langLabel.style.fontSize = '0.7rem';
-        langLabel.style.fontWeight = '600';
-        langLabel.style.color = 'rgba(228, 228, 231, 0.7)';
-        langLabel.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
-        langLabel.style.borderBottomLeftRadius = '0.25rem';
-        
-        // Ensure pre has relative positioning for proper label placement
-        pre.style.position = 'relative';
-        pre.appendChild(langLabel);
-      }
+      
+      // Create language label
+      const langLabel = document.createElement('div');
+      langLabel.className = 'code-lang-label';
+      langLabel.textContent = language ? language[1] : 'code';
+      
+      // Style language label
+      langLabel.style.position = 'absolute';
+      langLabel.style.top = '0';
+      langLabel.style.right = '0';
+      langLabel.style.padding = '0.25rem 0.75rem';
+      langLabel.style.fontSize = '0.75rem';
+      langLabel.style.borderRadius = '0 0.5rem 0 0.5rem';
+      langLabel.style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
+      langLabel.style.color = '#d1d5db';
+      
+      // Ensure pre has relative positioning for proper label placement
+      pre.style.position = 'relative';
+      pre.appendChild(langLabel);
     }
   });
 }
@@ -588,7 +586,7 @@ function initSyntaxHighlighting() {
 /**
  * Add copy buttons to code blocks
  */
-function addCopyButtons() {
+function addCopyButtonsToCodeBlocks() {
   document.querySelectorAll('pre.highlight').forEach(pre => {
     // Create copy button
     const copyButton = document.createElement('button');
