@@ -22,7 +22,7 @@ However, there are some features of Dart that make it distinct from C# and .NET.
 
 You can directly edit Dart code in the browser like this. This code should give you a good idea of how similar Dart is to C#. Check out [Dartpad](https://dartpad.dev) for in browser Dart and Flutter editing.
 
-<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=df8e2d154e5562f38441cd5aa0b39222&split=70&mode=dart"></iframe>
+<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=df8e2d154e5562f38441cd5aa0b39222&split=70"></iframe>
 
 ### What is Flutter?
 

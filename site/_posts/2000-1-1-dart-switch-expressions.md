@@ -38,7 +38,7 @@ The traditional Dart switch statement is imperative and procedural. It lacks the
 
 The switch statement is followed by a series of statements. But, the switch expression in Dart 3 uses a syntax similar to arrow functions to map case clauses directly to values. This makes the code more concise, readable, and less prone to errors. Here's an example of how it works:
 
-<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=45452f771b2df8a4a4809fbca7a28568&split=70&mode=dart"></iframe>
+<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=45452f771b2df8a4a4809fbca7a28568&split=70"></iframe>
 
 ## Pattern Matching
 Pattern matching is a powerful feature that checks if a given variable or object matches a specific pattern or structure. It's a prevalent feature in functional programming languages like F#, Haskell, Rust, and Scala. You can use it to destructure complex data types, perform conditional execution, and write more readable and intuitive code. It enhances control flow and allows programmers to write cleaner, more efficient code with less error handling.
@@ -47,14 +47,14 @@ Dart 3 introduces [pattern matching](https://dart.dev/language/patterns). The ne
 
 This is a very simple example that matches on type:
 
-<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=68bfd14dd9f66473f382c5b732fae405&split=70&mode=dart"></iframe>
+<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=68bfd14dd9f66473f382c5b732fae405&split=70"></iframe>
 
 ## Exhaustiveness Checking
 Exhaustiveness checking is a feature that gives compile-time errors if the switch expression does not cover all cases. For example, if you switch on a nullable Boolean (bool? b) without a case for null, you will get an error. However, a default case (_ or default) can cover all possible values, which makes any switch statement exhaustive.
 
 [Sealed types](https://dart.dev/language/class-modifiers#sealed) (another new Dart 3 feature) and enums are especially useful for switches because the compiler knows their possible values ahead of time, even without a default case. Dart sealed class exhaustiveness checking is a key benefit here: applying the `sealed` modifier to a class enables exhaustiveness checking when switching over its subclasses. If we add a new subclass to a sealed class, the switch expression will be incomplete. Exhaustiveness checking helps flag this. 
 
-<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=f734a8e08f0ff21657a54dc488d97053&split=70&mode=dart"></iframe>
+<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=f734a8e08f0ff21657a54dc488d97053&split=70"></iframe>
 
 If you add this new class to the example, the code will fail to compile with an exhaustiveness error.
 
@@ -71,7 +71,7 @@ Dart 3 also introduces [records](https://dart.dev/language/records). Put simply,
 
 Here is an example:
 
-<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=1528d67474e7e37f1a90bc08de8ce12d&split=70&mode=dart"></iframe>
+<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=1528d67474e7e37f1a90bc08de8ce12d&split=70"></iframe>
 
 ## What Does This Mean For Flutter?
 The new syntax makes widget composition even more concise and readable. It also makes it easier to handle complex state management. One example is when handling async snapshots. In this scenario, Dart 2 allowed us to use nested ternaries as expressions. But, the switch expression gives us a new option. 
