@@ -180,7 +180,7 @@ public class Program
 
 This is the Dart equivalent with less ceremony.
 
-<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=8d3e158112b2a52c61005cff13cd1e0f&split=70&mode=dart"></iframe>
+<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-inline.html?id=8d3e158112b2a52c61005cff13cd1e0f&split=70"></iframe>
 
 ### Wrap-up
 

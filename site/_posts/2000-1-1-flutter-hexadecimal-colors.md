@@ -60,7 +60,7 @@ extension StringColorExtensions on String {
 ```
 Here is a live Flutter example that uses these methods:
 
-<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-flutter.html?id=ec6b9a94f16ca5db8555543b1c94b21a&split=70&mode=dart"></iframe>
+<iframe style="width:99%;height:400px;" src="https://dartpad.dev/embed-flutter.html?id=ec6b9a94f16ca5db8555543b1c94b21a&split=70"></iframe>
 
 ## Convert Between Other Formats
 Designers don't always give you ARGB hexadecimal numbers. They may give them to you in other formats. There are a variety of online tools that will convert between formats. 
